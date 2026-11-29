@@ -246,11 +246,8 @@ class GraphsPageState extends State<GraphsPage>
         summary.cardio,
       )),
       summary: summary,
-      builder: (data) => SizedBox(
-        key: const Key('graphs-peek-preview'),
-        height: MediaQuery.sizeOf(context).height * 0.15,
-        child: getPeek(summary, data, dateFormat),
-      ),
+      height: MediaQuery.sizeOf(context).height * 0.15,
+      builder: (data) => getPeek(summary, data, dateFormat),
     );
   }
 
@@ -430,7 +427,7 @@ class GraphsPageState extends State<GraphsPage>
     final preview = exerciseSets
         .where((summary) => summary.hasData)
         .firstOrNull;
-    final showPeek = preview != null;
+    final showPeek = preview?.hasPreview == true;
 
     Widget tile(BuildContext context, int index) {
       final summary = exerciseSets[index];
@@ -456,7 +453,7 @@ class GraphsPageState extends State<GraphsPage>
           SliverToBoxAdapter(
             child: Consumer<Setting>(
               builder: (context, settings, _) => settings.peekGraph
-                  ? _peekPreview(preview, settings.shortDateFormat)
+                  ? _peekPreview(preview!, settings.shortDateFormat)
                   : const SizedBox(),
             ),
           ),
@@ -536,10 +533,12 @@ class _GraphPreview extends StatefulWidget {
   const _GraphPreview({
     super.key,
     required this.summary,
+    required this.height,
     required this.builder,
   });
 
   final GraphExerciseSummary summary;
+  final double height;
   final Widget Function(List<GraphData>) builder;
 
   @override
@@ -556,9 +555,11 @@ class _GraphPreviewState extends State<_GraphPreview> {
     stream: _data,
     builder: (context, snapshot) {
       final data = snapshot.data;
-      return data == null || data.length < 2
-          ? const SizedBox.shrink()
-          : widget.builder(data);
+      return SizedBox(
+        key: const Key('graphs-peek-preview'),
+        height: widget.height,
+        child: data == null || data.length < 2 ? null : widget.builder(data),
+      );
     },
   );
 }

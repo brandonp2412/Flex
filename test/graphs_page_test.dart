@@ -274,6 +274,52 @@ void main() {
     });
   }
 
+  for (final size in [const Size(390, 800), const Size(1400, 900)]) {
+    testWidgets('Graph rows do not move when preview loads at $size', (
+      tester,
+    ) async {
+      final harness = await FlexTestHarness.create();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await harness.database.settings.update().write(
+        const SettingsCompanion(
+          showGlobalProgress: Value(false),
+          peekGraph: Value(true),
+          showImages: Value(false),
+        ),
+      );
+      for (final day in [15, 16]) {
+        await insertExerciseSetFixture(
+          harness.database,
+          'Preview press',
+          weight: day.toDouble(),
+          created: DateTime(2026, 10, day),
+        );
+      }
+      await harness.pump(
+        tester,
+        GraphsPage(tabController: MockTabController()),
+        surfaceSize: size,
+      );
+      for (var frame = 0; frame < 20; frame++) {
+        if (find.byType(GraphTile).evaluate().isNotEmpty) break;
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(find.byType(GraphTile), findsOneWidget);
+      expect(find.byType(FlexLineChart), findsNothing);
+      expect(
+        tester.getSize(find.byKey(const Key('graphs-peek-preview'))).height,
+        closeTo(size.height * 0.15, 0.1),
+      );
+      final before = tester.getRect(find.byType(GraphTile));
+      await tester.pumpAndSettle();
+      expect(find.byType(FlexLineChart), findsOneWidget);
+      expect(tester.getRect(find.byType(GraphTile)), before);
+    });
+  }
+
   testWidgets('Desktop preview retains its query across search rebuilds', (
     WidgetTester tester,
   ) async {

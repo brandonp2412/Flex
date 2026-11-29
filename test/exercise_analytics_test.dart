@@ -1,3 +1,6 @@
+import 'package:drift/drift.dart';
+import 'package:flex/database/database.dart';
+import 'package:flex/database/body_weight_repository.dart';
 import 'package:flex/constants.dart';
 import 'package:flex/database/exercise_analytics.dart';
 import 'package:flex/database/exercise_catalog.dart';
@@ -309,6 +312,116 @@ void main() {
       expect(global.map((row) => row.category).toList(), ['Back', 'Chest']);
       expect(global.last.value, 900);
       expect(global.map((row) => row.category), isNot(contains('Old')));
+    },
+  );
+
+  test('preview keeps complete recent days across query pages', () async {
+    final exercise = await ensureExerciseFixture(db, 'Preview lift');
+    await db.batch((batch) {
+      batch.insertAll(db.exerciseSets, [
+        for (var day = 1; day <= 25; day++)
+          for (var set = 0; set < 9; set++)
+            ExerciseSetsCompanion.insert(
+              exerciseId: exercise.id,
+              timestamp: DateTime(2026, 1, day, 12),
+              reps: Value(set.toDouble()),
+              loadKg: Value((day + set).toDouble()),
+            ),
+      ]);
+    });
+    final summary = (await watchGraphs().first).singleWhere(
+      (row) => row.exerciseId == exercise.id,
+    );
+    expect(summary.hasPreview, isTrue);
+    final expected = await getStrengthData(
+      target: summary.unit,
+      name: summary.name,
+      metric: StrengthMetric.bestWeight,
+      period: Period.day,
+      start: null,
+      end: null,
+      limit: 20,
+    );
+    final actual = await watchInitialGraphData(summary).first;
+    expect(actual, hasLength(20));
+    expect(
+      actual.map((point) => point.created),
+      expected.map((point) => point.created),
+    );
+    expect(
+      actual.map((point) => point.value),
+      expected.map((point) => point.value),
+    );
+    expect(actual.first.value, 14);
+    expect(actual.last.value, 33);
+  });
+
+  test(
+    'preview eligibility uses local days for cardio and body weight',
+    () async {
+      final exercise = await ensureExerciseFixture(
+        db,
+        'Preview run',
+        cardio: true,
+        unit: 'km',
+      );
+      await db.batch((batch) {
+        batch.insertAll(db.exerciseSets, [
+          for (final time in [
+            DateTime(2026, 1, 10, 8),
+            DateTime(2026, 1, 10, 23),
+            DateTime.now().add(const Duration(days: 7)),
+          ])
+            ExerciseSetsCompanion.insert(
+              exerciseId: exercise.id,
+              timestamp: time,
+              durationMs: const Value(60000),
+              distanceMetres: const Value(100),
+            ),
+        ]);
+      });
+      await recordBodyWeight(
+        db,
+        timestamp: DateTime(2026, 1, 10, 8),
+        weightKg: 80,
+      );
+      await recordBodyWeight(
+        db,
+        timestamp: DateTime(2026, 1, 10, 23),
+        weightKg: 81,
+      );
+      final before = await watchGraphs().first;
+      expect(
+        before.singleWhere((row) => row.exerciseId == exercise.id).hasPreview,
+        isFalse,
+      );
+      expect(before.singleWhere((row) => row.bodyWeight).hasPreview, isFalse);
+      await db.exerciseSets.insertOne(
+        ExerciseSetsCompanion.insert(
+          exerciseId: exercise.id,
+          timestamp: DateTime(2026, 1, 11),
+          durationMs: const Value(120000),
+          distanceMetres: const Value(500),
+        ),
+      );
+      await recordBodyWeight(
+        db,
+        timestamp: DateTime(2026, 1, 11),
+        weightKg: 82,
+      );
+      final after = await watchGraphs().first;
+      final cardio = after.singleWhere((row) => row.exerciseId == exercise.id);
+      final weight = after.singleWhere((row) => row.bodyWeight);
+      expect(cardio.hasPreview, isTrue);
+      expect(weight.hasPreview, isTrue);
+      expect(
+        (await watchInitialGraphData(cardio).first).map((point) => point.value),
+        [0.1, 0.25],
+      );
+      expect(
+        (await watchInitialGraphData(weight).first).map((point) => point.value),
+        [81, 82],
+      );
     },
   );
 

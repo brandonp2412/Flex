@@ -24,6 +24,7 @@ class GraphExerciseSummary {
     required this.distance,
     required this.created,
     this.hasData = true,
+    this.hasPreview = false,
     this.image,
     this.category,
   }) : normalizedName = name.toLowerCase();
@@ -31,6 +32,7 @@ class GraphExerciseSummary {
   final int? exerciseId;
   final bool bodyWeight;
   final bool hasData;
+  final bool hasPreview;
   final String name;
   final String normalizedName;
 
@@ -463,7 +465,27 @@ Future<List<StrengthData>> getGlobalData({
       .toList();
 }
 
+int _previewStart() => DateTime(0).millisecondsSinceEpoch ~/ 1000;
+
+int _previewEnd() =>
+    DateTime.now()
+        .toLocal()
+        .add(const Duration(days: 1))
+        .millisecondsSinceEpoch ~/
+    1000;
+
+DateTime _timestampDate(int seconds) =>
+    DateTime.fromMillisecondsSinceEpoch(seconds * 1000).toLocal();
+
+bool _hasPreviewDays(int? first, int? last) =>
+    first != null &&
+    last != null &&
+    _periodStart(_timestampDate(first), Period.day) !=
+        _periodStart(_timestampDate(last), Period.day);
+
 Stream<List<GraphExerciseSummary>> watchGraphs() {
+  final start = _previewStart();
+  final end = _previewEnd();
   return db
       .customSelect(
         '''
@@ -479,7 +501,19 @@ Stream<List<GraphExerciseSummary>> watchGraphs() {
             COALESCE(latest.reps, 0) AS reps,
             latest.duration_ms AS duration_ms,
             latest.distance_metres AS distance_metres,
-            latest.timestamp AS timestamp
+            latest.timestamp AS timestamp,
+            (
+              SELECT timestamp FROM exercise_sets
+              WHERE exercise_id = exercises.id
+                AND timestamp >= CASE WHEN exercises.kind = 'cardio' THEN ? ELSE -9223372036854775808 END
+                AND timestamp < CASE WHEN exercises.kind = 'cardio' THEN ? ELSE 9223372036854775807 END
+              ORDER BY timestamp ASC, id ASC LIMIT 1
+            ) AS first_preview_timestamp,
+            CASE WHEN exercises.kind = 'cardio' THEN (
+              SELECT timestamp FROM exercise_sets
+              WHERE exercise_id = exercises.id AND timestamp >= ? AND timestamp < ?
+              ORDER BY timestamp DESC, id DESC LIMIT 1
+            ) ELSE latest.timestamp END AS last_preview_timestamp
           FROM exercises
           LEFT JOIN categories ON categories.id = exercises.category_id
           LEFT JOIN exercise_sets AS latest ON latest.id = (
@@ -506,7 +540,9 @@ Stream<List<GraphExerciseSummary>> watchGraphs() {
             1.0 AS reps,
             NULL AS duration_ms,
             NULL AS distance_metres,
-            latest_weight.timestamp AS timestamp
+            latest_weight.timestamp AS timestamp,
+            (SELECT timestamp FROM body_weights ORDER BY timestamp ASC, id ASC LIMIT 1) AS first_preview_timestamp,
+            latest_weight.timestamp AS last_preview_timestamp
           FROM body_weights AS latest_weight
           WHERE latest_weight.id = (
             SELECT body_weights.id
@@ -517,7 +553,13 @@ Stream<List<GraphExerciseSummary>> watchGraphs() {
 
           ORDER BY timestamp DESC NULLS FIRST, name COLLATE NOCASE
         ''',
-        variables: [for (final entry in defaultExercises) Variable(entry.$1)],
+        variables: [
+          Variable(start),
+          Variable(end),
+          Variable(start),
+          Variable(end),
+          for (final entry in defaultExercises) Variable(entry.$1),
+        ],
         readsFrom: {
           db.exercises,
           db.categories,
@@ -534,6 +576,10 @@ Stream<List<GraphExerciseSummary>> watchGraphs() {
             exerciseId: result.readNullable<int>('exercise_id'),
             bodyWeight: result.read<int>('body_weight') != 0,
             hasData: timestamp != null,
+            hasPreview: _hasPreviewDays(
+              result.readNullable<int>('first_preview_timestamp'),
+              result.readNullable<int>('last_preview_timestamp'),
+            ),
             name: result.read<String>('name'),
             unit: unit,
             cardio: result.read<int>('cardio') != 0,
@@ -578,17 +624,127 @@ List<ExerciseSetView> _bodyWeightHistoryViews(List<BodyWeight> rows) => rows
     )
     .toList();
 
+Future<List<QueryRow>> _recentPreviewRows(
+  AppDatabase database,
+  GraphExerciseSummary summary,
+  int limit,
+  int start,
+  int end,
+) async {
+  const pageSize = 128;
+  final rows = <QueryRow>[];
+  final days = <DateTime>{};
+  (int, int)? cursor;
+  final bodyWeight = summary.bodyWeight;
+  while (true) {
+    final page = await database
+        .customSelect(
+          bodyWeight
+              ? 'SELECT id, timestamp, weight_kg FROM body_weights '
+                    '${cursor == null ? "" : "WHERE (timestamp, id) < (?, ?)"} '
+                    'ORDER BY timestamp DESC, id DESC LIMIT $pageSize'
+              : 'SELECT id, timestamp, reps, load_kg, duration_ms, distance_metres, incline '
+                    'FROM exercise_sets WHERE exercise_id = ? '
+                    '${summary.cardio ? "AND timestamp >= ? AND timestamp < ?" : ""} '
+                    '${cursor == null ? "" : "AND (timestamp, id) < (?, ?)"} '
+                    'ORDER BY timestamp DESC, id DESC LIMIT $pageSize',
+          variables: [
+            if (!bodyWeight) Variable(summary.exerciseId!),
+            if (!bodyWeight && summary.cardio) ...[
+              Variable(start),
+              Variable(end),
+            ],
+            if (cursor != null) ...[Variable(cursor.$1), Variable(cursor.$2)],
+          ],
+        )
+        .get();
+    for (final row in page) {
+      final timestamp = row.read<int>('timestamp');
+      final day = _periodStart(_timestampDate(timestamp), Period.day);
+      if (days.add(day) && days.length > limit) {
+        return rows.reversed.toList();
+      }
+      rows.add(row);
+      cursor = (timestamp, row.read<int>('id'));
+    }
+    if (page.length < pageSize) return rows.reversed.toList();
+  }
+}
+
 Stream<List<GraphData>> watchInitialGraphData(GraphExerciseSummary summary) {
+  final database = db;
   final cardio = summary.cardio && !summary.bodyWeight;
-  return watchExerciseGraphData(
-    name: summary.name,
-    target: summary.unit,
-    bodyWeight: summary.bodyWeight,
-    metric: cardio
-        ? (isWeightUnit(summary.unit) ? CardioMetric.weight : CardioMetric.pace)
-        : StrengthMetric.bestWeight,
-    limit: cardio ? 11 : 20,
-  );
+  final limit = cardio ? 11 : 20;
+  final start = _previewStart();
+  final end = _previewEnd();
+  final metric = cardio
+      ? (isWeightUnit(summary.unit) ? CardioMetric.weight : CardioMetric.pace)
+      : StrengthMetric.bestWeight;
+  return database
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          if (summary.bodyWeight)
+            database.bodyWeights
+          else
+            database.exerciseSets,
+        },
+      )
+      .watch()
+      .asyncMap(
+        (_) => database.transaction(() async {
+          final rows = await _recentPreviewRows(
+            database,
+            summary,
+            limit,
+            start,
+            end,
+          );
+          if (summary.bodyWeight) {
+            return _bodyWeightPoints(
+              [
+                for (final row in rows)
+                  BodyWeight(
+                    id: row.read<int>('id'),
+                    timestamp: _timestampDate(row.read<int>('timestamp')),
+                    weightKg: row.read<double>('weight_kg'),
+                  ),
+              ],
+              summary.unit,
+              Period.day,
+              limit,
+            );
+          }
+          return _exercisePoints(
+            [
+              for (final row in rows)
+                ExerciseSetView(
+                  id: row.read<int>('id'),
+                  name: summary.name,
+                  unit: summary.unit,
+                  cardio: cardio,
+                  category: summary.category,
+                  created: _timestampDate(row.read<int>('timestamp')),
+                  reps: row.readNullable<double>('reps') ?? 0,
+                  weight: displayLoad(
+                    summary.unit,
+                    row.readNullable<double>('load_kg'),
+                  ),
+                  distance: displayDistance(
+                    summary.unit,
+                    row.readNullable<double>('distance_metres'),
+                  ),
+                  duration: (row.readNullable<int>('duration_ms') ?? 0) / 60000,
+                  incline: row.readNullable<double>('incline'),
+                ),
+            ],
+            summary.unit,
+            metric,
+            Period.day,
+            limit,
+          );
+        }),
+      );
 }
 
 Stream<List<ExerciseSetView>> watchGraphHistory(
