@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "创造新纪录时显示鼓励消息",
+  "turnOffPositiveReinforcement": "关闭",
   "positiveMessagesEnabled": "鼓励消息现在会这样显示！",
   "recordEncouragement01": "太棒了！你真的很厉害。",
   "recordEncouragement02": "干得漂亮，王者！你的进步令人振奋。",

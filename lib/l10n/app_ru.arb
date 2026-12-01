@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "Показывать позитивные сообщения при новом рекорде",
+  "turnOffPositiveReinforcement": "Отключить",
   "positiveMessagesEnabled": "Позитивные сообщения появляются вот так!",
   "recordEncouragement01": "Отличная работа! Ты невероятен.",
   "recordEncouragement02": "Отлично, король! Твой прогресс вдохновляет.",

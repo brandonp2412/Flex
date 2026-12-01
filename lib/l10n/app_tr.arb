@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "Yeni bir rekor kırıldığında güzel mesajlar yaz",
+  "turnOffPositiveReinforcement": "Kapat",
   "positiveMessagesEnabled": "Olumlu mesajlar artık bu şekilde görünüyor!",
   "recordEncouragement01": "Aferin LAN! İnanılmazsın.",
   "recordEncouragement02": "Helal olsun kral! Keşke senin gibi olsam.",

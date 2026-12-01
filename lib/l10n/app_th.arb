@@ -1847,6 +1847,7 @@
   "@positiveNotificationsDescription": {
     "description": "Description of positive record notifications."
   },
+  "turnOffPositiveReinforcement": "ปิด",
   "positiveMessagesEnabled": "ตอนนี้ข้อความให้กำลังใจจะแสดงแบบนี้!",
   "@positiveMessagesEnabled": {
     "description": "Example toast shown when positive messages are enabled."

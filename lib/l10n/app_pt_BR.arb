@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "Exibir mensagens positivas quando um novo recorde for alcançado",
+  "turnOffPositiveReinforcement": "Desativar",
   "positiveMessagesEnabled": "Agora as mensagens positivas aparecem assim!",
   "recordEncouragement01": "Ótimo trabalho! Você é incrível.",
   "recordEncouragement02": "Mandou bem, rei! Seu progresso é inspirador.",

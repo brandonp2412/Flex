@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:drift/drift.dart' hide Column, View;
 import 'package:file_picker/file_picker.dart';
 import 'package:flex/app_confirmation.dart';
-import 'package:flex/app_message.dart';
+import 'package:flex/positive_reinforcement_message.dart';
 import 'package:flex/constants.dart';
 import 'package:flex/database/body_weight_repository.dart';
 import 'package:flex/database/database.dart';
@@ -528,11 +528,11 @@ class _EditSetPageState extends State<EditSetPage>
     talker.info('Created workout set');
 
     if (settings.notifications) {
-      final best = await isBestExerciseSet(db, inserted);
+      final best = await shouldCelebrateExerciseSet(db, inserted);
       if (best) {
         final random = Random();
         final randomMessage = messages[random.nextInt(messages.length)];
-        if (mounted) showAppMessage(randomMessage);
+        if (mounted) showPositiveReinforcementMessage(context, randomMessage);
       }
     }
 

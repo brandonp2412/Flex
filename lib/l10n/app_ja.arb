@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "新記録を達成したときに励ましのメッセージを表示します",
+  "turnOffPositiveReinforcement": "オフにする",
   "positiveMessagesEnabled": "ポジティブメッセージはこのように表示されます。",
   "recordEncouragement01": "よくできました！最高です。",
   "recordEncouragement02": "いいぞ、王者！その成長は刺激になります。",

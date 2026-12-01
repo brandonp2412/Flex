@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flex/desktop_editor_save_button.dart';
 import 'package:flex/sets/workout_input.dart';
 import 'package:flex/app_message.dart';
+import 'package:flex/positive_reinforcement_message.dart';
 import 'package:flex/sets/workout_unit_field.dart';
 import 'package:flex/sets/workout_number_field.dart';
 import 'dart:math';
@@ -603,12 +604,12 @@ class _StartPlanPageState extends State<StartPlanPage>
 
       if (!settings.notifications) return;
 
-      final best = await isBestExerciseSet(db, exerciseSet);
+      final best = await shouldCelebrateExerciseSet(db, exerciseSet);
       if (!best) return;
 
       final random = Random();
       final randomMessage = messages[random.nextInt(messages.length)];
-      if (mounted && random.nextDouble() < 0.3) showAppMessage(randomMessage);
+      if (mounted) showPositiveReinforcementMessage(context, randomMessage);
     } finally {
       _saving = false;
     }

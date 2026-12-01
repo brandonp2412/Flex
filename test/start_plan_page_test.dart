@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flex/bottom_nav.dart';
+import 'package:flex/constants.dart';
 import 'package:flex/custom_set_indicator.dart';
 import 'package:flex/database/exercise_set_repository.dart';
 import 'package:flex/database/database.dart';
@@ -49,6 +50,170 @@ class RecordingTimerState extends TimerState {
 }
 
 void main() {
+  testWidgets('planned workout always shows encouragement for a rep record', (
+    tester,
+  ) async {
+    final harness = await FlexTestHarness.create();
+    final database = harness.database;
+    final planId = await database.plans.insertOne(planFixture());
+    await insertPlanExerciseFixture(
+      database,
+      planId: planId,
+      exercise: 'Preacher curl',
+    );
+    await insertExerciseSetFixture(
+      database,
+      'Preacher curl',
+      reps: 3,
+      weight: 35,
+      created: DateTime(2025, 1, 1),
+    );
+    await insertExerciseSetFixture(
+      database,
+      'Preacher curl',
+      reps: 5,
+      weight: 30,
+      created: DateTime(2025, 1, 2),
+    );
+    await database.settings.update().write(
+      const SettingsCompanion(
+        notifications: Value(true),
+        notificationPermissionRequested: Value(true),
+        explainedPermissions: Value(true),
+        restTimers: Value(false),
+      ),
+    );
+    final plan =
+        await (database.plans.select()..where((row) => row.id.equals(planId)))
+            .getSingle();
+    await harness.pump(
+      tester,
+      StartPlanPage(plan: plan),
+      surfaceSize: const Size(390, 844),
+    );
+    await tester.pumpAndSettle();
+    tester.widget<EditableText>(textFieldWithLabel('Reps')).controller.text =
+        '6';
+    tester
+            .widget<EditableText>(textFieldWithLabel('Weight (kg)'))
+            .controller
+            .text =
+        '30';
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsOneWidget);
+    final context = tester.element(find.byType(StartPlanPage));
+    final messages = positiveReinforcementMessages(
+      AppLocalizations.of(context),
+    );
+    expect(
+      messages.any((message) => find.text(message).evaluate().isNotEmpty),
+      isTrue,
+    );
+    await tester.tap(find.text('Turn off'));
+    await tester.pumpAndSettle();
+    expect(
+      (await database.settings.select().getSingle()).notifications,
+      isFalse,
+    );
+    tester.widget<EditableText>(textFieldWithLabel('Reps')).controller.text =
+        '7';
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
+    expect(
+      (await ExerciseSetQuery(
+        database,
+        exerciseName: 'Preacher curl',
+      ).get()).first.reps,
+      7,
+    );
+  });
+
+  testWidgets('planned workout suppresses repeats after reopening', (
+    tester,
+  ) async {
+    final harness = await FlexTestHarness.create();
+    final database = harness.database;
+    final planId = await database.plans.insertOne(planFixture());
+    await insertPlanExerciseFixture(
+      database,
+      planId: planId,
+      exercise: 'Preacher curl',
+    );
+    await insertExerciseSetFixture(
+      database,
+      'Preacher curl',
+      reps: 3,
+      weight: 35,
+      created: DateTime(2025, 1, 1),
+    );
+    await insertExerciseSetFixture(
+      database,
+      'Preacher curl',
+      reps: 5,
+      weight: 30,
+      created: DateTime(2025, 1, 2),
+    );
+    await database.settings.update().write(
+      const SettingsCompanion(
+        notifications: Value(true),
+        notificationPermissionRequested: Value(true),
+        explainedPermissions: Value(true),
+        restTimers: Value(false),
+      ),
+    );
+    final plan =
+        await (database.plans.select()..where((row) => row.id.equals(planId)))
+            .getSingle();
+    await harness.pump(
+      tester,
+      StartPlanPage(plan: plan),
+      surfaceSize: const Size(390, 844),
+    );
+    await tester.pumpAndSettle();
+    tester.widget<EditableText>(textFieldWithLabel('Reps')).controller.text =
+        '6';
+    tester
+            .widget<EditableText>(textFieldWithLabel('Weight (kg)'))
+            .controller
+            .text =
+        '30';
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsOneWidget);
+    final context = tester.element(find.byType(StartPlanPage));
+    final messages = positiveReinforcementMessages(
+      AppLocalizations.of(context),
+    );
+    expect(
+      messages.any((message) => find.text(message).evaluate().isNotEmpty),
+      isTrue,
+    );
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await harness.pump(tester, const Scaffold());
+    await tester.pumpAndSettle();
+    await harness.pump(tester, StartPlanPage(plan: plan));
+    await tester.pumpAndSettle();
+    expect(
+      (await database.settings.select().getSingle()).notifications,
+      isTrue,
+    );
+    tester.widget<EditableText>(textFieldWithLabel('Reps')).controller.text =
+        '7';
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
+    expect(
+      (await ExerciseSetQuery(
+        database,
+        exerciseName: 'Preacher curl',
+      ).get()).first.reps,
+      7,
+    );
+  });
+
   testWidgets(
     'exercise selection applies saved values without zeroing fields',
     (WidgetTester tester) async {

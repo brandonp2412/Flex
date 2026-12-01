@@ -1847,6 +1847,7 @@
   "@positiveNotificationsDescription": {
     "description": "Description of positive record notifications."
   },
+  "turnOffPositiveReinforcement": "Matikan",
   "positiveMessagesEnabled": "Mesej positif kini akan tampil seperti ini!",
   "@positiveMessagesEnabled": {
     "description": "Example toast shown when positive messages are enabled."

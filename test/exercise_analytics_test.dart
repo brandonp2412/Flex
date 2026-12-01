@@ -446,6 +446,137 @@ void main() {
     expect(await isBestExerciseSet(db, second), isTrue);
   });
 
+  test(
+    'rep records at a previously lifted weight count below max load',
+    () async {
+      final now = DateTime.now().toLocal();
+      await insertExerciseSetFixture(
+        db,
+        'Preacher curl',
+        reps: 5,
+        weight: 30,
+        created: now.subtract(const Duration(days: 7)),
+      );
+      await insertExerciseSetFixture(
+        db,
+        'Preacher curl',
+        reps: 3,
+        weight: 35,
+        created: now.subtract(const Duration(days: 5)),
+      );
+      final record = await insertExerciseSetFixture(
+        db,
+        'Preacher curl',
+        reps: 6,
+        weight: 30,
+        created: now,
+      );
+      expect(await isBestExerciseSet(db, record), isTrue);
+      final tie = await insertExerciseSetFixture(
+        db,
+        'Preacher curl',
+        reps: 6,
+        weight: 30,
+        created: now,
+      );
+      expect(await isBestExerciseSet(db, tie), isFalse);
+      final lighter = await insertExerciseSetFixture(
+        db,
+        'Preacher curl',
+        reps: 10,
+        weight: 25,
+        created: now,
+      );
+      expect(await isBestExerciseSet(db, lighter), isFalse);
+      final heavier = await insertExerciseSetFixture(
+        db,
+        'Preacher curl',
+        reps: 1,
+        weight: 40,
+        created: now,
+      );
+      expect(await isBestExerciseSet(db, heavier), isTrue);
+    },
+  );
+
+  test('celebrates only the first record per exercise and workout', () async {
+    final day = DateTime(2026, 1, 15, 12);
+    final firstWorkout = await db.workouts.insertOne(
+      WorkoutsCompanion.insert(startedAt: day),
+    );
+    final nextWorkout = await db.workouts.insertOne(
+      WorkoutsCompanion.insert(startedAt: day.add(const Duration(hours: 3))),
+    );
+    for (final exercise in ['Curl', 'Row']) {
+      await insertExerciseSetFixture(
+        db,
+        exercise,
+        reps: 5,
+        weight: 30,
+        created: day.subtract(const Duration(days: 1)),
+      );
+    }
+    Future<ExerciseSetView> save(String name, double reps, int workout) =>
+        insertExerciseSetFixture(
+          db,
+          name,
+          reps: reps,
+          weight: 30,
+          created: day,
+          workoutId: workout,
+        );
+    final warmup = await save('Curl', 4, firstWorkout);
+    expect(await shouldCelebrateExerciseSet(db, warmup), isFalse);
+    final record = await save('Curl', 6, firstWorkout);
+    expect(await shouldCelebrateExerciseSet(db, record), isTrue);
+    final repeat = await save('Curl', 7, firstWorkout);
+    expect(await isBestExerciseSet(db, repeat), isTrue);
+    expect(await shouldCelebrateExerciseSet(db, repeat), isFalse);
+    expect(
+      await shouldCelebrateExerciseSet(db, await save('Row', 6, firstWorkout)),
+      isTrue,
+    );
+    expect(
+      await shouldCelebrateExerciseSet(db, await save('Curl', 8, nextWorkout)),
+      isTrue,
+    );
+  });
+
+  test('unplanned records are limited by local history day', () async {
+    final day = DateTime(2026, 1, 15, 12);
+    await insertExerciseSetFixture(
+      db,
+      'Curl',
+      reps: 5,
+      weight: 30,
+      created: day.subtract(const Duration(days: 1)),
+    );
+    final record = await insertExerciseSetFixture(
+      db,
+      'Curl',
+      reps: 6,
+      weight: 30,
+      created: day,
+    );
+    expect(await shouldCelebrateExerciseSet(db, record), isTrue);
+    final repeat = await insertExerciseSetFixture(
+      db,
+      'Curl',
+      reps: 7,
+      weight: 30,
+      created: day.add(const Duration(minutes: 5)),
+    );
+    expect(await shouldCelebrateExerciseSet(db, repeat), isFalse);
+    final tomorrow = await insertExerciseSetFixture(
+      db,
+      'Curl',
+      reps: 8,
+      weight: 30,
+      created: day.add(const Duration(days: 1)),
+    );
+    expect(await shouldCelebrateExerciseSet(db, tomorrow), isTrue);
+  });
+
   test('best-set detection preserves cardio ranking', () async {
     final now = DateTime.now().toLocal();
     final loadedFirst = await insertExerciseSetFixture(

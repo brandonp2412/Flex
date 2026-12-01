@@ -1931,6 +1931,10 @@
   "@positiveNotificationsDescription": {
     "description": "Description of positive record notifications."
   },
+  "turnOffPositiveReinforcement": "Turn off",
+  "@turnOffPositiveReinforcement": {
+    "description": "Action on a record encouragement message that disables positive reinforcement."
+  },
   "positiveMessagesEnabled": "Positive messages appear now like this!",
   "@positiveMessagesEnabled": {
     "description": "Example toast shown when positive messages are enabled."

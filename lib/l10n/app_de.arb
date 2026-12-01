@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "Motivierende Nachrichten bei einem neuen Rekord anzeigen",
+  "turnOffPositiveReinforcement": "Deaktivieren",
   "positiveMessagesEnabled": "Motivierende Nachrichten werden jetzt so angezeigt!",
   "recordEncouragement01": "Starke Leistung! Du bist unglaublich.",
   "recordEncouragement02": "Sehr stark! Dein Fortschritt ist inspirierend.",

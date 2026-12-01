@@ -1,4 +1,4 @@
-import 'package:flex/app_message.dart';
+import 'package:flex/positive_reinforcement_message.dart';
 import 'package:flex/settings/setting_choice.dart';
 import 'package:flex/settings/setting_toggle.dart';
 import 'package:drift/drift.dart' hide Column;
@@ -94,7 +94,10 @@ getWorkoutSettingGroups(BuildContext context, String term, Setting settings) {
                 ),
               );
               if (!settings.notifications)
-                showAppMessage(l10n.positiveMessagesEnabled);
+                showPositiveReinforcementMessage(
+                  context,
+                  l10n.positiveMessagesEnabled,
+                );
             },
             trailing: Switch(
               value: settings.notifications,

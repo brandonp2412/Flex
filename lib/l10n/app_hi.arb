@@ -1847,6 +1847,7 @@
   "@positiveNotificationsDescription": {
     "description": "Description of positive record notifications."
   },
+  "turnOffPositiveReinforcement": "बंद करें",
   "positiveMessagesEnabled": "सकारात्मक संदेश अब ऐसे दिखाई देंगे!",
   "@positiveMessagesEnabled": {
     "description": "Example toast shown when positive messages are enabled."

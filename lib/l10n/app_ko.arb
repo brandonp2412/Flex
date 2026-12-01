@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "새 기록을 달성하면 응원 메시지를 표시합니다",
+  "turnOffPositiveReinforcement": "끄기",
   "positiveMessagesEnabled": "긍정적인 메시지가 이제 이렇게 표시됩니다!",
   "recordEncouragement01": "잘했어요! 정말 대단합니다.",
   "recordEncouragement02": "멋져요, 왕이여! 발전이 정말 인상적입니다.",

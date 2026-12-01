@@ -469,6 +469,7 @@
     "description": "Label for the setting that shows encouraging messages after new records."
   },
   "positiveNotificationsDescription": "Toon motiverende berichten wanneer je een nieuw record behaalt",
+  "turnOffPositiveReinforcement": "Uitschakelen",
   "positiveMessagesEnabled": "Positieve berichten verschijnen nu zo!",
   "recordEncouragement01": "Goed gedaan! Je bent geweldig.",
   "recordEncouragement02": "Lekker bezig, koning! Je vooruitgang is inspirerend.",

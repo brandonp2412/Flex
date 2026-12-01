@@ -296,15 +296,63 @@ Future<int> deleteExerciseSets(AppDatabase database, Iterable<int> ids) {
 Future<bool> isBestExerciseSet(
   AppDatabase database,
   ExerciseSetView exerciseSet,
+) => _isBestExerciseSet(database, exerciseSet);
+
+Future<bool> shouldCelebrateExerciseSet(
+  AppDatabase database,
+  ExerciseSetView exerciseSet,
 ) async {
+  final current =
+      await (database.exerciseSets.select()
+            ..where((set) => set.id.equals(exerciseSet.id)))
+          .getSingleOrNull();
+  if (current == null ||
+      !await _isBestExerciseSet(database, exerciseSet, beforeId: current.id)) {
+    return false;
+  }
+
+  final day = current.timestamp.toLocal();
+  final start = DateTime(day.year, day.month, day.day);
+  final end = DateTime(day.year, day.month, day.day + 1);
+  final earlier =
+      await (database.exerciseSets.select()..where(
+            (set) =>
+                set.exerciseId.equals(current.exerciseId) &
+                set.id.isSmallerThanValue(current.id) &
+                (current.workoutId != null
+                    ? set.workoutId.equals(current.workoutId!)
+                    : set.workoutId.isNull() &
+                          set.timestamp.isBiggerOrEqualValue(start) &
+                          set.timestamp.isSmallerThanValue(end)),
+          ))
+          .get();
+  for (final prior in earlier) {
+    final view = await ExerciseSetQuery(
+      database,
+      ids: [prior.id],
+    ).firstOrNull();
+    if (view != null &&
+        await _isBestExerciseSet(database, view, beforeId: prior.id)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+Future<bool> _isBestExerciseSet(
+  AppDatabase database,
+  ExerciseSetView exerciseSet, {
+  int? beforeId,
+}) async {
   final ids = database.exercises.selectOnly()
     ..addColumns([database.exercises.id])
     ..where(database.exercises.name.equals(exerciseSet.name));
-  final previous = database.exerciseSets.select()
-    ..where(
-      (set) =>
-          set.exerciseId.isInQuery(ids) & set.id.isNotValue(exerciseSet.id),
-    );
+  Expression<bool> priorSet($ExerciseSetsTable set) =>
+      set.exerciseId.isInQuery(ids) &
+      (beforeId == null
+          ? set.id.isNotValue(exerciseSet.id)
+          : set.id.isSmallerThanValue(beforeId));
+  final previous = database.exerciseSets.select()..where(priorSet);
 
   final weightedCardio = exerciseSet.cardio && isWeightUnit(exerciseSet.unit);
 
@@ -344,6 +392,22 @@ Future<bool> isBestExerciseSet(
       ? (best.durationMs ?? 0) / 60000
       : best.reps ?? 0;
   final secondary = weightedCardio ? exerciseSet.duration : exerciseSet.reps;
-  return exerciseSet.weight > bestWeight ||
-      (exerciseSet.weight == bestWeight && secondary > bestSecondary);
+  if (exerciseSet.weight > bestWeight) return true;
+  if (weightedCardio || exerciseSet.weight == bestWeight) {
+    return exerciseSet.weight == bestWeight && secondary > bestSecondary;
+  }
+  final weightKg = storedExerciseLoad(exerciseSet) ?? 0.0;
+  final sameWeightBest =
+      await (database.exerciseSets.select()
+            ..where(
+              (set) =>
+                  priorSet(set) &
+                  ifNull(set.loadKg, const Constant(0.0)).equals(weightKg),
+            )
+            ..orderBy([
+              (set) => OrderingTerm.desc(ifNull(set.reps, const Constant(0.0))),
+            ])
+            ..limit(1))
+          .getSingleOrNull();
+  return sameWeightBest != null && secondary > (sameWeightBest.reps ?? 0);
 }
