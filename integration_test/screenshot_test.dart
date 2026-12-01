@@ -88,10 +88,13 @@ void main() {
       await app.db.delete(app.db.planExercises).go();
       await app.db.delete(app.db.plans).go();
 
-      await seedGraphFixtures(app.db);
+      await seedGraphFixtures(app.db, screenshots: true);
       await db.plans.insertAll(screenshotPlans);
       for (final entry in screenshotPlanExercises.entries) {
-        for (final exercise in entry.value) {
+        for (final exercise in [
+          ...entry.value,
+          if (entry.key == 3) 'Touching bro',
+        ]) {
           await insertPlanExerciseFixture(
             db,
             planId: entry.key,
@@ -175,7 +178,7 @@ void main() {
           final set = await insertGraphSet(
             db,
             'Barbell shoulder press',
-            50 + (index * 2.5),
+            180 + (index * 2.5),
             reps: 8,
             date: today.subtract(Duration(minutes: index)),
             workoutId: workout.id,
@@ -185,8 +188,8 @@ void main() {
         for (var index = 0; index < 2; index++) {
           final set = await insertGraphSet(
             db,
-            'Crunch',
-            25,
+            'Touching bro',
+            300,
             reps: 12,
             date: today.subtract(Duration(minutes: 10 + index)),
             workoutId: workout.id,
@@ -266,6 +269,7 @@ void main() {
           'Dumbbell lateral raise',
           'Barbell biceps curl',
           'Triceps dip',
+          'Touching bro',
         ]) {
           await insertPlanExerciseFixture(
             db,

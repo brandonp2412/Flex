@@ -154,6 +154,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
               onPressed: confirm,
               label: Text(context.l10n.actionConfirm),
               icon: const Icon(Icons.check),
+              bottomPadding: 0,
             ),
     );
   }

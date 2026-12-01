@@ -118,16 +118,49 @@ Future<ExerciseSetView> insertGraphSet(
   );
 }
 
-Future<void> seedGraphFixtures(AppDatabase database) async {
+Future<void> seedGraphFixtures(
+  AppDatabase database, {
+  bool screenshots = false,
+}) async {
   for (final entry in exercisesToPopulateTestDb.entries) {
-    await insertGraphSet(database, entry.key, entry.value);
+    await insertGraphSet(
+      database,
+      entry.key,
+      screenshots && entry.key == screenshotExercise ? 300 : entry.value,
+    );
+  }
+
+  if (screenshots) {
+    final examples = <(String, String, double)>[
+      ('Touching bro', 'Arms', 300),
+      ('Barbell bench press', 'Chest', 250),
+      ('Barbell bent-over row', 'Back', 210),
+      ('Squat', 'Legs', 350),
+      ('Barbell shoulder press', 'Shoulders', 180),
+    ];
+    for (final (name, category, weight) in examples) {
+      for (var day = 0; day < 10; day++) {
+        await insertGraphSet(
+          database,
+          name,
+          weight - day * 5 + (day % 3) * 2.5,
+          category: category,
+          date: graphFixtureNow.subtract(Duration(days: day * 4)),
+        );
+      }
+    }
   }
 
   for (final element in graphData) {
     await insertGraphSet(
       database,
       screenshotExercise,
-      element.weight,
+      screenshots
+          ? 240 +
+                (36 - graphFixtureNow.difference(element.dateTime).inDays) *
+                    1.5 +
+                element.weight
+          : element.weight,
       reps: element.reps,
       date: element.dateTime,
     );
