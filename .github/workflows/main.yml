@@ -59,10 +59,6 @@ jobs:
           echo "$PWD/flutter/bin" >> "$GITHUB_PATH"
           flutter/bin/flutter config --no-analytics
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Build screenshot fixtures
         run: |
           flutter pub get --enforce-lockfile
@@ -70,12 +66,12 @@ jobs:
 
       - name: Install Chromium
         run: |
-          python -m pip install patchright==1.64.4
-          python -m patchright install --with-deps chromium
+          google-chrome --version
+          chromedriver --version
 
       - name: Capture all screenshot profiles
         run: |
-          python scripts/capture-screenshots.py --web build/web --output "$RUNNER_TEMP/flex-screenshots"
+          dart run tool/capture_screenshots.dart --chrome-binary "$(command -v google-chrome)" --jobs 2 --web build/web --output "$RUNNER_TEMP/flex-screenshots"
           for device in phoneScreenshots sevenInchScreenshots tenInchScreenshots; do
             cp "$RUNNER_TEMP/flex-screenshots/$device/"*.png "fastlane/metadata/android/en-US/images/$device/"
           done
@@ -85,7 +81,7 @@ jobs:
 
       - name: Capture full screenshot gallery
         run: |
-          python scripts/capture-screenshots.py --full --web build/web --output "$RUNNER_TEMP/flex-screenshots" --gallery "$RUNNER_TEMP/flex-gallery"
+          dart run tool/capture_screenshots.dart --chrome-binary "$(command -v google-chrome)" --jobs 2 --full --web build/web --output "$RUNNER_TEMP/flex-screenshots" --gallery "$RUNNER_TEMP/flex-gallery"
 
       - name: Upload full screenshot gallery
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

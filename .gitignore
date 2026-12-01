@@ -65,4 +65,3 @@ coverage/
 /android/build/
 
 # Browser performance tool dependencies
-scripts/web-perf/node_modules/
