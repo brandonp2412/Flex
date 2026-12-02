@@ -91,14 +91,14 @@ void main() {
       await seedGraphFixtures(app.db, screenshots: true);
       await db.plans.insertAll(screenshotPlans);
       for (final entry in screenshotPlanExercises.entries) {
-        for (final exercise in [
-          ...entry.value,
-          if (entry.key == 3) 'Touching bro',
-        ]) {
+        final exercises = [...entry.value];
+        if (entry.key == 3) exercises.insert(1, 'Touching bro');
+        for (final (index, exercise) in exercises.indexed) {
           await insertPlanExerciseFixture(
             db,
             planId: entry.key,
             exercise: exercise,
+            sequence: index,
           );
         }
       }

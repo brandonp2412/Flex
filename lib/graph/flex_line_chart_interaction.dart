@@ -64,7 +64,8 @@ class _FlexLineChartInteractionState extends State<FlexLineChartInteraction> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final colorTheme = Theme.of(context);
+    final dark = colorTheme.brightness == Brightness.dark;
     final theme = dark ? DrafterThemeColors.dark : DrafterThemeColors.light;
 
     return LayoutBuilder(
@@ -113,6 +114,7 @@ class _FlexLineChartInteractionState extends State<FlexLineChartInteraction> {
                             scene: scene,
                             theme: theme,
                             rowLabel: widget.rowLabel,
+                            surface: colorTheme.colorScheme.surface,
                           ),
                         ),
                       ),

@@ -8,12 +8,14 @@ class FlexLineTooltipPainter extends CustomPainter {
   final ValueNotifier<int?> activeIndex;
   final ChartScene scene;
   final DrafterThemeColors theme;
+  final Color surface;
   final String Function(PlotMark mark) rowLabel;
 
   FlexLineTooltipPainter({
     required this.activeIndex,
     required this.scene,
     required this.theme,
+    required this.surface,
     required this.rowLabel,
   }) : super(repaint: activeIndex);
 
@@ -33,9 +35,14 @@ class FlexLineTooltipPainter extends CustomPainter {
       top: bounds.top,
       bottom: bounds.bottom,
       lineColor: theme.crosshair,
-      markers: [for (final mark in marks) mark.center],
-      markerColors: [for (final mark in marks) mark.color],
     );
+    final centerPaint = Paint()..color = surface;
+    final ringPaint = Paint();
+    for (final mark in marks) {
+      canvas
+        ..drawCircle(mark.center, 5.5, ringPaint..color = mark.color)
+        ..drawCircle(mark.center, 3.5, centerPaint);
+    }
     final title = marks.first.label.isEmpty ? null : marks.first.label;
     drawFlexChartTooltip(
       canvas,
@@ -63,5 +70,6 @@ class FlexLineTooltipPainter extends CustomPainter {
   bool shouldRepaint(covariant FlexLineTooltipPainter oldDelegate) =>
       oldDelegate.scene != scene ||
       oldDelegate.theme != theme ||
+      oldDelegate.surface != surface ||
       oldDelegate.rowLabel != rowLabel;
 }
