@@ -290,30 +290,31 @@ class GraphsPageState extends State<GraphsPage>
             maxWidth: dataMaxWidth,
             desktopPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: searchListBody(
-              list: exerciseSets.isEmpty && !showProgress
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: appSearchHeight),
-                      child: AppEmptyState(
-                        icon: Icons.search_off_rounded,
-                        title: context.l10n.noGraphsFound,
-                        message: _search.trim().isEmpty
-                            ? context.l10n.completeSetForFirstGraph
-                            : context.l10n.nothingMatchesGraphSearch(
-                                _search.trim(),
-                              ),
-                        actionLabel: _search.trim().isEmpty
-                            ? context.l10n.addExercise
-                            : context.l10n.addNamed(_search.trim()),
-                        actionIcon: Icons.add_rounded,
-                        onAction: () => Navigator.of(context).push(
-                          FlexPageRoute(
-                            builder: (context) =>
-                                ExerciseEditorPage.add(name: _search),
+              list: switch (true) {
+                _ when exerciseSets.isEmpty && !showProgress => Padding(
+                  padding: const EdgeInsets.only(top: appSearchHeight),
+                  child: AppEmptyState(
+                    icon: Icons.search_off_rounded,
+                    title: context.l10n.noGraphsFound,
+                    message: _search.trim().isEmpty
+                        ? context.l10n.completeSetForFirstGraph
+                        : context.l10n.nothingMatchesGraphSearch(
+                            _search.trim(),
                           ),
-                        ),
+                    actionLabel: _search.trim().isEmpty
+                        ? context.l10n.addExercise
+                        : context.l10n.addNamed(_search.trim()),
+                    actionIcon: Icons.add_rounded,
+                    onAction: () => Navigator.of(context).push(
+                      FlexPageRoute(
+                        builder: (context) =>
+                            ExerciseEditorPage.add(name: _search),
                       ),
-                    )
-                  : graphList(context, exerciseSets, showProgress),
+                    ),
+                  ),
+                ),
+                _ => graphList(context, exerciseSets, showProgress),
+              },
               search: AppSearch(
                 hintText: context.l10n.searchGraphs,
                 controller: _selection,

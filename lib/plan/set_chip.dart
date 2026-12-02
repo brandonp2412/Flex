@@ -44,13 +44,15 @@ class SetChip extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: previous
-            ? (onPreviousTap == null ? null : () => onPreviousTap!(exerciseSet))
-            : () => Navigator.of(context).push(
-                FlexPageRoute(
-                  builder: (context) => EditSetPage(exerciseSet: exerciseSet),
-                ),
-              ),
+        onTap: switch (true) {
+          _ when previous =>
+            (onPreviousTap == null ? null : () => onPreviousTap!(exerciseSet)),
+          _ => () => Navigator.of(context).push(
+            FlexPageRoute(
+              builder: (context) => EditSetPage(exerciseSet: exerciseSet),
+            ),
+          ),
+        },
         child: Stack(
           children: [
             Padding(

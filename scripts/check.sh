@@ -20,6 +20,7 @@ git diff --exit-code -- lib test pubspec.lock
 
 echo "== analyzing =="
 flutter analyze
+dart run dart_code_linter:metrics analyze --fatal-style lib test integration_test tool
 
 echo "== testing =="
 flutter test

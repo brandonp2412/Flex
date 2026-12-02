@@ -301,32 +301,33 @@ class _MergeGraphsPageState extends State<MergeGraphsPage> {
           ],
         ),
       ),
-      bottomNavigationBar: desktop
-          ? null
-          : SafeArea(
-              minimum: EdgeInsets.fromLTRB(
-                20,
-                12,
-                20,
-                dockVisible ? bottomNavHeight + 16 : 20,
-              ),
-              child: Center(
-                heightFactor: 1,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 640),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: FilledButton.icon(
-                      key: const Key('confirm-merge-graphs'),
-                      onPressed: _compatible && !_merging ? _merge : null,
-                      icon: const Icon(Icons.merge_type_rounded),
-                      label: Text(context.l10n.mergeGraphs),
-                    ),
-                  ),
+      bottomNavigationBar: switch (true) {
+        _ when desktop => null,
+        _ => SafeArea(
+          minimum: EdgeInsets.fromLTRB(
+            20,
+            12,
+            20,
+            dockVisible ? bottomNavHeight + 16 : 20,
+          ),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: FilledButton.icon(
+                  key: const Key('confirm-merge-graphs'),
+                  onPressed: _compatible && !_merging ? _merge : null,
+                  icon: const Icon(Icons.merge_type_rounded),
+                  label: Text(context.l10n.mergeGraphs),
                 ),
               ),
             ),
+          ),
+        ),
+      },
     );
   }
 }

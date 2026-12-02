@@ -141,15 +141,10 @@ Set<String> expectedNames(String theme) =>
     theme == 'store' ? storeFiles.toSet() : fullFiles.toSet();
 Directory captureDirectory(Directory root, String theme, String profile) =>
     Directory(
-      p.join(
-        root.path,
-        theme == 'store'
-            ? ''
-            : theme == 'dark'
-            ? 'full'
-            : p.join('full', theme),
-        profile,
-      ),
+      p.join(root.path, switch (true) {
+        _ when theme == 'store' => '',
+        _ => theme == 'dark' ? 'full' : p.join('full', theme),
+      }, profile),
     );
 
 void validatePng(List<int> bytes, Profile profile) {

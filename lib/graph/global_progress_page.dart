@@ -213,18 +213,23 @@ class _GlobalProgressPageState extends GraphFilterState<GlobalProgressPage> {
               const SizedBox(height: 8),
               Expanded(
                 flex: 3,
-                child: hasError
-                    ? const AppErrorState()
-                    : data.isEmpty
-                    ? AppEmptyState(
-                        icon: Icons.show_chart_rounded,
-                        title: context.l10n.noDataYet,
-                        message: context.l10n.completeSetsForProgress,
-                      )
-                    : Padding(
-                        padding: const EdgeInsets.only(right: 32.0, top: 16.0),
-                        child: lineChart,
-                      ),
+                child: switch (true) {
+                  _ when hasError => const AppErrorState(),
+                  _ =>
+                    data.isEmpty
+                        ? AppEmptyState(
+                            icon: Icons.show_chart_rounded,
+                            title: context.l10n.noDataYet,
+                            message: context.l10n.completeSetsForProgress,
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(
+                              right: 32.0,
+                              top: 16.0,
+                            ),
+                            child: lineChart,
+                          ),
+                },
               ),
               if (data.isNotEmpty) ...[
                 const SizedBox(height: 8),

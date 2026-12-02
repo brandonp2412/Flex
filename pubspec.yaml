@@ -39,6 +39,7 @@ dependencies:
   drift_dev: ^2.35.3
   drafter: ^0.3.0
 dev_dependencies:
+  dart_code_linter: 4.4.5
   args: ^2.7.0
   shelf: ^1.4.2
   shelf_static: ^1.1.3

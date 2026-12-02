@@ -120,18 +120,17 @@ class _PlanTileState extends State<PlanTile> {
       ),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: 4),
-        child: widget.exercises == null
-            ? const SizedBox.shrink()
-            : Text(
-                widget.exercises!
-                    .map((entry) => entry.exercise.name)
-                    .join('  •  '),
-                maxLines: desktop ? 2 : null,
-                overflow: desktop ? TextOverflow.ellipsis : null,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
+        child: switch (true) {
+          _ when widget.exercises == null => const SizedBox.shrink(),
+          _ => Text(
+            widget.exercises!.map((entry) => entry.exercise.name).join('  •  '),
+            maxLines: desktop ? 2 : null,
+            overflow: desktop ? TextOverflow.ellipsis : null,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+          ),
+        },
       ),
       leading: leading,
       trailing: Builder(

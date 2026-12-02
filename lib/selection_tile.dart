@@ -36,11 +36,10 @@ class SelectionTile extends StatelessWidget {
     final card = desktop && !grouped;
     final colors = Theme.of(context).colorScheme;
     final tile = Material(
-      color: selected
-          ? colors.primary.withValues(alpha: .18)
-          : card
-          ? colors.surfaceContainerLow
-          : Colors.transparent,
+      color: switch (true) {
+        _ when selected => colors.primary.withValues(alpha: .18),
+        _ => card ? colors.surfaceContainerLow : Colors.transparent,
+      },
       borderRadius: card ? BorderRadius.circular(16) : null,
       clipBehavior: card ? Clip.antiAlias : Clip.none,
       child: ListTile(

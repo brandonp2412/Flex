@@ -35,22 +35,20 @@ class FlexSearchBar extends StatelessWidget {
       builder: (context, value, _) {
         final selection = onClearSelection;
         final empty = value.text.isEmpty;
-        final icon = selection != null
-            ? Icons.arrow_back
-            : empty
-            ? Icons.search
-            : Icons.close_rounded;
+        final icon = switch (true) {
+          _ when selection != null => Icons.arrow_back,
+          _ => empty ? Icons.search : Icons.close_rounded,
+        };
         return SizedBox(
           width: 24,
           height: 48,
           child: IconButton(
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
-            tooltip: selection != null
-                ? context.l10n.clearSelection
-                : empty
-                ? context.l10n.searchHint
-                : context.l10n.clearSearch,
+            tooltip: switch (true) {
+              _ when selection != null => context.l10n.clearSelection,
+              _ => empty ? context.l10n.searchHint : context.l10n.clearSearch,
+            },
             onPressed: () {
               if (selection != null) {
                 selection();

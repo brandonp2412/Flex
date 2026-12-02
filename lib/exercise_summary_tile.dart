@@ -65,11 +65,15 @@ class ExerciseSummaryTile extends StatelessWidget {
         builder: (context, dateFormat, child) {
           final text = Text(
             emptyLabel ??
-                (showTime
-                    ? TimeOfDay.fromDateTime(created).format(context)
-                    : dateFormat == 'timeago'
-                    ? formatRelativeTime(context, created)
-                    : formatDisplayDate(context, created, dateFormat)),
+                (switch (true) {
+                  _ when showTime => TimeOfDay.fromDateTime(
+                    created,
+                  ).format(context),
+                  _ =>
+                    dateFormat == 'timeago'
+                        ? formatRelativeTime(context, created)
+                        : formatDisplayDate(context, created, dateFormat),
+                }),
             style: grouped
                 ? null
                 : theme.textTheme.bodySmall?.copyWith(
@@ -81,15 +85,16 @@ class ExerciseSummaryTile extends StatelessWidget {
               : Padding(padding: const EdgeInsets.only(top: 3), child: text);
         },
       ),
-      trailing: grouped || emptyLabel != null
-          ? null
-          : Text(
-              summary,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: graph ? theme.colorScheme.onSurface : null,
-              ),
-            ),
+      trailing: switch (true) {
+        _ when grouped || emptyLabel != null => null,
+        _ => Text(
+          summary,
+          style: theme.textTheme.bodyLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: graph ? theme.colorScheme.onSurface : null,
+          ),
+        ),
+      },
     );
   }
 }

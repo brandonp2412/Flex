@@ -120,29 +120,29 @@ class _SettingsContentState extends State<SettingsContent>
             const SizedBox(height: 8),
             Expanded(
               child: ResponsiveSettingsList(
-                children: _searchCtrl.text.isNotEmpty
-                    ? filtered
-                    : [
-                        for (final category in SettingsCategory.values)
-                          ListTile(
-                            leading: Icon(category.presentation(context).$1),
-                            title: Text(category.presentation(context).$2),
-                            subtitle: Text(category.presentation(context).$3),
-                            trailing: Icon(
-                              Icons.chevron_right_rounded,
-                              size: 18,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant
-                                  .withValues(alpha: 0.6),
-                            ),
-                            onTap: () => _openCategory(
-                              category == SettingsCategory.tabs
-                                  ? const TabSettings()
-                                  : SettingsCategoryPage(category),
-                            ),
-                          ),
-                      ],
+                children: switch (true) {
+                  _ when _searchCtrl.text.isNotEmpty => filtered,
+                  _ => [
+                    for (final category in SettingsCategory.values)
+                      ListTile(
+                        leading: Icon(category.presentation(context).$1),
+                        title: Text(category.presentation(context).$2),
+                        subtitle: Text(category.presentation(context).$3),
+                        trailing: Icon(
+                          Icons.chevron_right_rounded,
+                          size: 18,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+                        ),
+                        onTap: () => _openCategory(
+                          category == SettingsCategory.tabs
+                              ? const TabSettings()
+                              : SettingsCategoryPage(category),
+                        ),
+                      ),
+                  ],
+                },
               ),
             ),
           ],

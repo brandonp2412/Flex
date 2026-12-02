@@ -56,9 +56,10 @@ class _EditSetsPageState extends State<EditSetsPage>
 
   Widget _buildEditor(BuildContext context, List<ExerciseSetView> examples) {
     final units = examples.map((set) => set.unit).toSet();
-    final unit = _unitChanged
-        ? _unit
-        : (units.length == 1 ? units.single : null);
+    final unit = switch (true) {
+      _ when _unitChanged => _unit,
+      _ => (units.length == 1 ? units.single : null),
+    };
     final cardio = _kindChanged ? _cardio : examples.firstOrNull?.cardio;
     final dateFormat = context.select<Setting, String>(
       (settings) => settings.longDateFormat,

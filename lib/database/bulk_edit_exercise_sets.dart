@@ -140,9 +140,10 @@ Future<void> bulkEditExerciseSets(
           ? null
           : await ensureCategoryId(database, category);
       final definition = ExercisesCompanion(
-        kind: cardio == null
-            ? const Value.absent()
-            : Value(cardio ? 'cardio' : 'strength'),
+        kind: switch (true) {
+          _ when cardio == null => const Value.absent(),
+          _ => Value(cardio ? 'cardio' : 'strength'),
+        },
         displayUnit: unit == null ? const Value.absent() : Value(unit),
         categoryId: category == null ? const Value.absent() : Value(categoryId),
         archived: targetId == null ? const Value.absent() : const Value(false),

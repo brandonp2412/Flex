@@ -160,11 +160,10 @@ class _ExerciseGraphContentState
     settings,
   );
 
-  Enum get fallbackMetric => !cardio
-      ? StrengthMetric.bestWeight
-      : weightedCardio
-      ? CardioMetric.weight
-      : CardioMetric.pace;
+  Enum get fallbackMetric => switch (true) {
+    _ when !cardio => StrengthMetric.bestWeight,
+    _ => weightedCardio ? CardioMetric.weight : CardioMetric.pace,
+  };
 
   List<CardioMetric> get allowedCardioMetrics => weightedCardio
       ? [CardioMetric.weight, CardioMetric.duration, CardioMetric.incline]
@@ -354,50 +353,50 @@ class _ExerciseGraphContentState
                     if (snapshot.hasError) return const AppErrorState();
                     if (!snapshot.hasData) return const SizedBox.shrink();
                     final rows = snapshot.data!;
-                    return rows.isEmpty
-                        ? AppEmptyState(
-                            icon: cardio
-                                ? Icons.monitor_heart_outlined
-                                : Icons.fitness_center_rounded,
-                            title: cardio
-                                ? context.l10n.noDataFor(exerciseName)
-                                : context.l10n.noDataYet,
-                            message: context.l10n.completeSetForChart,
-                          )
-                        : Padding(
-                            padding: EdgeInsets.only(
-                              top: 16,
-                              right: cardio ? 32 : 45,
-                            ),
-                            child: FlexLineChart(
-                              lineColor:
-                                  palette[options.indexWhere(
-                                        (o) => o.$1 == metric,
-                                      ) %
-                                      palette.length],
-                              dates: rows.map((row) => row.created).toList(),
-                              points: [
-                                for (var i = 0; i < rows.length; i++)
-                                  FlexLineChartPoint(
-                                    timeAxis
-                                        ? rows[i].created.millisecondsSinceEpoch
-                                              .toDouble()
-                                        : i.toDouble(),
-                                    cardio
-                                        ? double.parse(
-                                            rows[i].value.toStringAsFixed(1),
-                                          )
-                                        : rows[i].value,
-                                    column: i,
-                                  ),
-                              ],
-                              tooltipText: (index) =>
-                                  tooltip(rows[index], shortDateFormat),
-                              onPointSelected: (index) =>
-                                  touchLine(rows[index]),
-                              timeBasedXAxis: timeAxis,
-                            ),
-                          );
+                    return switch (true) {
+                      _ when rows.isEmpty => AppEmptyState(
+                        icon: cardio
+                            ? Icons.monitor_heart_outlined
+                            : Icons.fitness_center_rounded,
+                        title: cardio
+                            ? context.l10n.noDataFor(exerciseName)
+                            : context.l10n.noDataYet,
+                        message: context.l10n.completeSetForChart,
+                      ),
+                      _ => Padding(
+                        padding: EdgeInsets.only(
+                          top: 16,
+                          right: cardio ? 32 : 45,
+                        ),
+                        child: FlexLineChart(
+                          lineColor:
+                              palette[options.indexWhere(
+                                    (o) => o.$1 == metric,
+                                  ) %
+                                  palette.length],
+                          dates: rows.map((row) => row.created).toList(),
+                          points: [
+                            for (var i = 0; i < rows.length; i++)
+                              FlexLineChartPoint(
+                                timeAxis
+                                    ? rows[i].created.millisecondsSinceEpoch
+                                          .toDouble()
+                                    : i.toDouble(),
+                                cardio
+                                    ? double.parse(
+                                        rows[i].value.toStringAsFixed(1),
+                                      )
+                                    : rows[i].value,
+                                column: i,
+                              ),
+                          ],
+                          tooltipText: (index) =>
+                              tooltip(rows[index], shortDateFormat),
+                          onPointSelected: (index) => touchLine(rows[index]),
+                          timeBasedXAxis: timeAxis,
+                        ),
+                      ),
+                    };
                   },
                 ),
               ),

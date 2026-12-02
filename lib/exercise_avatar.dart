@@ -17,30 +17,30 @@ class ExerciseAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GestureDetector(
     onTap: onTap,
-    child: image != null
-        ? Image(
-            image: appImageProvider(image!, 64),
-            errorBuilder: (context, error, stackTrace) =>
-                const Icon(Icons.error),
-          )
-        : Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Center(
-              child: Text(
-                name.isNotEmpty ? name[0].toUpperCase() : '?',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'monospace',
-                ),
-              ),
+    child: switch (true) {
+      _ when image != null => Image(
+        image: appImageProvider(image!, 64),
+        errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+      ),
+      _ => Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Center(
+          child: Text(
+            name.isNotEmpty ? name[0].toUpperCase() : '?',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              fontFamily: 'monospace',
             ),
           ),
+        ),
+      ),
+    },
   );
 }

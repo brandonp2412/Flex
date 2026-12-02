@@ -34,19 +34,18 @@ class CategoryManagementPage extends StatelessWidget {
             ),
         ],
       ),
-      floatingActionButton: desktop
-          ? null
-          : Padding(
-              padding: EdgeInsets.only(
-                bottom: dockVisible ? bottomNavHeight : 0,
-              ),
-              child: FloatingActionButton.extended(
-                heroTag: null,
-                onPressed: () => _showCategoryEditor(context),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.newCategory),
-              ),
-            ),
+      floatingActionButton: switch (true) {
+        _ when desktop => null,
+        _ => Padding(
+          padding: EdgeInsets.only(bottom: dockVisible ? bottomNavHeight : 0),
+          child: FloatingActionButton.extended(
+            heroTag: null,
+            onPressed: () => _showCategoryEditor(context),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.newCategory),
+          ),
+        ),
+      },
       body: StreamBuilder<List<CategorySummary>>(
         stream: watchCategorySummaries(),
         builder: (context, snapshot) {
@@ -67,68 +66,69 @@ class CategoryManagementPage extends StatelessWidget {
                       subtitle: Text(
                         l10n.categoryUsageCount(summary.usageCount),
                       ),
-                      trailing: isDesktopLayout(context)
-                          ? Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton(
-                                  tooltip: l10n.renameCategory,
-                                  icon: const Icon(Icons.edit_outlined),
-                                  onPressed: () => _showCategoryEditor(
-                                    context,
-                                    category: summary.category,
-                                  ),
-                                ),
-                                IconButton(
-                                  tooltip: l10n.mergeCategory,
-                                  icon: const Icon(Icons.merge_outlined),
-                                  onPressed: categories.length > 1
-                                      ? () => _showMergeDialog(
-                                          context,
-                                          source: summary.category,
-                                          categories: categories,
-                                        )
-                                      : null,
-                                ),
-                                IconButton(
-                                  tooltip: l10n.actionDelete,
-                                  icon: const Icon(Icons.delete_outline),
-                                  onPressed: () =>
-                                      _showDeleteDialog(context, summary),
-                                ),
-                              ],
-                            )
-                          : PopupMenuButton<_CategoryAction>(
-                              onSelected: (action) => switch (action) {
-                                _CategoryAction.rename => _showCategoryEditor(
-                                  context,
-                                  category: summary.category,
-                                ),
-                                _CategoryAction.merge => _showMergeDialog(
-                                  context,
-                                  source: summary.category,
-                                  categories: categories,
-                                ),
-                                _CategoryAction.delete => _showDeleteDialog(
-                                  context,
-                                  summary,
-                                ),
-                              },
-                              itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  value: _CategoryAction.rename,
-                                  child: Text(l10n.renameCategory),
-                                ),
-                                PopupMenuItem(
-                                  value: _CategoryAction.merge,
-                                  child: Text(l10n.mergeCategory),
-                                ),
-                                PopupMenuItem(
-                                  value: _CategoryAction.delete,
-                                  child: Text(l10n.actionDelete),
-                                ),
-                              ],
+                      trailing: switch (true) {
+                        _ when isDesktopLayout(context) => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: l10n.renameCategory,
+                              icon: const Icon(Icons.edit_outlined),
+                              onPressed: () => _showCategoryEditor(
+                                context,
+                                category: summary.category,
+                              ),
                             ),
+                            IconButton(
+                              tooltip: l10n.mergeCategory,
+                              icon: const Icon(Icons.merge_outlined),
+                              onPressed: categories.length > 1
+                                  ? () => _showMergeDialog(
+                                      context,
+                                      source: summary.category,
+                                      categories: categories,
+                                    )
+                                  : null,
+                            ),
+                            IconButton(
+                              tooltip: l10n.actionDelete,
+                              icon: const Icon(Icons.delete_outline),
+                              onPressed: () =>
+                                  _showDeleteDialog(context, summary),
+                            ),
+                          ],
+                        ),
+                        _ => PopupMenuButton<_CategoryAction>(
+                          onSelected: (action) => switch (action) {
+                            _CategoryAction.rename => _showCategoryEditor(
+                              context,
+                              category: summary.category,
+                            ),
+                            _CategoryAction.merge => _showMergeDialog(
+                              context,
+                              source: summary.category,
+                              categories: categories,
+                            ),
+                            _CategoryAction.delete => _showDeleteDialog(
+                              context,
+                              summary,
+                            ),
+                          },
+                          itemBuilder: (context) => [
+                            PopupMenuItem(
+                              value: _CategoryAction.rename,
+                              child: Text(l10n.renameCategory),
+                            ),
+                            PopupMenuItem(
+                              value: _CategoryAction.merge,
+                              child: Text(l10n.mergeCategory),
+                            ),
+                            PopupMenuItem(
+                              value: _CategoryAction.delete,
+                              child: Text(l10n.actionDelete),
+                            ),
+                          ],
+                        ),
+                      },
                     );
                   },
                 ),

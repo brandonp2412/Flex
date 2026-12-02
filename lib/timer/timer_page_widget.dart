@@ -137,18 +137,19 @@ class _TimerPageWidgetState extends State<TimerPageWidget>
       );
     }
 
-    final timerVisual = hasCountdown
-        ? TimerCircularProgressIndicator(
-            trailingControl: desktop ? desktopAction : null,
-          )
-        : StopwatchProgressIndicator(
-            startedAt: _startedAt,
-            accumulated: _elapsed,
-            isRunning: _running,
-            timerState: widget.timerState,
-            onRestart: _restartStopwatch,
-            trailingControl: desktop ? desktopAction : null,
-          );
+    final timerVisual = switch (true) {
+      _ when hasCountdown => TimerCircularProgressIndicator(
+        trailingControl: desktop ? desktopAction : null,
+      ),
+      _ => StopwatchProgressIndicator(
+        startedAt: _startedAt,
+        accumulated: _elapsed,
+        isRunning: _running,
+        timerState: widget.timerState,
+        onRestart: _restartStopwatch,
+        trailingControl: desktop ? desktopAction : null,
+      ),
+    };
 
     return Scaffold(
       floatingActionButtonAnimator: FloatingActionButtonAnimator.noAnimation,

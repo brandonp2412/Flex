@@ -16,3 +16,14 @@ analyzer:
   - windows/**
   - macos/**
   - linux/**
+
+plugins:
+  dart_code_linter:
+    version: 4.4.5
+    diagnostics:
+      avoid-nested-conditional-expressions: error
+
+dart_code_linter:
+  rules:
+    - avoid-nested-conditional-expressions:
+        acceptable-level: 1

@@ -349,15 +349,16 @@ Widget _colorSwatch(
               width: selected ? 3 : 1,
             ),
           ),
-          child: selected || custom
-              ? Icon(
-                  custom ? Icons.colorize_rounded : Icons.check_rounded,
-                  size: 19,
-                  color: color.computeLuminance() > 0.45
-                      ? Colors.black
-                      : Colors.white,
-                )
-              : null,
+          child: switch (true) {
+            _ when selected || custom => Icon(
+              custom ? Icons.colorize_rounded : Icons.check_rounded,
+              size: 19,
+              color: color.computeLuminance() > 0.45
+                  ? Colors.black
+                  : Colors.white,
+            ),
+            _ => null,
+          },
         ),
       ),
     ),

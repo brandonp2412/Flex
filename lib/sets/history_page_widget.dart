@@ -73,12 +73,12 @@ class _HistoryPageWidgetState extends State<HistoryPageWidget> {
             maxWidth: dataMaxWidth,
             desktopPadding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: searchListBody(
-              list: snapshot.hasError
-                  ? const AppErrorState()
-                  : rows == null
-                  ? const SizedBox.shrink()
-                  : rows.isEmpty
-                  ? Padding(
+              list: switch (true) {
+                _ when snapshot.hasError => const AppErrorState(),
+                _ => switch (true) {
+                  _ when rows == null => const SizedBox.shrink(),
+                  _ => switch (true) {
+                    _ when rows.isEmpty => Padding(
                       padding: const EdgeInsets.only(top: appSearchHeight),
                       child: AppEmptyState(
                         icon: Icons.history_rounded,
@@ -88,23 +88,27 @@ class _HistoryPageWidgetState extends State<HistoryPageWidget> {
                         actionIcon: Icons.add_rounded,
                         onAction: search.trim().isEmpty ? null : onAdd,
                       ),
-                    )
-                  : groupHistory
-                  ? GroupHistory(
-                      scroll: scroll,
-                      days: _historyGroups.get(rows),
-                      onSelect: select,
-                      selected: _selection,
-                      onNext: next,
-                    )
-                  : HistoryList(
-                      scroll: scroll,
-                      topPadding: appSearchHeight + 8,
-                      sets: rows,
-                      onSelect: select,
-                      selected: _selection,
-                      onNext: next,
                     ),
+                    _ =>
+                      groupHistory
+                          ? GroupHistory(
+                              scroll: scroll,
+                              days: _historyGroups.get(rows),
+                              onSelect: select,
+                              selected: _selection,
+                              onNext: next,
+                            )
+                          : HistoryList(
+                              scroll: scroll,
+                              topPadding: appSearchHeight + 8,
+                              sets: rows,
+                              onSelect: select,
+                              selected: _selection,
+                              onNext: next,
+                            ),
+                  },
+                },
+              },
               search: AppSearch(
                 hintText: context.l10n.searchHistory,
                 controller: _selection,

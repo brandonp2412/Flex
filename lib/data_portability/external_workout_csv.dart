@@ -133,14 +133,13 @@ List<ImportedSet> _parse(
               reps: kind == 'cardio' ? null : row.number('reps'),
               load: _kg(row.number('weight'), row.get('weight_unit'), row.line),
               durationMs: seconds == null ? null : (seconds * 1000).round(),
-              distanceMetres: distance == null
-                  ? null
-                  : distanceMetres(
-                      distanceUnit == 'mi' || distanceUnit == 'mile'
-                          ? 'mi'
-                          : 'km',
-                      distance,
-                    ),
+              distanceMetres: switch (true) {
+                _ when distance == null => null,
+                _ => distanceMetres(
+                  distanceUnit == 'mi' || distanceUnit == 'mile' ? 'mi' : 'km',
+                  distance,
+                ),
+              },
               notes: _note(row.get('notes'), ''),
             ),
           );

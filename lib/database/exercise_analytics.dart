@@ -639,15 +639,18 @@ Future<List<QueryRow>> _recentPreviewRows(
   while (true) {
     final page = await database
         .customSelect(
-          bodyWeight
-              ? 'SELECT id, timestamp, weight_kg FROM body_weights '
-                    '${cursor == null ? "" : "WHERE (timestamp, id) < (?, ?)"} '
-                    'ORDER BY timestamp DESC, id DESC LIMIT $pageSize'
-              : 'SELECT id, timestamp, reps, load_kg, duration_ms, distance_metres, incline '
-                    'FROM exercise_sets WHERE exercise_id = ? '
-                    '${summary.cardio ? "AND timestamp >= ? AND timestamp < ?" : ""} '
-                    '${cursor == null ? "" : "AND (timestamp, id) < (?, ?)"} '
-                    'ORDER BY timestamp DESC, id DESC LIMIT $pageSize',
+          switch (true) {
+            _ when bodyWeight =>
+              'SELECT id, timestamp, weight_kg FROM body_weights '
+                  '${cursor == null ? "" : "WHERE (timestamp, id) < (?, ?)"} '
+                  'ORDER BY timestamp DESC, id DESC LIMIT $pageSize',
+            _ =>
+              'SELECT id, timestamp, reps, load_kg, duration_ms, distance_metres, incline '
+                  'FROM exercise_sets WHERE exercise_id = ? '
+                  '${summary.cardio ? "AND timestamp >= ? AND timestamp < ?" : ""} '
+                  '${cursor == null ? "" : "AND (timestamp, id) < (?, ?)"} '
+                  'ORDER BY timestamp DESC, id DESC LIMIT $pageSize',
+          },
           variables: [
             if (!bodyWeight) Variable(summary.exerciseId!),
             if (!bodyWeight && summary.cardio) ...[
@@ -677,9 +680,11 @@ Stream<List<GraphData>> watchInitialGraphData(GraphExerciseSummary summary) {
   final limit = cardio ? 11 : 20;
   final start = _previewStart();
   final end = _previewEnd();
-  final metric = cardio
-      ? (isWeightUnit(summary.unit) ? CardioMetric.weight : CardioMetric.pace)
-      : StrengthMetric.bestWeight;
+  final metric = switch (true) {
+    _ when cardio =>
+      (isWeightUnit(summary.unit) ? CardioMetric.weight : CardioMetric.pace),
+    _ => StrengthMetric.bestWeight,
+  };
   return database
       .customSelect(
         'SELECT 1',

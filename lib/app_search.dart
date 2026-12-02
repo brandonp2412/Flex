@@ -287,25 +287,29 @@ class _AppSearchState extends State<AppSearch> {
             textCapitalization: TextCapitalization.sentences,
             onChanged: widget.onChange,
             onClearSelection: sel.isNotEmpty ? _clearSelection : null,
-            trailing: isDesktopLayout(context)
-                ? _desktopActions(context, trailingMain)
-                : [
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 150),
-                      child: sel.isNotEmpty
-                          ? Badge.count(
-                              count: sel.length,
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.primary,
-                              child: trailingMain,
-                            )
-                          : trailingMain,
-                      transitionBuilder: (child, animation) =>
-                          ScaleTransition(scale: animation, child: child),
-                    ),
-                    _mobileMenu(),
-                  ],
+            trailing: switch (true) {
+              _ when isDesktopLayout(context) => _desktopActions(
+                context,
+                trailingMain,
+              ),
+              _ => [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 150),
+                  child: sel.isNotEmpty
+                      ? Badge.count(
+                          count: sel.length,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.primary,
+                          child: trailingMain,
+                        )
+                      : trailingMain,
+                  transitionBuilder: (child, animation) =>
+                      ScaleTransition(scale: animation, child: child),
+                ),
+                _mobileMenu(),
+              ],
+            },
           ),
         ),
       ),

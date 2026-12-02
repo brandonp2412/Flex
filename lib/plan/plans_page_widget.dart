@@ -96,93 +96,90 @@ class _PlansPageWidgetState extends State<PlansPageWidget> {
                 onAdd: _addPlan,
                 showAdd: !plansSnapshot.hasData || filtered.isNotEmpty,
                 scroll: _scroll,
-                body: plansSnapshot.hasError || exercisesSnapshot.hasError
-                    ? const AppErrorState()
-                    : searchListBody(
-                        list: PlansList(
-                          scroll: _scroll,
-                          plans: plansSnapshot.hasData ? filtered : null,
-                          exercises: exercises,
-                          countsByPlan: {
-                            for (final overview in overviews)
-                              overview.plan.id: overview.count,
-                          },
-                          navKey: widget.navKey,
-                          selected: _selection,
-                          search: _search,
-                          onSelect: (id) {
-                            setState(() {
-                              if (!_selection.remove(id)) _selection.add(id);
-                            });
-                          },
-                        ),
-                        search: AppSearch(
-                          hintText: context.l10n.searchPlans,
-                          controller: _selection,
-                          onShare: () async {
-                            final l10n = context.l10n;
-                            final selectedPlans = plans
-                                .where((plan) => _selection.contains(plan.id))
-                                .toList();
+                body: switch (true) {
+                  _ when plansSnapshot.hasError || exercisesSnapshot.hasError =>
+                    const AppErrorState(),
+                  _ => searchListBody(
+                    list: PlansList(
+                      scroll: _scroll,
+                      plans: plansSnapshot.hasData ? filtered : null,
+                      exercises: exercises,
+                      countsByPlan: {
+                        for (final overview in overviews)
+                          overview.plan.id: overview.count,
+                      },
+                      navKey: widget.navKey,
+                      selected: _selection,
+                      search: _search,
+                      onSelect: (id) {
+                        setState(() {
+                          if (!_selection.remove(id)) _selection.add(id);
+                        });
+                      },
+                    ),
+                    search: AppSearch(
+                      hintText: context.l10n.searchPlans,
+                      controller: _selection,
+                      onShare: () async {
+                        final l10n = context.l10n;
+                        final selectedPlans = plans
+                            .where((plan) => _selection.contains(plan.id))
+                            .toList();
 
-                            final byPlan = groupEnabledPlanExercisesByPlan(
-                              exercises ?? const [],
-                            );
-                            final summaries = selectedPlans.map((plan) {
-                              final days = plan.days
-                                  .split(',')
-                                  .where((day) => day.isNotEmpty)
-                                  .map((day) => localizedWeekday(l10n, day))
-                                  .join(', ');
-                              final summary =
-                                  (byPlan[plan.id] ??
-                                          const <PlanExerciseEntry>[])
-                                      .map(
-                                        (entry) => '- ${entry.exercise.name}',
-                                      )
-                                      .join('\n');
-                              return '$days:\n$summary';
-                            });
+                        final byPlan = groupEnabledPlanExercisesByPlan(
+                          exercises ?? const [],
+                        );
+                        final summaries = selectedPlans.map((plan) {
+                          final days = plan.days
+                              .split(',')
+                              .where((day) => day.isNotEmpty)
+                              .map((day) => localizedWeekday(l10n, day))
+                              .join(', ');
+                          final summary =
+                              (byPlan[plan.id] ?? const <PlanExerciseEntry>[])
+                                  .map((entry) => '- ${entry.exercise.name}')
+                                  .join('\n');
+                          return '$days:\n$summary';
+                        });
 
-                            await SharePlus.instance.share(
-                              ShareParams(text: summaries.join('\n\n')),
-                            );
-                            if (mounted) setState(_selection.clear);
-                          },
-                          textController: _searchController,
-                          onChange: (_) => setState(() {}),
-                          onClearSelection: () => setState(() {}),
+                        await SharePlus.instance.share(
+                          ShareParams(text: summaries.join('\n\n')),
+                        );
+                        if (mounted) setState(_selection.clear);
+                      },
+                      textController: _searchController,
+                      onChange: (_) => setState(() {}),
+                      onClearSelection: () => setState(() {}),
 
-                          onDelete: () async {
-                            final selectedIds = _selection.toList();
-                            setState(_selection.clear);
-                            await db.transaction(() async {
-                              await db.planExercises.deleteWhere(
-                                (tbl) => tbl.planId.isIn(selectedIds),
-                              );
-                              await db.plans.deleteWhere(
-                                (tbl) => tbl.id.isIn(selectedIds),
-                              );
-                            });
-                          },
-                          onSelectAll: () => setState(() {
-                            _selection.addAll(filtered.map((plan) => plan.id));
-                          }),
-                          onEdit: () async {
-                            final plan = plans
-                                .firstWhere(
-                                  (plan) => plan.id == _selection.first,
-                                )
-                                .toCompanion(false);
-                            if (!context.mounted) return;
-                            await Navigator.of(context).push(
-                              FlexPageRoute(
-                                builder: (context) => EditPlanPage(plan: plan),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
+                      onDelete: () async {
+                        final selectedIds = _selection.toList();
+                        setState(_selection.clear);
+                        await db.transaction(() async {
+                          await db.planExercises.deleteWhere(
+                            (tbl) => tbl.planId.isIn(selectedIds),
+                          );
+                          await db.plans.deleteWhere(
+                            (tbl) => tbl.id.isIn(selectedIds),
+                          );
+                        });
+                      },
+                      onSelectAll: () => setState(() {
+                        _selection.addAll(filtered.map((plan) => plan.id));
+                      }),
+                      onEdit: () async {
+                        final plan = plans
+                            .firstWhere((plan) => plan.id == _selection.first)
+                            .toCompanion(false);
+                        if (!context.mounted) return;
+                        await Navigator.of(context).push(
+                          FlexPageRoute(
+                            builder: (context) => EditPlanPage(plan: plan),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                },
               );
             },
           ),

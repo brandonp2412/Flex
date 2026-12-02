@@ -172,116 +172,114 @@ class _StartListState extends State<StartList> {
       builder: (_) => SafeArea(child: actions()),
     );
 
-    final content = desktop
-        ? Padding(
-            key: Key(exercise.exercise.name),
-            padding: EdgeInsets.only(
-              top: index == 0 ? 0 : 4,
-              bottom: index == widget.exercises.length - 1 ? 0 : 4,
-            ),
-            child: Material(
-              color: selected
-                  ? colors.primary.withValues(alpha: .12)
-                  : colors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(14),
-              clipBehavior: Clip.none,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => tap(index),
-                onLongPress: null,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+    final content = switch (true) {
+      _ when desktop => Padding(
+        key: Key(exercise.exercise.name),
+        padding: EdgeInsets.only(
+          top: index == 0 ? 0 : 4,
+          bottom: index == widget.exercises.length - 1 ? 0 : 4,
+        ),
+        child: Material(
+          color: selected
+              ? colors.primary.withValues(alpha: .12)
+              : colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(14),
+          clipBehavior: Clip.none,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => tap(index),
+            onLongPress: null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          if (!compact) ...[
-                            Icon(
-                              selected
-                                  ? Icons.radio_button_checked_rounded
-                                  : Icons.radio_button_unchecked_rounded,
-                              color: selected
-                                  ? colors.primary
-                                  : colors.onSurfaceVariant,
-                            ),
-                            const SizedBox(width: 12),
-                          ],
-                          Expanded(
-                            child: Text(
-                              exercise.exercise.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(
-                                    fontWeight: selected
-                                        ? FontWeight.w700
-                                        : FontWeight.w600,
-                                  ),
-                            ),
-                          ),
-                          if (!compact) const SizedBox(width: 12),
-                          if (showProgress) ...[
-                            SizedBox(
-                              width: 150,
-                              child: CustomSetIndicator(count: count, max: max),
-                            ),
-                            const SizedBox(width: 12),
-                          ],
-                          if (!compact &&
-                              (trailing == PlanTrailing.reorder ||
-                                  trailing == PlanTrailing.none)) ...[
-                            Text(
-                              planProgressLabel(
-                                context,
-                                PlanTrailing.ratio,
-                                count,
-                                max,
+                      if (!compact) ...[
+                        Icon(
+                          selected
+                              ? Icons.radio_button_checked_rounded
+                              : Icons.radio_button_unchecked_rounded,
+                          color: selected
+                              ? colors.primary
+                              : colors.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        child: Text(
+                          exercise.exercise.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                fontWeight: selected
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
                               ),
-                              style: Theme.of(context).textTheme.labelLarge
-                                  ?.copyWith(color: colors.onSurfaceVariant),
-                            ),
-                            const SizedBox(width: 10),
-                          ],
-                          trail,
-                        ],
+                        ),
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(top: 8),
-                        child: actions(inline: true),
-                      ),
+                      if (!compact) const SizedBox(width: 12),
+                      if (showProgress) ...[
+                        SizedBox(
+                          width: 150,
+                          child: CustomSetIndicator(count: count, max: max),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      if (!compact &&
+                          (trailing == PlanTrailing.reorder ||
+                              trailing == PlanTrailing.none)) ...[
+                        Text(
+                          planProgressLabel(
+                            context,
+                            PlanTrailing.ratio,
+                            count,
+                            max,
+                          ),
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: colors.onSurfaceVariant),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      trail,
                     ],
                   ),
-                ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: actions(inline: true),
+                  ),
+                ],
               ),
             ),
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ListTile(
-                onTap: () => tap(index),
-                trailing: trail,
-                title: Row(
-                  children: [
-                    RadioGroup<bool>(
-                      groupValue: true,
-                      onChanged: (value) {
-                        widget.onSelect(index);
-                      },
-                      child: Radio<bool>(value: selected),
-                    ),
-                    Flexible(child: Text(exercise.exercise.name)),
-                  ],
+          ),
+        ),
+      ),
+      _ => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ListTile(
+            onTap: () => tap(index),
+            trailing: trail,
+            title: Row(
+              children: [
+                RadioGroup<bool>(
+                  groupValue: true,
+                  onChanged: (value) {
+                    widget.onSelect(index);
+                  },
+                  child: Radio<bool>(value: selected),
                 ),
-              ),
-              CustomSetIndicator(count: count, max: max),
-            ],
-          );
+                Flexible(child: Text(exercise.exercise.name)),
+              ],
+            ),
+          ),
+          CustomSetIndicator(count: count, max: max),
+        ],
+      ),
+    };
 
     if (desktop) return content;
     return GestureDetector(

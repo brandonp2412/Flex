@@ -3,11 +3,13 @@ import 'package:flex/utils.dart';
 import 'package:flutter/material.dart';
 
 FormFieldValidator<String> requiredNumberValidator(BuildContext context) =>
-    (value) => value == null || value.isEmpty
-    ? context.l10n.requiredField
-    : parseDisplayNumber(context, value) == null
-    ? context.l10n.invalidNumber
-    : null;
+    (value) => switch (true) {
+      _ when value == null || value.isEmpty => context.l10n.requiredField,
+      _ =>
+        parseDisplayNumber(context, value) == null
+            ? context.l10n.invalidNumber
+            : null,
+    };
 
 FormFieldValidator<String> wholeNumberValidator(BuildContext context) =>
     (value) => value == null || value.isEmpty || int.tryParse(value) != null
@@ -57,24 +59,24 @@ class WorkoutNumberField extends StatelessWidget {
     final increment = step;
     return TextFormField(
       controller: controller,
-      decoration: increment == null
-          ? decoration
-          : decoration.copyWith(
-              suffixIcon: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  suffixIcon ?? const SizedBox(),
-                  for (final direction in [-1, 1])
-                    IconButton(
-                      icon: Icon(direction < 0 ? Icons.remove : Icons.add),
-                      onPressed: () => _bump(context, direction * increment),
-                      onLongPress: () =>
-                          _bump(context, direction * increment * 4),
-                    ),
-                ],
-              ),
-            ),
+      decoration: switch (true) {
+        _ when increment == null => decoration,
+        _ => decoration.copyWith(
+          suffixIcon: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              suffixIcon ?? const SizedBox(),
+              for (final direction in [-1, 1])
+                IconButton(
+                  icon: Icon(direction < 0 ? Icons.remove : Icons.add),
+                  onPressed: () => _bump(context, direction * increment),
+                  onLongPress: () => _bump(context, direction * increment * 4),
+                ),
+            ],
+          ),
+        ),
+      },
       focusNode: focusNode,
       keyboardType: TextInputType.numberWithOptions(decimal: !integer),
       onTap: () => selectAll(controller),
@@ -83,16 +85,19 @@ class WorkoutNumberField extends StatelessWidget {
       textInputAction: textInputAction,
       validator:
           validator ??
-          (increment != null
-              ? null
-              : integer
-              ? wholeNumberValidator(context)
-              : (value) =>
+          (switch (true) {
+            _ when increment != null => null,
+            _ => switch (true) {
+              _ when integer => wholeNumberValidator(context),
+              _ =>
+                (value) =>
                     value == null ||
                         value.isEmpty ||
                         parseDisplayNumber(context, value) != null
                     ? null
-                    : context.l10n.invalidNumber),
+                    : context.l10n.invalidNumber,
+            },
+          }),
     );
   }
 }

@@ -206,17 +206,18 @@ class _StartPlanPageState extends State<StartPlanPage>
           unitSelector(),
           notesField(save),
         ];
-        final sessionSets = workout == null || exercise == null
-            ? null
-            : SessionSets(
-                key: desktop ? null : const Key('start-plan-set-preview'),
-                exerciseId: exercise.id,
-                workoutId: workout.id,
-                previous: data?.previous[exercise.id],
-                onPreviousSetTap: _fillPreviousSet,
-                sets: data?.sets[exercise.id] ?? const [],
-                compact: !desktop,
-              );
+        final sessionSets = switch (true) {
+          _ when workout == null || exercise == null => null,
+          _ => SessionSets(
+            key: desktop ? null : const Key('start-plan-set-preview'),
+            exerciseId: exercise.id,
+            workoutId: workout.id,
+            previous: data?.previous[exercise.id],
+            onPreviousSetTap: _fillPreviousSet,
+            sets: data?.sets[exercise.id] ?? const [],
+            compact: !desktop,
+          ),
+        };
 
         return Scaffold(
           floatingActionButtonAnimator:
