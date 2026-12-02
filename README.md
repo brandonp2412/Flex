@@ -42,8 +42,8 @@ A private, offline-first workout tracker for logging gym sessions and building s
 Flex is open source and built with Flutter.
 
 ```sh
-flutter pub get
-dart run drift_dev schema generate --data-classes --companions drift_schemas/db test/drift/db/generated
+git clone https://github.com/brandonp2412/Flex
+cd Flex
 flutter run
 ```
 
