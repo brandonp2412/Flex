@@ -47,8 +47,6 @@ cd Flex
 flutter run
 ```
 
-Contributions are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md). Flex is available under the [MIT License](LICENSE.md).
-
 ## Support Flex
 
 Contributions to Flex are directly correlated with gains.
