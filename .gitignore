@@ -65,3 +65,4 @@ coverage/
 /android/build/
 
 # Browser performance tool dependencies
+/AGENTS.md
