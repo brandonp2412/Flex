@@ -1,0 +1,50 @@
+name: Update sponsors
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sponsors
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+      - name: Check sponsor token
+        env:
+          SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
+        run: |
+          if [ -z "$SPONSORS_TOKEN" ]; then
+            echo "::error::Configure SPONSORS_TOKEN with read:user and read:org scopes."
+            exit 1
+          fi
+      - name: Generate sponsor row
+        id: sponsors
+        uses: JamesIves/github-sponsors-readme-action@02650b8cd445fc16dfef73195f9c406dce041623 # v1.6.1
+        with:
+          token: ${{ secrets.SPONSORS_TOKEN }}
+          file: README.md
+          active-only: false
+          include-private: false
+          fallback: '[Become a sponsor](https://github.com/sponsors/brandonp2412)'
+      - name: Commit README changes
+        if: steps.sponsors.outputs.sponsorship-status == 'success'
+        run: |
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'docs: refresh sponsor acknowledgements'
+          git push origin HEAD:main
+      - name: Check generation status
+        if: steps.sponsors.outputs.sponsorship-status != 'success'
+        run: exit 1

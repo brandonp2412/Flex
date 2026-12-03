@@ -54,3 +54,9 @@ Contributions to Flex are directly correlated with gains.
 - Bitcoin: `bc1qzlte8featxzf7xvtp3rjv7qqtwkgpup8hu85gp`
 - Monero (XMR): `85tmLfWKbpd8nxQnUY878DDuFjmfcoCFXPWR7XYKLHBSbDZV8wxgoKYUtHtq1kHWJg4m14sdBXhYuUSbxEDA29d19XuREL5`
 - [GitHub Sponsors](https://github.com/sponsors/brandonp2412)
+
+## Sponsored by
+
+<!-- sponsors -->
+[Become a sponsor](https://github.com/sponsors/brandonp2412)
+<!-- sponsors -->
