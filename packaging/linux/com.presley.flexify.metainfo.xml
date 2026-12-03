@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.presley.flexify</id>
+  <name>Flex</name>
+  <summary>Track workouts and strength progress</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="com.presley"><name>Brandon Dick</name></developer>
+  <description>
+    <p>Flex is an offline workout tracker for logging exercise sets, managing training plans, tracking progress, and timing rest periods.</p>
+    <p>Workout records stay on your device. Import and export your own backups whenever you need them.</p>
+  </description>
+  <launchable type="desktop-id">com.presley.flexify.desktop</launchable>
+  <url type="homepage">https://github.com/brandonp2412/Flex</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Workout plans on desktop</caption>
+      <image>https://raw.githubusercontent.com/brandonp2412/Flex/main/fastlane/screenshots/desktop-1_en-US.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <provides><binary>flex-gym</binary></provides>
+</component>

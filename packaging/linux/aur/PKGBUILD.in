@@ -1,0 +1,23 @@
+# Maintainer: Flex upstream
+pkgname=flex-gym-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Offline-first workout tracker'
+arch=('x86_64' 'aarch64')
+url='https://github.com/brandonp2412/Flex'
+license=('MIT')
+depends=('gtk3' 'gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'gcc-libs' 'sqlite')
+provides=('flex-gym')
+conflicts=('flex-gym')
+source=("metadata-$pkgver.tar.gz::$url/releases/download/$pkgver/flex-linux-metadata.tar.gz")
+source_x86_64=("flex-$pkgver.zip::$url/releases/download/$pkgver/flex-linux.zip")
+source_aarch64=("flex-$pkgver-arm64.zip::$url/releases/download/$pkgver/flex-linux-arm64.zip")
+sha256sums=('@METADATA_SHA@')
+sha256sums_x86_64=('@BUNDLE_SHA@')
+sha256sums_aarch64=('@ARM_SHA@')
+package() {
+  install -d "$pkgdir/opt/flex-gym"
+  cp -a "$srcdir/flex" "$srcdir/lib" "$srcdir/data" "$pkgdir/opt/flex-gym/"
+  chmod 755 "$pkgdir/opt/flex-gym/flex"
+  cp -a "$srcdir/metadata/usr" "$pkgdir/"
+}

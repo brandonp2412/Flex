@@ -37,6 +37,13 @@ A private, offline-first workout tracker for logging gym sessions and building s
 
 [View all screenshots — phone, tablets and desktop](https://brandonp2412.github.io/Flex/screenshots/)
 
+## Linux
+
+Download the DEB, RPM, Pacman package or AppImage from the [latest release](https://github.com/brandonp2412/Flex/releases/latest).
+The package name is `flex-gym` (the system package named `flex` is a different program).
+
+See [Linux packaging and installation](packaging/linux/README.md) for installation commands, architecture support and store status.
+
 ## Build from source
 
 Flex is open source and built with Flutter.

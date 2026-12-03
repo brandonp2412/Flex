@@ -54,6 +54,18 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.gallery_run_id }}
 
+      - name: Include latest signed Linux repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          tag=$(gh release view --repo "$REPOSITORY" --json tagName -q .tagName)
+          if gh release view "$tag" --repo "$REPOSITORY" --json assets -q '.assets[].name' | grep -Fxq linux-repository.tar.gz; then
+            gh release download "$tag" --repo "$REPOSITORY" --pattern linux-repository.tar.gz --dir "$RUNNER_TEMP"
+            tar -xzf "$RUNNER_TEMP/linux-repository.tar.gz" -C site
+            test -s site/packages/flex-gym.gpg
+          fi
+
       - name: Validate website and gallery
         run: |
           test -s site/index.html

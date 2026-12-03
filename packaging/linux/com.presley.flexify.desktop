@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Flex
+Comment=Offline workout tracker
+Exec=flex-gym
+Icon=com.presley.flexify
+Terminal=false
+Type=Application
+Categories=Utility;Sports;
+StartupWMClass=com.presley.flexify

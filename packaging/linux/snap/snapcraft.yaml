@@ -1,0 +1,25 @@
+name: flex-gym
+base: core24
+version: '0.0.0'
+summary: Offline workout tracker
+description: Track exercise sets, manage workout plans, and visualize strength progress offline.
+grade: stable
+confinement: strict
+license: MIT
+icon: snap/gui/com.presley.flexify.png
+apps:
+  flex-gym:
+    command: bin/flex-gym
+    extensions: [gnome]
+    plugs: [audio-playback, home]
+    desktop: usr/share/applications/com.presley.flexify.desktop
+parts:
+  flex:
+    plugin: dump
+    source: stage
+    stage-packages:
+      - libgstreamer1.0-0
+      - libgstreamer-plugins-base1.0-0
+      - gstreamer1.0-plugins-good
+      - libsqlite3-0
+      - zenity

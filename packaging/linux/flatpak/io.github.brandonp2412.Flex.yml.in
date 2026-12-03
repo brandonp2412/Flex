@@ -1,0 +1,61 @@
+app-id: io.github.brandonp2412.Flex
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: flex-gym
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --socket=pulseaudio
+  - --device=dri
+  # The existing GTK runner uses its historical application ID.
+  - --own-name=com.presley.flexify
+modules:
+  - name: flex
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/flex
+      - cp -a bundle/. /app/lib/flex/
+      - chmod +x /app/lib/flex/flex
+      - install -Dm755 metadata/usr/bin/flex-gym /app/bin/flex-gym
+      - sed -i 's|/opt/flex-gym/flex|/app/lib/flex/flex|' /app/bin/flex-gym
+      - cp -a metadata/usr/share/. /app/share/
+      - mv /app/share/applications/com.presley.flexify.desktop /app/share/applications/io.github.brandonp2412.Flex.desktop
+      - mv /app/share/metainfo/com.presley.flexify.metainfo.xml /app/share/metainfo/io.github.brandonp2412.Flex.metainfo.xml
+      - mv /app/share/icons/hicolor/512x512/apps/com.presley.flexify.png /app/share/icons/hicolor/512x512/apps/io.github.brandonp2412.Flex.png
+      - sed -i 's/com.presley.flexify/io.github.brandonp2412.Flex/g' /app/share/applications/io.github.brandonp2412.Flex.desktop /app/share/metainfo/io.github.brandonp2412.Flex.metainfo.xml
+      - sed -i 's/StartupWMClass=io.github.brandonp2412.Flex/StartupWMClass=com.presley.flexify/' /app/share/applications/io.github.brandonp2412.Flex.desktop
+    sources:
+      - type: archive
+        url: https://github.com/brandonp2412/Flex/releases/download/@VERSION@/flex-linux.zip
+        sha256: '@BUNDLE_SHA@'
+        strip-components: 0
+        dest: bundle
+        only-arches: [x86_64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/brandonp2412/Flex/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "flex-linux.zip") | .browser_download_url
+          is-main-source: true
+      - type: archive
+        url: https://github.com/brandonp2412/Flex/releases/download/@VERSION@/flex-linux-arm64.zip
+        sha256: '@ARM_SHA@'
+        strip-components: 0
+        dest: bundle
+        only-arches: [aarch64]
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/brandonp2412/Flex/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "flex-linux-arm64.zip") | .browser_download_url
+      - type: archive
+        url: https://github.com/brandonp2412/Flex/releases/download/@VERSION@/flex-linux-metadata.tar.gz
+        sha256: '@METADATA_SHA@'
+        strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/brandonp2412/Flex/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "flex-linux-metadata.tar.gz") | .browser_download_url

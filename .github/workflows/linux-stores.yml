@@ -1,0 +1,75 @@
+name: Build Linux store packages
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing GitHub release tag
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  snap:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Prepare published payload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$VERSION" --pattern flex-linux.zip --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP/flex-linux.zip" -d "$RUNNER_TEMP/flex-bundle"
+          chmod 755 "$RUNNER_TEMP/flex-bundle/flex"
+          packaging/linux/snap/prepare.sh "$RUNNER_TEMP/flex-bundle" .snap-build "$VERSION"
+      - uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79
+        id: build
+        with:
+          path: .snap-build
+      - name: Publish standalone Snap asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          SNAP_FILE: ${{ steps.build.outputs.snap }}
+        run: gh release upload "$VERSION" "$SNAP_FILE"
+      - name: Publish to registered Snap Store listing
+        env:
+          SNAP_LOGIN: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        if: env.SNAP_LOGIN != ''
+        uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40
+        with:
+          store_login: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+          snap: ${{ steps.build.outputs.snap }}
+          release: stable
+
+  flatpak:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Install Flatpak tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      - name: Build release manifest and export Flatpak
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$VERSION" --repo "$REPOSITORY" --pattern io.github.brandonp2412.Flex.yml
+          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse --repo=repo --force-clean build io.github.brandonp2412.Flex.yml
+          flatpak build-bundle repo "Flex-$VERSION-x86_64.flatpak" io.github.brandonp2412.Flex --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+          gh release upload "$VERSION" --repo "$REPOSITORY" "Flex-$VERSION-x86_64.flatpak"
