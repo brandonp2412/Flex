@@ -57,6 +57,8 @@ Contributions to Flex are directly correlated with gains.
 
 ## Sponsored by
 
+Thanks to the public GitHub sponsors supporting my open-source work, including Flex.
+
 <!-- sponsors -->
-[Become a sponsor](https://github.com/sponsors/brandonp2412)
+<a href="https://github.com/M1sterS1ster"><img src="https://github.com/M1sterS1ster.png?size=100" width="48" height="48" alt="@M1sterS1ster" /></a> <a href="https://github.com/constraintAutomaton"><img src="https://github.com/constraintAutomaton.png?size=100" width="48" height="48" alt="@constraintAutomaton" /></a> <a href="https://github.com/Meganburfoot4"><img src="https://github.com/Meganburfoot4.png?size=100" width="48" height="48" alt="@Meganburfoot4" /></a> <a href="https://github.com/twizzlebizzle"><img src="https://github.com/twizzlebizzle.png?size=100" width="48" height="48" alt="@twizzlebizzle" /></a> <a href="https://github.com/XPromus"><img src="https://github.com/XPromus.png?size=100" width="48" height="48" alt="@XPromus" /></a> <a href="https://github.com/fd2m"><img src="https://github.com/fd2m.png?size=100" width="48" height="48" alt="@fd2m" /></a> <a href="https://github.com/f3t3l"><img src="https://github.com/f3t3l.png?size=100" width="48" height="48" alt="@f3t3l" /></a> <a href="https://github.com/derluce"><img src="https://github.com/derluce.png?size=100" width="48" height="48" alt="@derluce" /></a> <a href="https://github.com/nico359"><img src="https://github.com/nico359.png?size=100" width="48" height="48" alt="@nico359" /></a> <a href="https://github.com/natesubra"><img src="https://github.com/natesubra.png?size=100" width="48" height="48" alt="@natesubra" /></a> <a href="https://github.com/MichaelRostom2"><img src="https://github.com/MichaelRostom2.png?size=100" width="48" height="48" alt="@MichaelRostom2" /></a> <a href="https://github.com/stefan-misik"><img src="https://github.com/stefan-misik.png?size=100" width="48" height="48" alt="@stefan-misik" /></a>
 <!-- sponsors -->
