@@ -87,6 +87,23 @@ jobs:
         with:
           path: site
 
+      - name: Wait for Pages artifact registration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in {1..30}; do
+            if gh api "repos/$REPOSITORY/actions/runs/$RUN_ID/artifacts?name=github-pages" \
+                --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -qE '^[0-9]+$'; then
+              echo "Pages artifact is registered."
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "::error::Pages artifact did not become visible within the retry window."
+          exit 1
+
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
