@@ -472,7 +472,19 @@ jobs:
           chmod 700 "$GNUPGHOME"
           printf '%s' "$FLEX_PACKAGE_SIGNING_KEY" | gpg --batch --import
           fingerprint=$(gpg --batch --list-secret-keys --with-colons | awk -F: '$1=="fpr" {print $10; exit}')
+          expected_fingerprint=87CD3DC47D965D2129CC3C5A3D4E7A5140734624
+          if [[ "$fingerprint" != "$expected_fingerprint" ]]; then
+            echo "::error::Linux signing key fingerprint does not match Flex's published key."
+            exit 1
+          fi
           packaging/linux/repository.sh linux-dist packages "$fingerprint"
+          gpgv --keyring "$PWD/packages/flex-gym.gpg" packages/apt/dists/stable/InRelease
+          for signature in packages/arch/*/flex-gym.db.sig; do
+            gpgv --keyring "$PWD/packages/flex-gym.gpg" "$signature" "${signature%.sig}"
+          done
+          for signature in packages/rpm/*/repodata/repomd.xml.asc; do
+            gpgv --keyring "$PWD/packages/flex-gym.gpg" "$signature" "${signature%.asc}"
+          done
           tar -czf linux-repository.tar.gz packages
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

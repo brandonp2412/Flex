@@ -18,7 +18,7 @@ AppImage currently uses host GTK 3, GStreamer and other system libraries; it is 
 
 ## Signed package repositories
 
-The release workflow builds APT, RPM and Pacman indexes and signs them using the dedicated signing key provided through the protected `FLEX_PACKAGE_SIGNING_KEY` repository secret. The Pages workflow includes the signed repository archive at `https://brandonp2412.github.io/Flex/packages/` when available. These endpoints are not active until a successful signed release. Verify the signing key fingerprint through a trusted upstream channel before enrolling it.
+The release workflow builds APT, RPM and Pacman indexes and signs them using the dedicated signing key provided through the protected `FLEX_PACKAGE_SIGNING_KEY` repository secret. The Pages workflow includes the signed repository archive at `https://brandonp2412.github.io/Flex/packages/` when available. These endpoints are not active until a successful signed release. Verify the signing key fingerprint through a trusted upstream channel before enrolling it. The expected fingerprint is `87CD3DC47D965D2129CC3C5A3D4E7A5140734624`.
 
 - APT: `deb [signed-by=/usr/share/keyrings/flex-gym.gpg] https://brandonp2412.github.io/Flex/packages/apt stable main`.
 - DNF: baseurl `https://brandonp2412.github.io/Flex/packages/rpm/$basearch/`, `gpgcheck=1`, `repo_gpgcheck=1`, gpgkey URL `https://brandonp2412.github.io/Flex/packages/flex-gym.asc`.
