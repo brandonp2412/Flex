@@ -1,0 +1,84 @@
+name: Publish signed Linux repositories
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing latest release tag
+        required: true
+        type: string
+      site_run_id:
+        description: Successful Build and Release run with web and gallery artifacts
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: flex-signed-repositories
+  cancel-in-progress: false
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Download existing release packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$VERSION" = "$(gh release view --json tagName -q .tagName)"
+          gh release download "$VERSION" --dir linux-dist --pattern '*.deb' --pattern '*.rpm' --pattern '*.pkg.tar.zst'
+          test -n "$(find linux-dist -name '*.deb' -print -quit)"
+          test -n "$(find linux-dist -name '*.rpm' -print -quit)"
+          test -n "$(find linux-dist -name '*.pkg.tar.zst' -print -quit)"
+      - name: Install package index tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils createrepo-c rpm pacman-package-manager libarchive-tools zstd gnupg
+      - name: Generate signed package repository
+        env:
+          FLEX_PACKAGE_SIGNING_KEY: ${{ secrets.FLEX_PACKAGE_SIGNING_KEY }}
+        run: |
+          if [[ -z "$FLEX_PACKAGE_SIGNING_KEY" ]]; then
+            echo "::error::Package signing key not configured."
+            exit 1
+          fi
+          export GNUPGHOME=$(mktemp -d)
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          chmod 700 "$GNUPGHOME"
+          printf '%s' "$FLEX_PACKAGE_SIGNING_KEY" | gpg --batch --import
+          fingerprint=$(gpg --batch --list-secret-keys --with-colons | awk -F: '$1=="fpr" {print $10; exit}')
+          expected_fingerprint=87CD3DC47D965D2129CC3C5A3D4E7A5140734624
+          if [[ "$fingerprint" != "$expected_fingerprint" ]]; then
+            echo "::error::Linux signing key fingerprint does not match Flex's published key."
+            exit 1
+          fi
+          packaging/linux/repository.sh linux-dist packages "$fingerprint"
+          gpgv --keyring "$PWD/packages/flex-gym.gpg" packages/apt/dists/stable/InRelease
+          for signature in packages/arch/*/flex-gym.db.sig; do
+            gpgv --keyring "$PWD/packages/flex-gym.gpg" "$signature" "${signature%.sig}"
+          done
+          for signature in packages/rpm/*/repodata/repomd.xml.asc; do
+            gpgv --keyring "$PWD/packages/flex-gym.gpg" "$signature" "${signature%.asc}"
+          done
+          tar -czf linux-repository.tar.gz packages
+      - name: Publish signed repository archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: gh release upload "$VERSION" linux-repository.tar.gz
+  pages:
+    needs: sign
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      web_run_id: ${{ inputs.site_run_id }}
+      gallery_run_id: ${{ inputs.site_run_id }}
