@@ -1839,134 +1839,18 @@
   "@showNotesDescription": {
     "description": "Description of workout notes."
   },
-  "positiveReinforcement": "ইতিবাচক উৎসাহ",
-  "@positiveReinforcement": {
-    "description": "Label for the setting that shows encouraging messages after new records."
+  "recordNotifications": "রেকর্ডের বিজ্ঞপ্তি",
+  "@recordNotifications": {
+    "description": "Setting label for personal record notifications."
   },
-  "positiveNotificationsDescription": "নতুন রেকর্ড হলে উৎসাহমূলক বার্তা লিখুন",
-  "@positiveNotificationsDescription": {
-    "description": "Description of positive record notifications."
+  "recordNotificationsDescription": "নতুন ব্যক্তিগত রেকর্ড হলে বিজ্ঞপ্তি দেখান",
+  "@recordNotificationsDescription": {
+    "description": "Description of personal record notifications."
   },
-  "turnOffPositiveReinforcement": "বন্ধ করুন",
-  "positiveMessagesEnabled": "ইতিবাচক বার্তা এখন এভাবেই দেখাবে!",
-  "@positiveMessagesEnabled": {
-    "description": "Example toast shown when positive messages are enabled."
-  },
-  "recordEncouragement01": "দারুণ কাজ! আপনি অসাধারণ।",
-  "@recordEncouragement01": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement02": "দারুণ, কিং! আপনার অগ্রগতি অনুপ্রেরণাদায়ক।",
-  "@recordEncouragement02": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement03": "আমি নত হলাম...",
-  "@recordEncouragement03": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement04": "এটা কী? নতুন রেকর্ড!",
-  "@recordEncouragement04": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement05": "অসাধারণ! আপনি সত্যিই অনুপ্রেরণা।",
-  "@recordEncouragement05": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement06": "ওয়াও। দারুণ।",
-  "@recordEncouragement06": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement07": "বেশ শক্তিশালী হয়ে উঠছেন, তাই না?",
-  "@recordEncouragement07": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement08": "হ্যাঁ। আপনি তো বেশ বড়সড় হয়ে উঠেছেন।",
-  "@recordEncouragement08": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement09": "চমৎকার। অবিশ্বাস্য।",
-  "@recordEncouragement09": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement10": "আর্নি গর্বিত হতেন।",
-  "@recordEncouragement10": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement11": "রনি সি আনন্দে আপনার দিকে তাকিয়ে আছেন।",
-  "@recordEncouragement11": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement12": "হ্যাঁ! লাইটওয়েট বেবি!!!!!!!",
-  "@recordEncouragement12": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement13": "এটা কি নতুন রেকর্ড? জানতাম আপনি পারবেন।",
-  "@recordEncouragement13": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement14": "দারুণ কাজ! আপনাকে নিয়ে আমি গর্বিত।",
-  "@recordEncouragement14": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement15": "হ্যাঁ বেবি! লাইট ওয়েট!",
-  "@recordEncouragement15": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement16": "চালিয়ে যান! দারুণ অগ্রগতি।",
-  "@recordEncouragement16": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement17": "আপনি খুব ভালো করছেন।",
-  "@recordEncouragement17": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement18": "এই তো আমার ছেলে!",
-  "@recordEncouragement18": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement19": "চালিয়ে যান।",
-  "@recordEncouragement19": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement20": "আপনি খুব শক্তিশালী হয়ে উঠছেন।",
-  "@recordEncouragement20": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement21": "শক্তিশালী।",
-  "@recordEncouragement21": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement22": "দারুণ শক্তি!",
-  "@recordEncouragement22": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement23": "আপনাকে নিয়ে আমি গর্বিত।",
-  "@recordEncouragement23": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement24": "এই দারুণ কাজ চালিয়ে যান।",
-  "@recordEncouragement24": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement25": "বুক উঁচু করে দাঁড়ান! আপনি নতুন রেকর্ড করেছেন।",
-  "@recordEncouragement25": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement26": "নতুন রেকর্ড! আপনি আগের সব সীমা ছাড়িয়ে গেছেন!",
-  "@recordEncouragement26": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement27": "হ্যাঁ! এটা রেকর্ড।",
-  "@recordEncouragement27": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement28": "ওয়াও! নতুন রেকর্ড!",
-  "@recordEncouragement28": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement29": "খুব ভালো কাজ।",
-  "@recordEncouragement29": {
-    "description": "Positive message shown after a new exercise record."
+  "turnOffRecordNotifications": "বন্ধ করুন",
+  "newPersonalRecord": "নতুন ব্যক্তিগত রেকর্ড",
+  "@newPersonalRecord": {
+    "description": "Notification shown after a new personal record."
   },
   "durationEstimationDescription": "আপনার কার্ডিও কতক্ষণ চলেছে তা অনুমান করার চেষ্টা করুন",
   "@durationEstimationDescription": {

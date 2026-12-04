@@ -1839,134 +1839,18 @@
   "@showNotesDescription": {
     "description": "Description of workout notes."
   },
-  "positiveReinforcement": "مثبت حوصلہ افزائی",
-  "@positiveReinforcement": {
-    "description": "Label for the setting that shows encouraging messages after new records."
+  "recordNotifications": "ریکارڈ کی اطلاعات",
+  "@recordNotifications": {
+    "description": "Setting label for personal record notifications."
   },
-  "positiveNotificationsDescription": "نیا ریکارڈ بننے پر حوصلہ افزا پیغامات لکھیں",
-  "@positiveNotificationsDescription": {
-    "description": "Description of positive record notifications."
+  "recordNotificationsDescription": "نیا ذاتی ریکارڈ بننے پر اطلاع دکھائیں",
+  "@recordNotificationsDescription": {
+    "description": "Description of personal record notifications."
   },
-  "turnOffPositiveReinforcement": "بند کریں",
-  "positiveMessagesEnabled": "مثبت پیغامات اب اس طرح نظر آئیں گے!",
-  "@positiveMessagesEnabled": {
-    "description": "Example toast shown when positive messages are enabled."
-  },
-  "recordEncouragement01": "زبردست کام! آپ کمال ہیں۔",
-  "@recordEncouragement01": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement02": "واہ کنگ! آپ کی پیش رفت متاثر کن ہے۔",
-  "@recordEncouragement02": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement03": "میں جھک گیا...",
-  "@recordEncouragement03": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement04": "یہ کیا؟ نیا ریکارڈ!",
-  "@recordEncouragement04": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement05": "کمال کر دیا! آپ واقعی مثال ہیں۔",
-  "@recordEncouragement05": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement06": "واہ۔ خوب۔",
-  "@recordEncouragement06": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement07": "کافی طاقتور ہو رہے ہیں، ہے نا؟",
-  "@recordEncouragement07": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement08": "ہاں۔ آپ تو خاصے بڑے ہو گئے ہیں۔",
-  "@recordEncouragement08": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement09": "شاندار۔ ناقابلِ یقین۔",
-  "@recordEncouragement09": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement10": "آرنی کو آپ پر فخر ہوتا۔",
-  "@recordEncouragement10": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement11": "رونی سی خوشی سے آپ کو دیکھ رہے ہیں۔",
-  "@recordEncouragement11": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement12": "ہاں! لائٹ ویٹ بیبی!!!!!!!",
-  "@recordEncouragement12": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement13": "کیا یہ نیا ریکارڈ ہے؟ مجھے معلوم تھا آپ کر سکتے ہیں۔",
-  "@recordEncouragement13": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement14": "زبردست کام! مجھے آپ پر فخر ہے۔",
-  "@recordEncouragement14": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement15": "ہاں بیبی! لائٹ ویٹ!",
-  "@recordEncouragement15": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement16": "جاری رکھیں! شاندار پیش رفت۔",
-  "@recordEncouragement16": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement17": "آپ بہت اچھا کر رہے ہیں۔",
-  "@recordEncouragement17": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement18": "شاباش میرے شیر!",
-  "@recordEncouragement18": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement19": "جاری رکھیں۔",
-  "@recordEncouragement19": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement20": "آپ بہت طاقتور ہو رہے ہیں۔",
-  "@recordEncouragement20": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement21": "طاقتور۔",
-  "@recordEncouragement21": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement22": "زبردست طاقت!",
-  "@recordEncouragement22": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement23": "مجھے آپ پر فخر ہے۔",
-  "@recordEncouragement23": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement24": "یہ شاندار کام جاری رکھیں۔",
-  "@recordEncouragement24": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement25": "سینہ تان کر کھڑے ہوں! آپ نے نیا ریکارڈ بنایا ہے۔",
-  "@recordEncouragement25": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement26": "نیا ریکارڈ! آپ پہلے سے بھی آگے نکل گئے!",
-  "@recordEncouragement26": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement27": "جی ہاں! یہ ریکارڈ ہے۔",
-  "@recordEncouragement27": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement28": "واہ! نیا ریکارڈ!",
-  "@recordEncouragement28": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement29": "بہت خوب۔",
-  "@recordEncouragement29": {
-    "description": "Positive message shown after a new exercise record."
+  "turnOffRecordNotifications": "بند کریں",
+  "newPersonalRecord": "نیا ذاتی ریکارڈ",
+  "@newPersonalRecord": {
+    "description": "Notification shown after a new personal record."
   },
   "durationEstimationDescription": "اپنے کارڈیو کے دورانیے کا اندازہ لگائیں",
   "@durationEstimationDescription": {

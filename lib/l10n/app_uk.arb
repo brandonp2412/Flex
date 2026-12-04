@@ -1848,134 +1848,18 @@
   "@showNotesDescription": {
     "description": "Description of workout notes."
   },
-  "positiveReinforcement": "Позитивне підкріплення",
-  "@positiveReinforcement": {
-    "description": "Label for the setting that shows encouraging messages after new records."
+  "recordNotifications": "Сповіщення про рекорди",
+  "@recordNotifications": {
+    "description": "Setting label for personal record notifications."
   },
-  "positiveNotificationsDescription": "Показувати приємні повідомлення після встановлення нового рекорду",
-  "@positiveNotificationsDescription": {
-    "description": "Description of positive record notifications."
+  "recordNotificationsDescription": "Показувати сповіщення при встановленні нового особистого рекорду",
+  "@recordNotificationsDescription": {
+    "description": "Description of personal record notifications."
   },
-  "turnOffPositiveReinforcement": "Вимкнути",
-  "positiveMessagesEnabled": "Позитивні повідомлення тепер виглядають ось так!",
-  "@positiveMessagesEnabled": {
-    "description": "Example toast shown when positive messages are enabled."
-  },
-  "recordEncouragement01": "Чудова робота! Ти неймовірний!",
-  "@recordEncouragement01": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement02": "Красунчик! Твій прогрес надихає.",
-  "@recordEncouragement02": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement03": "Схиляю коліно…",
-  "@recordEncouragement03": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement04": "Що це? Новий рекорд!",
-  "@recordEncouragement04": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement05": "Неймовірно! Ти надихаєш.",
-  "@recordEncouragement05": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement06": "Ого. Клас.",
-  "@recordEncouragement06": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement07": "Стаєш сильнішим, еге ж?",
-  "@recordEncouragement07": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement08": "Так. Ти справді великий хлопець.",
-  "@recordEncouragement08": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement09": "Дивовижно. Неймовірно.",
-  "@recordEncouragement09": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement10": "Арні пишався б.",
-  "@recordEncouragement10": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement11": "Ронні Коулмен дивиться на тебе з радістю.",
-  "@recordEncouragement11": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement12": "ТАК! ЛЕГКА ВАГА, ДИТИНКО!!!!!!!",
-  "@recordEncouragement12": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement13": "Це новий рекорд? Я знав, що ти зможеш.",
-  "@recordEncouragement13": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement14": "Чудова робота! Я пишаюся тобою.",
-  "@recordEncouragement14": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement15": "Так, дитинко! Легка вага!",
-  "@recordEncouragement15": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement16": "Так тримати! Чудовий прогрес.",
-  "@recordEncouragement16": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement17": "У тебе все чудово виходить.",
-  "@recordEncouragement17": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement18": "Оце мій хлопець!",
-  "@recordEncouragement18": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement19": "Так тримати.",
-  "@recordEncouragement19": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement20": "Ти стаєш дуже сильним.",
-  "@recordEncouragement20": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement21": "Потужно.",
-  "@recordEncouragement21": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement22": "Оце сила!",
-  "@recordEncouragement22": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement23": "Я пишаюся тобою.",
-  "@recordEncouragement23": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement24": "Продовжуй у тому ж дусі.",
-  "@recordEncouragement24": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement25": "Вище голову! Ти щойно встановив новий рекорд.",
-  "@recordEncouragement25": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement26": "Новий рекорд! Ти перевершив усе, що було раніше!",
-  "@recordEncouragement26": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement27": "Так! Це рекорд.",
-  "@recordEncouragement27": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement28": "Ого! Новий рекорд!",
-  "@recordEncouragement28": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement29": "Дуже круто.",
-  "@recordEncouragement29": {
-    "description": "Positive message shown after a new exercise record."
+  "turnOffRecordNotifications": "Вимкнути",
+  "newPersonalRecord": "Новий особистий рекорд",
+  "@newPersonalRecord": {
+    "description": "Notification shown after a new personal record."
   },
   "durationEstimationDescription": "Спробувати передбачити тривалість кардіо",
   "@durationEstimationDescription": {

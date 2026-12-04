@@ -1839,134 +1839,18 @@
   "@showNotesDescription": {
     "description": "Description of workout notes."
   },
-  "positiveReinforcement": "การเสริมแรงเชิงบวก",
-  "@positiveReinforcement": {
-    "description": "Label for the setting that shows encouraging messages after new records."
+  "recordNotifications": "การแจ้งเตือนสถิติ",
+  "@recordNotifications": {
+    "description": "Setting label for personal record notifications."
   },
-  "positiveNotificationsDescription": "แสดงข้อความให้กำลังใจเมื่อทำสถิติใหม่",
-  "@positiveNotificationsDescription": {
-    "description": "Description of positive record notifications."
+  "recordNotificationsDescription": "แสดงการแจ้งเตือนเมื่อทำสถิติส่วนตัวใหม่",
+  "@recordNotificationsDescription": {
+    "description": "Description of personal record notifications."
   },
-  "turnOffPositiveReinforcement": "ปิด",
-  "positiveMessagesEnabled": "ตอนนี้ข้อความให้กำลังใจจะแสดงแบบนี้!",
-  "@positiveMessagesEnabled": {
-    "description": "Example toast shown when positive messages are enabled."
-  },
-  "recordEncouragement01": "เยี่ยมมาก! คุณสุดยอดจริง ๆ",
-  "@recordEncouragement01": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement02": "เยี่ยมเลยราชา! ความก้าวหน้าของคุณน่าทึ่งมาก",
-  "@recordEncouragement02": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement03": "ข้าขอคารวะ...",
-  "@recordEncouragement03": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement04": "นั่นอะไรน่ะ? สถิติใหม่!",
-  "@recordEncouragement04": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement05": "สุดยอดมาก! คุณเป็นแรงบันดาลใจจริง ๆ",
-  "@recordEncouragement05": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement06": "ว้าว เยี่ยมเลย",
-  "@recordEncouragement06": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement07": "แข็งแรงขึ้นมากเลยใช่ไหม?",
-  "@recordEncouragement07": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement08": "ใช่เลย คุณตัวใหญ่ไม่เบานะ",
-  "@recordEncouragement08": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement09": "ยอดเยี่ยม เหลือเชื่อ",
-  "@recordEncouragement09": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement10": "อาร์นี่ต้องภูมิใจแน่",
-  "@recordEncouragement10": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement11": "รอนนี่ ซี คงมองคุณด้วยความปลื้มใจ",
-  "@recordEncouragement11": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement12": "เย้! เบา ๆ เองพวก!!!!!!!",
-  "@recordEncouragement12": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement13": "นั่นสถิติใหม่หรือเปล่า? รู้อยู่แล้วว่าคุณทำได้",
-  "@recordEncouragement13": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement14": "เยี่ยมมาก! ภูมิใจในตัวคุณนะ",
-  "@recordEncouragement14": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement15": "เย้! เบา ๆ เอง!",
-  "@recordEncouragement15": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement16": "ทำต่อไป! ก้าวหน้าได้ดีมาก",
-  "@recordEncouragement16": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement17": "คุณทำได้ดีมากเลย",
-  "@recordEncouragement17": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement18": "นั่นแหละคนเก่ง!",
-  "@recordEncouragement18": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement19": "ทำต่อไป",
-  "@recordEncouragement19": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement20": "คุณแข็งแรงขึ้นมาก",
-  "@recordEncouragement20": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement21": "ทรงพลัง",
-  "@recordEncouragement21": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement22": "พลังสุดยอด!",
-  "@recordEncouragement22": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement23": "ภูมิใจในตัวคุณนะ",
-  "@recordEncouragement23": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement24": "รักษาผลงานดี ๆ แบบนี้ต่อไป",
-  "@recordEncouragement24": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement25": "ยืดอกไว้! คุณเพิ่งทำสถิติใหม่",
-  "@recordEncouragement25": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement26": "สถิติใหม่! คุณไปได้ไกลกว่าที่เคย!",
-  "@recordEncouragement26": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement27": "ใช่เลย! นั่นคือสถิติใหม่",
-  "@recordEncouragement27": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement28": "ว้าว! สถิติใหม่!",
-  "@recordEncouragement28": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement29": "ดีมากเลย",
-  "@recordEncouragement29": {
-    "description": "Positive message shown after a new exercise record."
+  "turnOffRecordNotifications": "ปิด",
+  "newPersonalRecord": "สถิติส่วนตัวใหม่",
+  "@newPersonalRecord": {
+    "description": "Notification shown after a new personal record."
   },
   "durationEstimationDescription": "ลองคาดเดาระยะเวลาคาร์ดิโอของคุณ",
   "@durationEstimationDescription": {

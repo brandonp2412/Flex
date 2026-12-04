@@ -1839,134 +1839,18 @@
   "@showNotesDescription": {
     "description": "Description of workout notes."
   },
-  "positiveReinforcement": "Pengukuhan positif",
-  "@positiveReinforcement": {
-    "description": "Label for the setting that shows encouraging messages after new records."
+  "recordNotifications": "Pemberitahuan rekod",
+  "@recordNotifications": {
+    "description": "Setting label for personal record notifications."
   },
-  "positiveNotificationsDescription": "Tunjukkan mesej positif saat rekor baru tercapai",
-  "@positiveNotificationsDescription": {
-    "description": "Description of positive record notifications."
+  "recordNotificationsDescription": "Paparkan pemberitahuan apabila rekod peribadi baharu dicapai",
+  "@recordNotificationsDescription": {
+    "description": "Description of personal record notifications."
   },
-  "turnOffPositiveReinforcement": "Matikan",
-  "positiveMessagesEnabled": "Mesej positif kini akan tampil seperti ini!",
-  "@positiveMessagesEnabled": {
-    "description": "Example toast shown when positive messages are enabled."
-  },
-  "recordEncouragement01": "Kerja bagus! Kamu luar biasa.",
-  "@recordEncouragement01": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement02": "Mantap, jagoan! Kemajuanmu menginspirasi.",
-  "@recordEncouragement02": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement03": "Aku berlutut...",
-  "@recordEncouragement03": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement04": "Apa itu? Rekor baru!",
-  "@recordEncouragement04": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement05": "Luar biasa! Kamu benar-benar menginspirasi.",
-  "@recordEncouragement05": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement06": "Wow. Mantap.",
-  "@recordEncouragement06": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement07": "Makin kuat, ya?",
-  "@recordEncouragement07": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement08": "Ya. Kamu makin besar dan kuat.",
-  "@recordEncouragement08": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement09": "Hebat. Luar biasa.",
-  "@recordEncouragement09": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement10": "Arnie pasti bangga.",
-  "@recordEncouragement10": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement11": "Ronnie C melihatmu dengan bangga.",
-  "@recordEncouragement11": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement12": "YA! RINGAN SAHAJA!!!!!!!",
-  "@recordEncouragement12": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement13": "Rekor baru? Sudah kuduga kamu boleh.",
-  "@recordEncouragement13": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement14": "Kerja bagus! Aku bangga padamu.",
-  "@recordEncouragement14": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement15": "YA! RINGAN SAHAJA!",
-  "@recordEncouragement15": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement16": "Teruskan! Kemajuanmu hebat.",
-  "@recordEncouragement16": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement17": "Kamu melakukannya dengan sangat baik.",
-  "@recordEncouragement17": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement18": "Itulah dia!",
-  "@recordEncouragement18": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement19": "Teruskan.",
-  "@recordEncouragement19": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement20": "Kamu makin kuat.",
-  "@recordEncouragement20": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement21": "Kuat.",
-  "@recordEncouragement21": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement22": "Sangat hebat!",
-  "@recordEncouragement22": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement23": "Aku bangga padamu.",
-  "@recordEncouragement23": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement24": "Teruskan usaha hebat ini.",
-  "@recordEncouragement24": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement25": "Berdiri tegak! Kamu baru saja mencetak rekor baru.",
-  "@recordEncouragement25": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement26": "Rekod baharu! Anda baru sahaja melangkaui pencapaian sebelum ini!",
-  "@recordEncouragement26": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement27": "Yap! Itu rekor.",
-  "@recordEncouragement27": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement28": "Wow! Rekor baru!",
-  "@recordEncouragement28": {
-    "description": "Positive message shown after a new exercise record."
-  },
-  "recordEncouragement29": "Bagus!",
-  "@recordEncouragement29": {
-    "description": "Positive message shown after a new exercise record."
+  "turnOffRecordNotifications": "Matikan",
+  "newPersonalRecord": "Rekod peribadi baharu",
+  "@newPersonalRecord": {
+    "description": "Notification shown after a new personal record."
   },
   "durationEstimationDescription": "Coba perkirakan durasi kardio Anda",
   "@durationEstimationDescription": {

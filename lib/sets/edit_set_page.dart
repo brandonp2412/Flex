@@ -1,10 +1,9 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:drift/drift.dart' hide Column, View;
 import 'package:file_picker/file_picker.dart';
 import 'package:flex/app_confirmation.dart';
-import 'package:flex/positive_reinforcement_message.dart';
+import 'package:flex/record_notification.dart';
 import 'package:flex/constants.dart';
 import 'package:flex/database/body_weight_repository.dart';
 import 'package:flex/database/database.dart';
@@ -504,7 +503,6 @@ class _EditSetPageState extends State<EditSetPage>
     if (!mounted) return;
 
     final settings = context.read<Setting>();
-    final messages = positiveReinforcementMessages(context.l10n);
 
     if (widget.exerciseSet.id > 0) {
       await updateExerciseSet(
@@ -530,9 +528,7 @@ class _EditSetPageState extends State<EditSetPage>
     if (settings.notifications) {
       final best = await shouldCelebrateExerciseSet(db, inserted);
       if (best) {
-        final random = Random();
-        final randomMessage = messages[random.nextInt(messages.length)];
-        if (mounted) showPositiveReinforcementMessage(context, randomMessage);
+        if (mounted) showRecordNotification(context);
       }
     }
 

@@ -112,36 +112,4 @@ List<DropdownMenuItem<String>> cardioUnitMenuItems(AppLocalizations l10n) =>
 String displayMeasurementUnit(AppLocalizations l10n, String unit) =>
     unit == 'stone' ? l10n.stoneUnitShort : unit;
 
-List<String> positiveReinforcementMessages(AppLocalizations l10n) => [
-  l10n.recordEncouragement01,
-  l10n.recordEncouragement02,
-  l10n.recordEncouragement03,
-  l10n.recordEncouragement04,
-  l10n.recordEncouragement05,
-  l10n.recordEncouragement06,
-  l10n.recordEncouragement07,
-  l10n.recordEncouragement08,
-  l10n.recordEncouragement09,
-  l10n.recordEncouragement10,
-  l10n.recordEncouragement11,
-  l10n.recordEncouragement12,
-  l10n.recordEncouragement13,
-  l10n.recordEncouragement14,
-  l10n.recordEncouragement15,
-  l10n.recordEncouragement16,
-  l10n.recordEncouragement17,
-  l10n.recordEncouragement18,
-  l10n.recordEncouragement19,
-  l10n.recordEncouragement20,
-  l10n.recordEncouragement21,
-  l10n.recordEncouragement22,
-  l10n.recordEncouragement23,
-  l10n.recordEncouragement24,
-  l10n.recordEncouragement25,
-  l10n.recordEncouragement26,
-  l10n.recordEncouragement27,
-  l10n.recordEncouragement28,
-  l10n.recordEncouragement29,
-];
-
 bool isWeightUnit(String? unit) => weightUnitFactors.containsKey(unit);

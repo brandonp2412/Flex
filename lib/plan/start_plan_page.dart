@@ -2,10 +2,9 @@ import 'dart:async';
 import 'package:flex/desktop_editor_save_button.dart';
 import 'package:flex/sets/workout_input.dart';
 import 'package:flex/app_message.dart';
-import 'package:flex/positive_reinforcement_message.dart';
+import 'package:flex/record_notification.dart';
 import 'package:flex/sets/workout_unit_field.dart';
 import 'package:flex/sets/workout_number_field.dart';
-import 'dart:math';
 
 import 'package:flex/constants.dart';
 import 'package:flex/database/body_weight_repository.dart';
@@ -594,7 +593,6 @@ class _StartPlanPageState extends State<StartPlanPage>
         bodyWeightKg: bodyWeightKg,
       );
       if (!mounted) return;
-      final messages = positiveReinforcementMessages(context.l10n);
       _lastSavedAt = DateTime.now();
       if (_selectedExerciseId == exerciseId) {
         setState(() {
@@ -608,9 +606,7 @@ class _StartPlanPageState extends State<StartPlanPage>
       final best = await shouldCelebrateExerciseSet(db, exerciseSet);
       if (!best) return;
 
-      final random = Random();
-      final randomMessage = messages[random.nextInt(messages.length)];
-      if (mounted) showPositiveReinforcementMessage(context, randomMessage);
+      if (mounted) showRecordNotification(context);
     } finally {
       _saving = false;
     }

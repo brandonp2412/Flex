@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flex/bottom_nav.dart';
-import 'package:flex/constants.dart';
 import 'package:flex/custom_set_indicator.dart';
 import 'package:flex/database/exercise_set_repository.dart';
 import 'package:flex/database/database.dart';
@@ -50,7 +49,7 @@ class RecordingTimerState extends TimerState {
 }
 
 void main() {
-  testWidgets('planned workout always shows encouragement for a rep record', (
+  testWidgets('planned workout shows a neutral notification for a rep record', (
     tester,
   ) async {
     final harness = await FlexTestHarness.create();
@@ -102,14 +101,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsOneWidget);
-    final context = tester.element(find.byType(StartPlanPage));
-    final messages = positiveReinforcementMessages(
-      AppLocalizations.of(context),
-    );
-    expect(
-      messages.any((message) => find.text(message).evaluate().isNotEmpty),
-      isTrue,
-    );
+    expect(find.text('New personal record'), findsOneWidget);
     await tester.tap(find.text('Turn off'));
     await tester.pumpAndSettle();
     expect(
@@ -182,14 +174,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsOneWidget);
-    final context = tester.element(find.byType(StartPlanPage));
-    final messages = positiveReinforcementMessages(
-      AppLocalizations.of(context),
-    );
-    expect(
-      messages.any((message) => find.text(message).evaluate().isNotEmpty),
-      isTrue,
-    );
+    expect(find.text('New personal record'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
     await harness.pump(tester, const Scaffold());

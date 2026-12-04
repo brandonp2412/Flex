@@ -1,10 +1,8 @@
-import 'package:flex/positive_reinforcement_message.dart';
 import 'package:flex/settings/setting_choice.dart';
 import 'package:flex/settings/setting_toggle.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flex/database/database.dart';
 import 'package:flex/l10n/l10n.dart';
-import 'package:flex/main.dart';
 import 'package:flex/settings/category_management_page.dart';
 import 'package:flex/platform_page_route.dart';
 import 'package:flutter/material.dart';
@@ -77,36 +75,17 @@ getWorkoutSettingGroups(BuildContext context, String term, Setting settings) {
           update: (value) => SettingsCompanion(showNotes: Value(value)),
         ),
       ]),
-      if (matches([
-        l10n.positiveReinforcement,
-        l10n.positiveNotificationsDescription,
-      ]))
-        Tooltip(
-          message: l10n.positiveNotificationsDescription,
-          child: ListTile(
-            title: Text(l10n.positiveReinforcement),
-            subtitle: Text(l10n.positiveNotificationsDescription),
-            leading: const Icon(Icons.celebration_outlined),
-            onTap: () {
-              db.settings.update().write(
-                SettingsCompanion(
-                  notifications: Value(!settings.notifications),
-                ),
-              );
-              if (!settings.notifications)
-                showPositiveReinforcementMessage(
-                  context,
-                  l10n.positiveMessagesEnabled,
-                );
-            },
-            trailing: Switch(
-              value: settings.notifications,
-              onChanged: (value) => db.settings.update().write(
-                SettingsCompanion(notifications: Value(value)),
-              ),
-            ),
-          ),
+      ...matchingToggles(term, [
+        SettingToggle(
+          label: l10n.recordNotifications,
+          description: l10n.recordNotificationsDescription,
+          showDescription: true,
+          value: settings.notifications,
+          icon: Icons.emoji_events,
+          outlinedIcon: Icons.emoji_events_outlined,
+          update: (value) => SettingsCompanion(notifications: Value(value)),
         ),
+      ]),
       ...matchingToggles(term, [
         SettingToggle(
           label: l10n.durationEstimation,

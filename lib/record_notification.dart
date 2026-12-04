@@ -5,12 +5,12 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/main.dart';
 import 'package:flutter/material.dart';
 
-void showPositiveReinforcementMessage(BuildContext context, String message) {
+void showRecordNotification(BuildContext context) {
   final database = db;
   showAppMessage(
-    message,
+    context.l10n.newPersonalRecord,
     action: SnackBarAction(
-      label: context.l10n.turnOffPositiveReinforcement,
+      label: context.l10n.turnOffRecordNotifications,
       onPressed: () async {
         await database.settings.update().write(
           const SettingsCompanion(notifications: Value(false)),
