@@ -1,3 +1,4 @@
+import 'package:flex/responsive.dart';
 import 'package:flutter/material.dart';
 
 typedef DataAction = (IconData icon, String label, VoidCallback run);
@@ -39,6 +40,9 @@ class DataActionTile extends StatelessWidget {
             children: [
               for (final (icon, label, run) in actions)
                 ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: pagePadding + 4,
+                  ),
                   leading: Icon(icon),
                   title: Text(label),
                   onTap: () {

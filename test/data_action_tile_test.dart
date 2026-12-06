@@ -1,4 +1,5 @@
 import 'package:flex/data_action_tile.dart';
+import 'package:flex/responsive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,6 +33,50 @@ void main() {
     expect(selected, ['plans']);
     expect(find.text('Graphs'), findsNothing);
     expect(find.text('Export data'), findsOneWidget);
+  });
+
+  testWidgets('Settings action sheet aligns icons with settings rows', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(useMaterial3: true),
+        home: Scaffold(
+          body: ResponsiveSettingsList(
+            children: [
+              DataActionTile(
+                icon: Icons.upload_outlined,
+                label: 'Import data',
+                actions: [
+                  (Icons.insights, 'Graphs', () {}),
+                  (Icons.fitness_center, 'Import workout CSV', () {}),
+                  (Icons.event, 'Plans', () {}),
+                  (Icons.storage, 'Backup', () {}),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    final settingsIconLeft = tester
+        .getTopLeft(find.byIcon(Icons.upload_outlined))
+        .dx;
+    await tester.tap(find.text('Import data'));
+    await tester.pumpAndSettle();
+    for (final icon in [
+      Icons.insights,
+      Icons.fitness_center,
+      Icons.event,
+      Icons.storage,
+    ]) {
+      expect(tester.getTopLeft(find.byIcon(icon)).dx, settingsIconLeft);
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Dismissing data action menu does not run an action', (
