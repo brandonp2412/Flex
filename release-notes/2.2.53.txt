@@ -1,0 +1,1 @@
+- Fixed importing plans from a Massive CSV export. Plans files without a sequence column no longer fail with an error.
