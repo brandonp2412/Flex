@@ -77,6 +77,7 @@ const List<String> fullFiles = [
   "full-settings-appearance.png",
   "full-settings-data.png",
   "full-settings-formats.png",
+  "full-settings-graphs.png",
   "full-settings-plans.png",
   "full-settings-tabs.png",
   "full-settings-timers.png",
