@@ -1,8 +1,5 @@
-• New records now show a plain personal record alert instead of a motivational message, with a button to turn it off
-• Graphs and history update as your workout data changes
-• Plan updates keep what you're typing in a workout
-• Settings categories are now alphabetical
-• Graph rows stay put while previews load
-• Icons line up in the data menus
-• The database recovery screen uses your theme
-• The web app can restore SQLite and ZIP backups
+- Reworked the settings screens with a cleaner, more responsive layout.
+- Added a graphs settings section with chart style and defaults.
+- Clearer wording for the date-based graph axis and date format options.
+- Improved graph tooltip drawing.
+- New light-mode launcher icon.
