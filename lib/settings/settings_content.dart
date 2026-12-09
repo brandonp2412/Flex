@@ -133,11 +133,7 @@ class _SettingsContentState extends State<SettingsContent>
                             for (final category in SettingsCategory.values)
                               _CategoryTile(
                                 category: category,
-                                onTap: () => _openCategory(
-                                  category == SettingsCategory.tabs
-                                      ? const TabSettings()
-                                      : SettingsCategoryPage(category),
-                                ),
+                                onTap: () => _openCategory(_pageFor(category)),
                               ),
                           ],
                         ),
@@ -148,6 +144,11 @@ class _SettingsContentState extends State<SettingsContent>
         ),
       ),
     );
+  }
+
+  Widget _pageFor(SettingsCategory category) {
+    if (category == SettingsCategory.tabs) return const TabSettings();
+    return SettingsCategoryPage(category);
   }
 
   void _openCategory(Widget page) {
