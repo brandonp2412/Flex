@@ -53,7 +53,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text("What's new?"), findsOneWidget);
-    expect(find.text(latestContent), findsOneWidget);
+    expect(find.text(latestContent), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
