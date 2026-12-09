@@ -1,0 +1,5 @@
+- Reworked the settings screens with a cleaner, more responsive layout.
+- Added a graphs settings section with chart style and defaults.
+- Clearer wording for the date-based graph axis and date format options.
+- Improved graph tooltip drawing.
+- New light-mode launcher icon.
