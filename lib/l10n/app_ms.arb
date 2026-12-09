@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "Gunakan paksi X berasaskan masa",
+  "useTimeBasedXAxis": "Jarakkan titik mengikut tarikh",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "Format tanggal panjang ({format})",
+  "longDateFormat": "Format tanggal panjang",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "Preferensi pelacakan senaman dan gerakan",
+  "graphsSettingsDescription": "Gaya carta dan lalai graf",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "Format tanggal pendek ({example})",
+  "shortDateFormat": "Format tanggal pendek",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "Aktifkan atau lumpuhkan pelacakan berat badan",
+  "showBodyWeightDescription": "Catat berat badan anda bersama senaman",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "Aktifkan atau lumpuhkan kategori senaman",
+  "showCategoriesDescription": "Kumpulkan senaman mengikut kategori seperti Kaki atau Tolak",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "Suis paksi X berasaskan masa",
+  "showGraphXAxisToggle": "Tunjukkan suis jarak mengikut tarikh",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "Tunjukkan suis paksi X berasaskan masa pada graf",
+  "showGraphXAxisToggleDescription": "Tambah suis pada graf untuk menjarakkan titik mengikut tarikh",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "Paksi X berasaskan masa secara lalai",
+  "defaultTimeBasedXAxis": "Jarakkan titik mengikut tarikh",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "Gunakan paksi X berasaskan masa secara lalai pada graf",
+  "defaultTimeBasedXAxisDescription": "Graf bermula dengan titik dijarakkan mengikut tarikh, bukan sama rata",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

@@ -3,6 +3,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/error_state.dart';
 import 'package:flex/main.dart';
+import 'package:flex/settings/settings_section.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flex/duration_input.dart';
@@ -26,38 +27,24 @@ class _CustomTimerSettingsState extends State<CustomTimerSettings> {
           .watch();
 
   Widget _buildPerExerciseSection(List<Exercise> exercises) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 24),
-          Row(
-            children: [
-              const Icon(Icons.fitness_center),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  context.l10n.perExerciseRestTimes,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
+    final theme = Theme.of(context);
+    return SettingsSection(
+      title: context.l10n.perExerciseRestTimes,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Text(
             context.l10n.perExerciseRestTimesDescription,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 16),
-          for (final exercise in exercises)
-            _ExerciseTimerField(key: ValueKey(exercise.id), exercise: exercise),
+        ),
+        for (final (index, exercise) in exercises.indexed) ...[
+          if (index > 0) const Divider(indent: 16, endIndent: 16),
+          _ExerciseTimerField(key: ValueKey(exercise.id), exercise: exercise),
         ],
-      ),
+      ],
     );
   }
 
@@ -90,45 +77,39 @@ class _ExerciseTimerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: Theme.of(
-              context,
-            ).colorScheme.outlineVariant.withValues(alpha: 0.35),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 8, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  exercise.name,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _update(Duration.zero),
+                tooltip: context.l10n.removeCustomTimer,
+              ),
+            ],
           ),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    exercise.name,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: () => _update(Duration.zero),
-                  tooltip: context.l10n.removeCustomTimer,
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            DurationSettingsFields(
+          const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: DurationSettingsFields(
               duration: Duration(milliseconds: exercise.defaultRestDurationMs!),
               minutesLabel: context.l10n.minutesLabel,
-              gap: 12,
+              gap: 16,
               onChanged: _update,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

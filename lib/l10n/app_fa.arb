@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "استفاده از محور X مبتنی بر زمان",
+  "useTimeBasedXAxis": "فاصله‌گذاری نقاط بر اساس تاریخ",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "قالب تاریخ بلند ({format})",
+  "longDateFormat": "قالب تاریخ بلند",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "ردیابی تمرین و ترجیحات تمرینی",
+  "graphsSettingsDescription": "سبک نمودار و پیش‌فرض‌های نمودار",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "قالب تاریخ کوتاه ({example})",
+  "shortDateFormat": "قالب تاریخ کوتاه",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "فعال/غیرفعال کردن ردیابی وزن بدن",
+  "showBodyWeightDescription": "وزن بدن خود را در کنار تمرین‌ها ثبت کنید",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "فعال/غیرفعال کردن دسته‌بندی‌های تمرین",
+  "showCategoriesDescription": "تمرین‌ها را در دسته‌هایی مانند پا یا فشار گروه‌بندی کنید",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "نمایش کلید محور X نمودار",
+  "showGraphXAxisToggle": "نمایش کلید فاصله‌گذاری بر اساس تاریخ",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "کلید محور X مبتنی بر زمان را روی نمودارها نمایش دهید",
+  "showGraphXAxisToggleDescription": "کلیدی به نمودارها اضافه می‌کند تا نقاط بر اساس تاریخ فاصله بگیرند",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "محور X پیش‌فرض مبتنی بر زمان",
+  "defaultTimeBasedXAxis": "فاصله‌گذاری نقاط بر اساس تاریخ",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "به‌طور پیش‌فرض در نمودارها از محور X مبتنی بر زمان استفاده کنید",
+  "defaultTimeBasedXAxisDescription": "نمودارها به‌جای فاصلهٔ یکسان، با نقاط فاصله‌دار بر اساس تاریخ شروع می‌شوند",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

@@ -13,7 +13,8 @@ class SettingToggle extends StatelessWidget {
     required this.outlinedIcon,
     this.update,
     this.onChanged,
-    this.showDescription = false,
+    this.showDescription = true,
+    this.enabled = true,
   });
 
   final String label;
@@ -24,6 +25,7 @@ class SettingToggle extends StatelessWidget {
   final SettingsCompanion Function(bool)? update;
   final ValueChanged<bool>? onChanged;
   final bool showDescription;
+  final bool enabled;
 
   bool matches(String term) => settingMatches(term, [label, description]);
 
@@ -43,8 +45,9 @@ class SettingToggle extends StatelessWidget {
         title: Text(label, textAlign: TextAlign.start),
         subtitle: showDescription ? Text(description) : null,
         leading: Icon(value ? icon : outlinedIcon),
-        onTap: () => change(!value),
-        trailing: Switch(value: value, onChanged: change),
+        enabled: enabled,
+        onTap: enabled ? () => change(!value) : null,
+        trailing: Switch(value: value, onChanged: enabled ? change : null),
       ),
     );
   }

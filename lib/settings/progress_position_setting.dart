@@ -5,6 +5,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/main.dart';
 import 'package:flex/native_timer_wrapper.dart';
+import 'package:flex/settings/settings_section.dart';
 import 'package:flex/timer/timer_state.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -67,18 +68,10 @@ class _ProgressPositionSettingState extends State<ProgressPositionSetting> {
     return Tooltip(
       message: context.l10n.progressBarPositionDescription,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 12, 4, 16),
+        padding: settingsBlockPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                context.l10n.progressBarPosition,
-                textAlign: TextAlign.start,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: SegmentedButton<String>(

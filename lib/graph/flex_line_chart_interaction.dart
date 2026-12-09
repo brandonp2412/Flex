@@ -114,7 +114,7 @@ class _FlexLineChartInteractionState extends State<FlexLineChartInteraction> {
                             scene: scene,
                             theme: theme,
                             rowLabel: widget.rowLabel,
-                            surface: colorTheme.colorScheme.surface,
+                            colors: colorTheme.colorScheme,
                           ),
                         ),
                       ),

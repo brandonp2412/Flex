@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "ใช้แกน X ตามเวลา",
+  "useTimeBasedXAxis": "เว้นระยะจุดตามวันที่",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "รูปแบบวันที่แบบยาว ({format})",
+  "longDateFormat": "รูปแบบวันที่แบบยาว",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "การติดตามการออกกำลังกายและการตั้งค่าเวิร์กเอาต์",
+  "graphsSettingsDescription": "รูปแบบแผนภูมิและค่าเริ่มต้นของกราฟ",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "รูปแบบวันที่แบบสั้น ({example})",
+  "shortDateFormat": "รูปแบบวันที่แบบสั้น",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "เปิดหรือปิดการติดตามน้ำหนักตัว",
+  "showBodyWeightDescription": "บันทึกน้ำหนักตัวควบคู่กับการออกกำลังกาย",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "เปิดหรือปิดหมวดหมู่การออกกำลังกาย",
+  "showCategoriesDescription": "จัดกลุ่มท่าออกกำลังกายเป็นหมวด เช่น ขา หรือ ดัน",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "แสดงสวิตช์แกน X ของกราฟ",
+  "showGraphXAxisToggle": "แสดงสวิตช์ระยะห่างตามวันที่",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "แสดงสวิตช์แกน X แบบอิงเวลาในกราฟ",
+  "showGraphXAxisToggleDescription": "เพิ่มสวิตช์บนกราฟเพื่อเว้นระยะจุดตามวันที่",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "ใช้แกน X แบบอิงเวลาเป็นค่าเริ่มต้น",
+  "defaultTimeBasedXAxis": "เว้นระยะจุดตามวันที่",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "ใช้แกน X แบบอิงเวลาเป็นค่าเริ่มต้นในกราฟ",
+  "defaultTimeBasedXAxisDescription": "กราฟจะเริ่มด้วยจุดที่เว้นระยะตามวันที่แทนการเว้นเท่ากัน",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

@@ -166,8 +166,13 @@ class _SessionSetsState extends State<SessionSets> {
     );
   }
 
+  EdgeInsetsGeometry get _stripPadding => widget.compact
+      ? const EdgeInsets.symmetric(vertical: 6)
+      : EdgeInsets.zero;
+
   Widget _buildPreviousChips(List<ExerciseSetView> previous) => _scrollingChips(
     key: const Key('previous-set-scroll'),
+    padding: _stripPadding,
     children: _chips(const [], previous),
   );
 
@@ -205,9 +210,7 @@ class _SessionSetsState extends State<SessionSets> {
   Widget _buildChips(List<ExerciseSetView> sets) => _scrollingChips(
     key: const Key('session-set-scroll'),
     controller: _scrollController,
-    padding: widget.compact
-        ? const EdgeInsets.symmetric(vertical: 6)
-        : EdgeInsets.zero,
+    padding: _stripPadding,
     children: _chips(sets, widget.previous ?? const []),
   );
 

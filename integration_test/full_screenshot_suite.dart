@@ -315,20 +315,6 @@ void registerFullScreenshotSuite(IntegrationTestWidgetsFlutterBinding binding) {
             )
             .first;
         final position = tester.state<ScrollableState>(list).position;
-        if (category == SettingsCategory.workouts) {
-          final expansion = find.byType(ExpansionTile).last;
-          position.jumpTo(position.maxScrollExtent);
-          await tester.pumpAndSettle();
-          await tester.ensureVisible(expansion);
-          await tester.tap(
-            find.descendant(
-              of: expansion,
-              matching: find.text(context.l10n.navGraphs),
-            ),
-          );
-          await tester.pumpAndSettle();
-          expect(find.text(context.l10n.showGraphXAxisToggle), findsOneWidget);
-        }
         position.jumpTo(position.maxScrollExtent);
         await tester.pumpAndSettle();
       });

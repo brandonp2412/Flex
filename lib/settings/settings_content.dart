@@ -39,18 +39,14 @@ class _SettingsContentState extends State<SettingsContent>
     List<Widget> filtered = [];
     final settings = context.watch<Setting>();
     final desktop = isDesktopLayout(context);
+    final colors = Theme.of(context).colorScheme;
     if (_searchCtrl.text.isNotEmpty) {
-      for (final category in SettingsCategory.values) {
-        filtered.addAll(
-          settingsItems(
-            context,
-            category,
-            settings,
-            _player,
-            search: _searchCtrl.text,
-          ),
-        );
-      }
+      filtered = settingsSearchResults(
+        context,
+        settings,
+        _player,
+        _searchCtrl.text,
+      );
     }
 
     if (filtered.isEmpty)
@@ -109,40 +105,43 @@ class _SettingsContentState extends State<SettingsContent>
                         pagePadding,
                         0,
                       ),
-                child: FlexSearchBar(
-                  hintText: context.l10n.searchHint,
-                  controller: _searchCtrl,
-                  focusNode: _focusNode,
-                  onChanged: (_) => setState(() {}),
+                child: SearchBarTheme(
+                  data: SearchBarThemeData(
+                    elevation: const WidgetStatePropertyAll(0),
+                    backgroundColor: WidgetStatePropertyAll(
+                      colors.surfaceContainerHigh,
+                    ),
+                  ),
+                  child: FlexSearchBar(
+                    hintText: context.l10n.searchHint,
+                    controller: _searchCtrl,
+                    focusNode: _focusNode,
+                    onChanged: (_) => setState(() {}),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 8),
             Expanded(
               child: ResponsiveSettingsList(
-                children: switch (true) {
-                  _ when _searchCtrl.text.isNotEmpty => filtered,
-                  _ => [
-                    for (final category in SettingsCategory.values)
-                      ListTile(
-                        leading: Icon(category.presentation(context).$1),
-                        title: Text(category.presentation(context).$2),
-                        subtitle: Text(category.presentation(context).$3),
-                        trailing: Icon(
-                          Icons.chevron_right_rounded,
-                          size: 18,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+                grouped: true,
+                children: _searchCtrl.text.isNotEmpty
+                    ? filtered
+                    : [
+                        SettingsSection(
+                          children: [
+                            for (final category in SettingsCategory.values)
+                              _CategoryTile(
+                                category: category,
+                                onTap: () => _openCategory(
+                                  category == SettingsCategory.tabs
+                                      ? const TabSettings()
+                                      : SettingsCategoryPage(category),
+                                ),
+                              ),
+                          ],
                         ),
-                        onTap: () => _openCategory(
-                          category == SettingsCategory.tabs
-                              ? const TabSettings()
-                              : SettingsCategoryPage(category),
-                        ),
-                      ),
-                  ],
-                },
+                      ],
               ),
             ),
           ],
@@ -161,5 +160,36 @@ class _SettingsContentState extends State<SettingsContent>
     _searchCtrl.dispose();
     _player.dispose();
     super.dispose();
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({required this.category, required this.onTap});
+
+  final SettingsCategory category;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final (icon, title, description) = category.presentation(context);
+    return ListTile(
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: colors.primaryContainer,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(icon, size: 22, color: colors.onPrimaryContainer),
+      ),
+      title: Text(title),
+      subtitle: Text(description),
+      trailing: Icon(
+        Icons.chevron_right_rounded,
+        color: colors.onSurfaceVariant,
+      ),
+      onTap: onTap,
+    );
   }
 }

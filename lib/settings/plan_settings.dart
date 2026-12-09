@@ -1,4 +1,5 @@
 import 'package:flex/settings/setting_toggle.dart';
+import 'package:flex/settings/settings_section.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flex/constants.dart';
 import 'package:flex/database/database.dart';
@@ -8,7 +9,7 @@ import 'package:flex/settings/plan_trailing_preview.dart';
 import 'package:flex/utils.dart';
 import 'package:flutter/material.dart';
 
-List<Widget> getPlanSettings(
+List<SettingsSection> getPlanSettings(
   BuildContext context,
   String term,
   Setting settings,
@@ -16,139 +17,111 @@ List<Widget> getPlanSettings(
   final l10n = context.l10n;
   bool matches(Iterable<String> values) => settingMatches(term, values);
   return [
-    if (matches([l10n.warmupSets, l10n.warmupSetsDescription]))
-      Padding(
-        padding: settingsPadding,
-        child: Tooltip(
-          message: l10n.warmupSetsDescription,
-          child: _SetCountField(
-            key: const ValueKey('warmupSets'),
-            value: settings.warmupSets ?? 0,
-            label: l10n.warmupSets,
-            onChanged: (value) => db.settings.update().write(
-              SettingsCompanion(warmupSets: Value(int.tryParse(value) ?? 0)),
-            ),
-          ),
-        ),
-      ),
-    if (matches([l10n.setsPerExerciseMax, l10n.setsPerExerciseDescription]))
-      Padding(
-        padding: settingsPadding,
-        child: Tooltip(
-          message: l10n.setsPerExerciseDescription,
-          child: _SetCountField(
-            key: const ValueKey('maxSets'),
-            value: settings.maxSets,
-            label: l10n.setsPerExerciseMax,
-            onChanged: (value) {
-              final parsed = int.tryParse(value);
-              if (parsed != null && parsed > 0 && parsed <= 20) {
-                db.settings.update().write(
-                  SettingsCompanion(maxSets: Value(parsed)),
-                );
-              }
-            },
-          ),
-        ),
-      ),
-    if (matches([
-      l10n.planTrailingDisplay,
-      l10n.planTrailingDisplayDescription,
-      l10n.countLabel,
-      l10n.ratioLabel,
-      l10n.reorder,
-      l10n.none,
-      ...PlanTrailing.values.map((value) => value.name),
-      '%',
-    ]))
-      Padding(
-        padding: const EdgeInsets.fromLTRB(4, 12, 4, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Tooltip(
-                message: l10n.planTrailingDisplayDescription,
-                child: Text(
-                  l10n.planTrailingDisplay,
-                  textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.bodyMedium,
+    SettingsSection(
+      children: [
+        if (matches([l10n.warmupSets, l10n.warmupSetsDescription]))
+          SettingsFieldRow(
+            icon: Icons.local_fire_department_outlined,
+            child: Tooltip(
+              message: l10n.warmupSetsDescription,
+              child: _SetCountField(
+                key: const ValueKey('warmupSets'),
+                value: settings.warmupSets ?? 0,
+                label: l10n.warmupSets,
+                isValid: (value) => value >= 0,
+                onChanged: (value) => db.settings.update().write(
+                  SettingsCompanion(warmupSets: Value(value)),
                 ),
               ),
             ),
-            Builder(
-              builder: (context) {
-                final current = PlanTrailing.values.byName(
-                  settings.planTrailing.replaceFirst('PlanTrailing.', ''),
-                );
-                void save(PlanTrailing v) => db.settings.update().write(
-                  SettingsCompanion(planTrailing: Value(v.toString())),
-                );
-                const progressOptions = {
-                  PlanTrailing.count,
-                  PlanTrailing.percent,
-                  PlanTrailing.ratio,
-                };
-                const otherOptions = {PlanTrailing.reorder, PlanTrailing.none};
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SegmentedButton<PlanTrailing>(
-                      emptySelectionAllowed: true,
-                      selected: progressOptions.contains(current)
-                          ? {current}
-                          : {},
-                      segments: [
-                        ButtonSegment(
-                          value: PlanTrailing.count,
-                          label: Text(l10n.countLabel),
-                          icon: const Icon(Icons.tag),
-                        ),
-                        const ButtonSegment(
-                          value: PlanTrailing.percent,
-                          label: Text('%'),
-                          icon: Icon(Icons.percent),
-                        ),
-                        ButtonSegment(
-                          value: PlanTrailing.ratio,
-                          label: Text(l10n.ratioLabel),
-                          icon: const Icon(Icons.format_list_numbered),
-                        ),
-                      ],
-                      onSelectionChanged: (s) {
-                        if (s.isNotEmpty) save(s.first);
-                      },
-                    ),
-                    const SizedBox(height: 8),
-                    SegmentedButton<PlanTrailing>(
-                      emptySelectionAllowed: true,
-                      selected: otherOptions.contains(current) ? {current} : {},
-                      segments: [
-                        ButtonSegment(
-                          value: PlanTrailing.reorder,
-                          label: Text(l10n.reorder),
-                          icon: const Icon(Icons.menu),
-                        ),
-                        ButtonSegment(
-                          value: PlanTrailing.none,
-                          label: Text(l10n.none),
-                          icon: const Icon(Icons.block),
-                        ),
-                      ],
-                      onSelectionChanged: (s) {
-                        if (s.isNotEmpty) save(s.first);
-                      },
-                    ),
-                    const SizedBox(height: 8),
-                    PlanTrailingPreview(trailing: current),
-                  ],
-                );
-              },
+          ),
+        if (matches([l10n.setsPerExerciseMax, l10n.setsPerExerciseDescription]))
+          SettingsFieldRow(
+            icon: Icons.repeat,
+            child: Tooltip(
+              message: l10n.setsPerExerciseDescription,
+              child: _SetCountField(
+                key: const ValueKey('maxSets'),
+                value: settings.maxSets,
+                label: l10n.setsPerExerciseMax,
+                isValid: (value) => value > 0 && value <= 20,
+                onChanged: (value) => db.settings.update().write(
+                  SettingsCompanion(maxSets: Value(value)),
+                ),
+              ),
             ),
-          ],
-        ),
-      ),
+          ),
+      ],
+    ),
+    SettingsSection(
+      title: l10n.planTrailingDisplay,
+      children: [
+        if (matches([
+          l10n.planTrailingDisplay,
+          l10n.planTrailingDisplayDescription,
+          l10n.countLabel,
+          l10n.ratioLabel,
+          l10n.reorder,
+          l10n.none,
+          ...PlanTrailing.values.map((value) => value.name),
+          '%',
+        ]))
+          Padding(
+            padding: settingsBlockPadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Builder(
+                  builder: (context) {
+                    final current = PlanTrailing.values.byName(
+                      settings.planTrailing.replaceFirst('PlanTrailing.', ''),
+                    );
+                    void save(PlanTrailing v) => db.settings.update().write(
+                      SettingsCompanion(planTrailing: Value(v.toString())),
+                    );
+                    final options = [
+                      (PlanTrailing.count, l10n.countLabel, Icons.tag),
+                      (PlanTrailing.percent, '%', Icons.percent),
+                      (
+                        PlanTrailing.ratio,
+                        l10n.ratioLabel,
+                        Icons.format_list_numbered,
+                      ),
+                      (PlanTrailing.reorder, l10n.reorder, Icons.menu),
+                      (PlanTrailing.none, l10n.none, Icons.block),
+                    ];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Tooltip(
+                          message: l10n.planTrailingDisplayDescription,
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final (value, label, icon) in options)
+                                ChoiceChip(
+                                  avatar: current == value || label == '%'
+                                      ? null
+                                      : Icon(icon, size: 18),
+                                  label: Text(label),
+                                  selected: current == value,
+                                  onSelected: (_) => save(value),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        PlanTrailingPreview(trailing: current),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+      ],
+    ),
   ];
 }
 
@@ -157,12 +130,14 @@ class _SetCountField extends StatefulWidget {
     super.key,
     required this.value,
     required this.label,
+    required this.isValid,
     required this.onChanged,
   });
 
   final int value;
   final String label;
-  final ValueChanged<String> onChanged;
+  final bool Function(int) isValid;
+  final ValueChanged<int> onChanged;
 
   @override
   State<_SetCountField> createState() => _SetCountFieldState();
@@ -171,8 +146,10 @@ class _SetCountField extends StatefulWidget {
 class _SetCountFieldState extends State<_SetCountField> {
   late final _controller = TextEditingController(text: widget.value.toString());
   final _focus = FocusNode();
+  bool _invalid = false;
 
   void _sync() {
+    if (!_focus.hasFocus && _invalid) setState(() => _invalid = false);
     if (!_focus.hasFocus && int.tryParse(_controller.text) != widget.value) {
       _controller.text = widget.value.toString();
     }
@@ -194,10 +171,18 @@ class _SetCountFieldState extends State<_SetCountField> {
   Widget build(BuildContext context) => TextField(
     controller: _controller,
     focusNode: _focus,
-    decoration: InputDecoration(labelText: widget.label),
+    decoration: InputDecoration(
+      labelText: widget.label,
+      errorText: _invalid ? context.l10n.invalidNumber : null,
+    ),
     keyboardType: const TextInputType.numberWithOptions(decimal: false),
     onTap: () => selectAll(_controller),
-    onChanged: widget.onChanged,
+    onChanged: (text) {
+      final parsed = int.tryParse(text);
+      final valid = parsed != null && widget.isValid(parsed);
+      if (valid) widget.onChanged(parsed);
+      if (_invalid == valid) setState(() => _invalid = !valid);
+    },
   );
 
   @override

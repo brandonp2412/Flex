@@ -1,4 +1,5 @@
 import 'package:flex/settings/setting_toggle.dart';
+import 'package:flex/settings/settings_section.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -86,7 +87,7 @@ Future<void> tapBackup(bool value, AppLocalizations l10n) async {
   }
 }
 
-List<Widget> getDataSettings(
+List<SettingsSection> getDataSettings(
   String term,
   Setting settings,
   BuildContext context,
@@ -94,60 +95,76 @@ List<Widget> getDataSettings(
   final l10n = context.l10n;
   bool matches(Iterable<String> values) => settingMatches(term, values);
   return [
-    if (matches([l10n.automaticBackup, l10n.automaticBackupNotificationBody]) &&
-        !kIsWeb &&
-        Platform.isAndroid)
-      ListTile(
-        key: const Key('automaticBackupTile'),
-        title: Text(l10n.automaticBackup, textAlign: TextAlign.start),
-        leading: settings.automaticBackups
-            ? const Icon(Icons.timer)
-            : const Icon(Icons.timer_outlined),
-        onTap: () => tapBackup(!settings.automaticBackups, l10n),
-        trailing: Switch(
-          key: const Key('automaticBackupSwitch'),
-          value: settings.automaticBackups,
-          onChanged: (value) => tapBackup(value, l10n),
-        ),
-      ),
-    if (matches([l10n.appPermissions, l10n.appPermissionsDescription]) &&
-        !kIsWeb &&
-        Platform.isAndroid)
-      ListTile(
-        title: Text(l10n.appPermissions, textAlign: TextAlign.start),
-        subtitle: Text(
-          l10n.appPermissionsDescription,
-          textAlign: TextAlign.start,
-        ),
-        leading: const Icon(Icons.admin_panel_settings_outlined),
-        onTap: () => showAppPermissionsDialog(context),
-      ),
-    if (matches([l10n.shareDatabase]) && !kIsWeb && !Platform.isLinux)
-      ListTile(
-        onTap: () async {
-          final workDir = await (await getTemporaryDirectory()).createTemp(
-            'flex-share-',
-          );
-          try {
-            final archive = await createBackupArchive(
-              databasePath: (await getDatabaseFile()).path,
-              workingDirectory: workDir,
-            );
-            await SharePlus.instance.share(
-              ShareParams(
-                files: [XFile(archive.path, mimeType: 'application/zip')],
-              ),
-            );
-          } finally {
-            await workDir.delete(recursive: true);
-          }
-        },
-        title: Text(l10n.shareDatabase),
-        leading: const Icon(Icons.share),
-        trailing: const Icon(Icons.chevron_right_rounded),
-      ),
-    if (matches([l10n.exportData, 'manual backup'])) const ExportData(),
-    if (matches([l10n.importData, 'restore'])) ImportData(ctx: context),
-    if (matches([l10n.deleteRecords])) DeleteRecordsButton(ctx: context),
+    SettingsSection(
+      children: [
+        if (matches([
+              l10n.automaticBackup,
+              l10n.automaticBackupNotificationBody,
+            ]) &&
+            !kIsWeb &&
+            Platform.isAndroid)
+          ListTile(
+            key: const Key('automaticBackupTile'),
+            title: Text(l10n.automaticBackup, textAlign: TextAlign.start),
+            leading: settings.automaticBackups
+                ? const Icon(Icons.timer)
+                : const Icon(Icons.timer_outlined),
+            onTap: () => tapBackup(!settings.automaticBackups, l10n),
+            trailing: Switch(
+              key: const Key('automaticBackupSwitch'),
+              value: settings.automaticBackups,
+              onChanged: (value) => tapBackup(value, l10n),
+            ),
+          ),
+        if (matches([l10n.appPermissions, l10n.appPermissionsDescription]) &&
+            !kIsWeb &&
+            Platform.isAndroid)
+          ListTile(
+            title: Text(l10n.appPermissions, textAlign: TextAlign.start),
+            subtitle: Text(
+              l10n.appPermissionsDescription,
+              textAlign: TextAlign.start,
+            ),
+            leading: const Icon(Icons.admin_panel_settings_outlined),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => showAppPermissionsDialog(context),
+          ),
+        if (matches([l10n.shareDatabase]) && !kIsWeb && !Platform.isLinux)
+          ListTile(
+            onTap: () async {
+              final workDir = await (await getTemporaryDirectory()).createTemp(
+                'flex-share-',
+              );
+              try {
+                final archive = await createBackupArchive(
+                  databasePath: (await getDatabaseFile()).path,
+                  workingDirectory: workDir,
+                );
+                await SharePlus.instance.share(
+                  ShareParams(
+                    files: [XFile(archive.path, mimeType: 'application/zip')],
+                  ),
+                );
+              } finally {
+                await workDir.delete(recursive: true);
+              }
+            },
+            title: Text(l10n.shareDatabase),
+            leading: const Icon(Icons.share),
+            trailing: const Icon(Icons.chevron_right_rounded),
+          ),
+      ],
+    ),
+    SettingsSection(
+      children: [
+        if (matches([l10n.exportData, 'manual backup'])) const ExportData(),
+        if (matches([l10n.importData, 'restore'])) ImportData(ctx: context),
+      ],
+    ),
+    SettingsSection(
+      children: [
+        if (matches([l10n.deleteRecords])) DeleteRecordsButton(ctx: context),
+      ],
+    ),
   ];
 }

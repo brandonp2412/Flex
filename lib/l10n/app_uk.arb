@@ -769,7 +769,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "Використовувати часову вісь X",
+  "useTimeBasedXAxis": "Розставляти точки за датами",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1194,7 +1194,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "Довгий формат дати ({format})",
+  "longDateFormat": "Довгий формат дати",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1485,6 +1485,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "Відстеження вправ і налаштування тренувань",
+  "graphsSettingsDescription": "Стиль графіків і типові значення",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1747,7 +1748,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "Короткий формат дати ({example})",
+  "shortDateFormat": "Короткий формат дати",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1836,11 +1837,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "Увімкнути або вимкнути відстеження ваги тіла",
+  "showBodyWeightDescription": "Записуйте вагу тіла разом із тренуваннями",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "Увімкнути або вимкнути категорії тренувань",
+  "showCategoriesDescription": "Групуйте вправи за категоріями, наприклад Ноги чи Жими",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1865,11 +1866,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "Показувати перемикач осі X графіка",
+  "showGraphXAxisToggle": "Показувати перемикач інтервалів за датою",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "Показувати на графіках перемикач часової осі X",
+  "showGraphXAxisToggleDescription": "Додає на графіки перемикач, що розставляє точки за датами",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1877,11 +1878,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "Типова часова вісь X",
+  "defaultTimeBasedXAxis": "Розставляти точки за датами",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "За замовчуванням використовувати на графіках часову вісь X",
+  "defaultTimeBasedXAxisDescription": "Графіки одразу розставляють точки за датами, а не рівномірно",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

@@ -5,6 +5,7 @@ enum SettingsCategory {
   appearance,
   data,
   formats,
+  graphs,
   plans,
   tabs,
   timers,
@@ -30,9 +31,14 @@ enum SettingsCategory {
         l10n.appearanceDescription,
       ),
       formats => (
-        Icons.format_bold_rounded,
+        Icons.straighten_rounded,
         l10n.formats,
         l10n.formatsDescription,
+      ),
+      graphs => (
+        Icons.insights_rounded,
+        l10n.navGraphs,
+        l10n.graphsSettingsDescription,
       ),
       tabs => (Icons.tab_rounded, l10n.tabs, l10n.tabsDescription),
       data => (

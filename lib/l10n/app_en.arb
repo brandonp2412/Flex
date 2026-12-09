@@ -788,7 +788,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "Time-based X axis",
+  "useTimeBasedXAxis": "Space points by date",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1213,14 +1213,9 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "Long date format ({format})",
+  "longDateFormat": "Long date format",
   "@longDateFormat": {
-    "description": "Label for the long date format preview.",
-    "placeholders": {
-      "format": {
-        "type": "String"
-      }
-    }
+    "description": "Label for the long date format setting."
   },
   "formats": "Formats",
   "@formats": {
@@ -1514,6 +1509,10 @@
   "workoutsDescription": "Exercise tracking and workout preferences",
   "@workoutsDescription": {
     "description": "Description of workout settings."
+  },
+  "graphsSettingsDescription": "Chart style and graph defaults",
+  "@graphsSettingsDescription": {
+    "description": "Description of graph settings."
   },
   "completeSetForChart": "Complete a set for this exercise to build its chart.",
   "@completeSetForChart": {
@@ -1822,14 +1821,9 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "Short date format ({example})",
+  "shortDateFormat": "Short date format",
   "@shortDateFormat": {
-    "description": "Label for short date formatting with an example.",
-    "placeholders": {
-      "example": {
-        "type": "String"
-      }
-    }
+    "description": "Label for the short date format setting."
   },
   "shortDateFormatDescription": "For where space is cramped (Graph lines)",
   "@shortDateFormatDescription": {
@@ -1911,11 +1905,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "Enable/disable tracking body weight",
+  "showBodyWeightDescription": "Log your body weight alongside workouts",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "Enable/disable workout categories",
+  "showCategoriesDescription": "Group exercises into categories like Legs or Push",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1943,11 +1937,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "Show graph X axis toggle",
+  "showGraphXAxisToggle": "Show date spacing switch",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "Show time-based X axis toggle on graphs",
+  "showGraphXAxisToggleDescription": "Add a switch on graphs to space points by date",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1955,11 +1949,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "Default time-based X axis",
+  "defaultTimeBasedXAxis": "Space points by date",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "Use time-based X axis by default on graphs",
+  "defaultTimeBasedXAxisDescription": "Graphs start with points spaced by date instead of evenly",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

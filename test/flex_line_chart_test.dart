@@ -74,6 +74,46 @@ void main() {
     );
   });
 
+  for (final brightness in Brightness.values) {
+    testWidgets('tooltip follows the ${brightness.name} theme', (tester) async {
+      final harness = await FlexTestHarness.create();
+      await harness.pump(
+        tester,
+        Theme(
+          data: ThemeData(brightness: brightness),
+          child: Scaffold(
+            body: SizedBox(
+              width: 300,
+              height: 200,
+              child: FlexLineChart(
+                points: const [
+                  FlexLineChartPoint(0, 10),
+                  FlexLineChartPoint(1, 20),
+                ],
+                tooltipText: (index) => 'Point $index',
+              ),
+            ),
+          ),
+        ),
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(FlexLineChart)),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(
+        find.byType(FlexLineChart),
+        paints..rrect(
+          color: ThemeData(
+            brightness: brightness,
+          ).colorScheme.surfaceContainerHighest,
+        ),
+      );
+      await gesture.up();
+      await tester.pump();
+    });
+  }
+
   test('tooltip floats above the selected dot', () {
     expect(FlexLineChart.tooltipTopForMarks(const [100], rowCount: 1), 60);
     expect(FlexLineChart.tooltipTopForMarks(const [140, 90], rowCount: 2), 34);

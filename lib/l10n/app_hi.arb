@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "समय-आधारित X अक्ष का उपयोग करें",
+  "useTimeBasedXAxis": "बिंदुओं को तारीख के अनुसार फैलाएँ",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "लंबा तारीख प्रारूप ({format})",
+  "longDateFormat": "लंबा तारीख प्रारूप",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "व्यायाम ट्रैकिंग और वर्कआउट प्राथमिकताएँ",
+  "graphsSettingsDescription": "चार्ट शैली और ग्राफ़ डिफ़ॉल्ट",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "छोटा तारीख प्रारूप ({example})",
+  "shortDateFormat": "छोटा तारीख प्रारूप",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "शरीर के वज़न की ट्रैकिंग चालू/बंद करें",
+  "showBodyWeightDescription": "वर्कआउट के साथ अपना शरीर का वज़न दर्ज करें",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "वर्कआउट श्रेणियाँ चालू/बंद करें",
+  "showCategoriesDescription": "व्यायामों को पैर या पुश जैसी श्रेणियों में समूहित करें",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "ग्राफ़ X अक्ष टॉगल दिखाएँ",
+  "showGraphXAxisToggle": "तारीख के अनुसार अंतराल स्विच दिखाएँ",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "ग्राफ़ पर समय-आधारित X अक्ष का टॉगल दिखाएँ",
+  "showGraphXAxisToggleDescription": "ग्राफ़ पर तारीख के अनुसार बिंदु फैलाने का स्विच जोड़ें",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "डिफ़ॉल्ट समय-आधारित X अक्ष",
+  "defaultTimeBasedXAxis": "बिंदुओं को तारीख के अनुसार फैलाएँ",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "ग्राफ़ पर डिफ़ॉल्ट रूप से समय-आधारित X अक्ष इस्तेमाल करें",
+  "defaultTimeBasedXAxisDescription": "ग्राफ़ बराबर अंतराल के बजाय तारीख के अनुसार फैले बिंदुओं से शुरू होंगे",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

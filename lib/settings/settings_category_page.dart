@@ -6,8 +6,10 @@ import 'package:flex/settings/appearance_settings.dart';
 import 'package:flex/settings/custom_timer_settings.dart';
 import 'package:flex/settings/data_settings.dart';
 import 'package:flex/settings/format_settings.dart';
+import 'package:flex/settings/graph_settings.dart';
 import 'package:flex/settings/plan_settings.dart';
 import 'package:flex/settings/settings_category.dart';
+import 'package:flex/settings/settings_section.dart';
 import 'package:flex/audio/safe_audio_player.dart';
 import 'package:flex/settings/timer_settings.dart';
 import 'package:flex/settings/workout_settings.dart';
@@ -15,8 +17,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 export 'package:flex/settings/settings_category.dart';
+export 'package:flex/settings/settings_section.dart';
 
-List<Widget> settingsItems(
+List<Widget> settingsSections(
   BuildContext context,
   SettingsCategory category,
   Setting settings,
@@ -31,10 +34,8 @@ List<Widget> settingsItems(
       settings,
     ),
     SettingsCategory.formats => getFormatSettings(context, term, settings),
-    SettingsCategory.workouts =>
-      search == null
-          ? workoutSettingsSections(context, settings)
-          : getWorkoutSettings(context, term, settings),
+    SettingsCategory.graphs => getGraphSettings(context, term, settings),
+    SettingsCategory.workouts => getWorkoutSettings(context, term, settings),
     SettingsCategory.plans => getPlanSettings(context, term, settings),
     SettingsCategory.data => getDataSettings(term, settings, context),
     SettingsCategory.tabs => const [],
@@ -46,19 +47,55 @@ List<Widget> settingsItems(
             ]
           : [
               if (search == null)
-                ListTile(
-                  title: Text(
-                    context.l10n.timerSettings,
-                    textAlign: TextAlign.start,
-                  ),
-                  subtitle: Text(
-                    context.l10n.audioFeaturesUnavailable,
-                    textAlign: TextAlign.start,
-                  ),
+                SettingsSection(
+                  children: [
+                    ListTile(
+                      title: Text(
+                        context.l10n.timerSettings,
+                        textAlign: TextAlign.start,
+                      ),
+                      subtitle: Text(
+                        context.l10n.audioFeaturesUnavailable,
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                  ],
                 ),
             ],
   };
 }
+
+List<Widget> settingsSearchResults(
+  BuildContext context,
+  Setting settings,
+  SafeAudioPlayer player,
+  String search,
+) => [
+  for (final category in SettingsCategory.values)
+    ..._categoryResults(
+      category.presentation(context).$2,
+      settingsSections(context, category, settings, player, search: search)
+          .whereType<SettingsSection>()
+          .where((section) => section.children.isNotEmpty),
+    ),
+];
+
+List<SettingsSection> _categoryResults(
+  String category,
+  Iterable<SettingsSection> sections,
+) => [
+  SettingsSection(
+    title: category,
+    children: [
+      for (final section in sections)
+        if (section.title == null || section.title == category)
+          ...section.children,
+    ],
+  ),
+  for (final section in sections)
+    if (section.title case final title? when title != category)
+      SettingsSection(title: '$category · $title', children: section.children),
+].where((section) => section.children.isNotEmpty).toList();
 
 class SettingsCategoryPage extends StatefulWidget {
   const SettingsCategoryPage(this.category, {super.key});
@@ -82,11 +119,14 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
     resizeToAvoidBottomInset: false,
     appBar: AppBar(title: Text(widget.category.presentation(context).$2)),
     body: ResponsiveSettingsList(
-      children: settingsItems(
-        context,
-        widget.category,
-        context.watch<Setting>(),
-        _player,
+      grouped: true,
+      children: sectionsOrEmpty(
+        settingsSections(
+          context,
+          widget.category,
+          context.watch<Setting>(),
+          _player,
+        ),
       ),
     ),
   );

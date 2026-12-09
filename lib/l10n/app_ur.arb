@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "وقت پر مبنی X محور استعمال کریں",
+  "useTimeBasedXAxis": "نقطوں کو تاریخ کے حساب سے پھیلائیں",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "طویل تاریخ کا فارمیٹ ({format})",
+  "longDateFormat": "طویل تاریخ کا فارمیٹ",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "ورزش کی ٹریکنگ اور ورک آؤٹ ترجیحات",
+  "graphsSettingsDescription": "چارٹ کا انداز اور گراف کی ڈیفالٹ ترتیبات",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "مختصر تاریخ کا فارمیٹ ({example})",
+  "shortDateFormat": "مختصر تاریخ کا فارمیٹ",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "جسمانی وزن کی ٹریکنگ فعال/غیر فعال کریں",
+  "showBodyWeightDescription": "ورزش کے ساتھ اپنا جسمانی وزن درج کریں",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "ورک آؤٹ زمرے فعال/غیر فعال کریں",
+  "showCategoriesDescription": "ورزشوں کو ٹانگیں یا پُش جیسی زمروں میں گروپ کریں",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "گراف X محور ٹوگل دکھائیں",
+  "showGraphXAxisToggle": "تاریخ کے حساب سے فاصلے کا سوئچ دکھائیں",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "گراف پر وقت پر مبنی X محور کا ٹوگل دکھائیں",
+  "showGraphXAxisToggleDescription": "گراف پر تاریخ کے حساب سے نقطے پھیلانے کا سوئچ شامل کریں",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "ڈیفالٹ وقت پر مبنی X محور",
+  "defaultTimeBasedXAxis": "نقطوں کو تاریخ کے حساب سے پھیلائیں",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "گراف پر ڈیفالٹ طور پر وقت پر مبنی X محور استعمال کریں",
+  "defaultTimeBasedXAxisDescription": "گراف برابر فاصلے کے بجائے تاریخ کے حساب سے پھیلے نقطوں سے شروع ہوں گے",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

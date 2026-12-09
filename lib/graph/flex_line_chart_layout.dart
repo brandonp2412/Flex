@@ -24,6 +24,7 @@ void drawFlexChartTooltip(
   required Size container,
   required List<TooltipRow> rows,
   required Color background,
+  required Color border,
   required Color textColor,
   required Color mutedTextColor,
   String? title,
@@ -64,12 +65,16 @@ void drawFlexChartTooltip(
       .clamp(0.0, max(0.0, container.height - boxHeight))
       .toDouble();
 
+  final box = RRect.fromRectAndRadius(
+    Rect.fromLTWH(left, top, boxWidth, boxHeight),
+    const Radius.circular(8),
+  );
+  canvas.drawRRect(box, Paint()..color = background);
   canvas.drawRRect(
-    RRect.fromRectAndRadius(
-      Rect.fromLTWH(left, top, boxWidth, boxHeight),
-      const Radius.circular(8),
-    ),
-    Paint()..color = background,
+    box,
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..color = border,
   );
 
   var rowTop = top + flexChartTipPadding;

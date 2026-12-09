@@ -15,54 +15,56 @@ void main() {
     const SettingsCategoryPage(SettingsCategory.workouts),
     const SettingsCategoryPage(SettingsCategory.plans),
     const SettingsCategoryPage(SettingsCategory.formats),
+    const SettingsCategoryPage(SettingsCategory.graphs),
     const SettingsCategoryPage(SettingsCategory.timers),
     const TabSettings(),
     const SettingsCategoryPage(SettingsCategory.data),
     const CategoryManagementPage(),
   ]) {
     for (final width in [390.0, 850.0, 1200.0]) {
-      testWidgets('${page.runtimeType} uses flat rows at width $width', (
-        tester,
-      ) async {
-        final harness = await FlexTestHarness.create();
-        if ((page is SettingsCategoryPage &&
-            page.category == SettingsCategory.timers)) {
-          await harness.database.exercises.insertOne(
-            ExercisesCompanion.insert(
-              name: 'Custom timer exercise',
-              kind: 'strength',
-              displayUnit: 'kg',
-              defaultRestDurationMs: const Value(90000),
-            ),
-          );
-        }
-        await harness.pump(tester, page, surfaceSize: Size(width, 900));
-        await tester.pumpAndSettle();
-
-        expect(find.byType(ResponsiveSettingsList), findsOneWidget);
-        expect(find.byType(Card), findsNothing);
-        final content = find
-            .descendant(
-              of: find.byType(ResponsiveSettingsList),
-              matching: find.byType(ListView),
-            )
-            .first;
-        expect(tester.getSize(content).width, lessThanOrEqualTo(760));
-        expect(tester.takeException(), isNull);
-        if ((page is SettingsCategoryPage &&
-            page.category == SettingsCategory.timers)) {
-          await tester.scrollUntilVisible(
-            find.text('Custom timer exercise'),
-            300,
-            scrollable: find
-                .descendant(of: content, matching: find.byType(Scrollable))
-                .first,
-          );
+      testWidgets(
+        '${page.runtimeType} fits the settings column at width $width',
+        (tester) async {
+          final harness = await FlexTestHarness.create();
+          if ((page is SettingsCategoryPage &&
+              page.category == SettingsCategory.timers)) {
+            await harness.database.exercises.insertOne(
+              ExercisesCompanion.insert(
+                name: 'Custom timer exercise',
+                kind: 'strength',
+                displayUnit: 'kg',
+                defaultRestDurationMs: const Value(90000),
+              ),
+            );
+          }
+          await harness.pump(tester, page, surfaceSize: Size(width, 900));
           await tester.pumpAndSettle();
+
+          expect(find.byType(ResponsiveSettingsList), findsOneWidget);
           expect(find.byType(Card), findsNothing);
+          final content = find
+              .descendant(
+                of: find.byType(ResponsiveSettingsList),
+                matching: find.byType(ListView),
+              )
+              .first;
+          expect(tester.getSize(content).width, lessThanOrEqualTo(760));
           expect(tester.takeException(), isNull);
-        }
-      });
+          if ((page is SettingsCategoryPage &&
+              page.category == SettingsCategory.timers)) {
+            await tester.scrollUntilVisible(
+              find.text('Custom timer exercise'),
+              300,
+              scrollable: find
+                  .descendant(of: content, matching: find.byType(Scrollable))
+                  .first,
+            );
+            await tester.pumpAndSettle();
+            expect(find.byType(Card), findsNothing);
+            expect(tester.takeException(), isNull);
+          }
+        },
+      );
     }
   }
 

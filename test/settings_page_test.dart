@@ -65,6 +65,7 @@ void main() {
         'Appearance',
         'Data management',
         'Formats',
+        'Graphs',
         'Plans',
         'Tabs',
         'Timers',
@@ -176,19 +177,19 @@ void main() {
 
     await tester.enterText(search, 'reorder');
     await tester.pumpAndSettle();
-    expect(find.text('Plan trailing display'), findsOneWidget);
+    expect(find.textContaining('Plan trailing display'), findsOneWidget);
 
     await tester.enterText(search, 'ratio');
     await tester.pumpAndSettle();
-    expect(find.text('Plan trailing display'), findsOneWidget);
+    expect(find.textContaining('Plan trailing display'), findsOneWidget);
 
     await tester.enterText(search, 'outlined');
     await tester.pumpAndSettle();
-    expect(find.text('Input style'), findsWidgets);
+    expect(find.textContaining('Input style'), findsWidgets);
 
     await tester.enterText(search, 'bottom');
     await tester.pumpAndSettle();
-    expect(find.text('Progress bar position'), findsOneWidget);
+    expect(find.textContaining('Progress bar position'), findsOneWidget);
 
     await tester.enterText(search, 'dd.MM.yy');
     await tester.pumpAndSettle();
@@ -199,36 +200,38 @@ void main() {
     expect(find.text('Default graph limit'), findsOneWidget);
   });
 
-  testWidgets('Workout settings reveal graph options on demand', (
+  testWidgets('Graph settings have their own category', (
     WidgetTester tester,
   ) async {
     await render(tester, surfaceSize: const Size(800, 900));
-    await tester.scrollUntilVisible(
-      find.text('Workouts'),
-      200,
-      scrollable: find
-          .descendant(
-            of: find.byType(ListView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await tester.tap(find.text('Workouts'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Show body weight'), findsOneWidget);
-    expect(find.text('Default graph metric'), findsNothing);
-
-    await tester.scrollUntilVisible(find.text('Graphs'), 200);
-    await Scrollable.ensureVisible(
-      tester.element(find.text('Graphs')),
-      alignment: 0.5,
-    );
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Graphs'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Peek graph'), findsOneWidget);
     expect(find.text('Default graph metric'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Chart shading'), 200);
+    expect(find.text('Chart shading'), findsOneWidget);
+  });
+
+  testWidgets('Sets per exercise flags out of range values', (tester) async {
+    final harness = await render(tester, surfaceSize: const Size(800, 900));
+    await tester.tap(find.text('Plans'));
+    await tester.pumpAndSettle();
+
+    final field = find.widgetWithText(TextField, 'Sets per exercise (max: 20)');
+    await tester.enterText(field, '25');
+    await tester.pumpAndSettle();
+    expect(find.text('Invalid number'), findsOneWidget);
+    final saved = await (harness.database.settings.select()..limit(1))
+        .getSingle();
+    expect(saved.maxSets, isNot(25));
+
+    await tester.enterText(field, '5');
+    await tester.pumpAndSettle();
+    expect(find.text('Invalid number'), findsNothing);
+    final updated = await (harness.database.settings.select()..limit(1))
+        .getSingle();
+    expect(updated.maxSets, 5);
   });
 
   testWidgets('Rest duration retains rapid edits to both fields', (

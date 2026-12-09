@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "Sử dụng trục X dựa trên thời gian",
+  "useTimeBasedXAxis": "Giãn các điểm theo ngày",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "Định dạng ngày dài ({format})",
+  "longDateFormat": "Định dạng ngày dài",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "Theo dõi bài tập và sở thích tập luyện",
+  "graphsSettingsDescription": "Kiểu biểu đồ và mặc định của biểu đồ",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "Định dạng ngày ngắn ({example})",
+  "shortDateFormat": "Định dạng ngày ngắn",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "Bật/tắt tính năng theo dõi trọng lượng cơ thể",
+  "showBodyWeightDescription": "Ghi lại cân nặng cùng với các buổi tập",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "Bật/tắt danh mục tập luyện",
+  "showCategoriesDescription": "Nhóm bài tập theo danh mục như Chân hoặc Đẩy",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "Hiển thị chuyển đổi trục X của biểu đồ",
+  "showGraphXAxisToggle": "Hiện công tắc giãn cách theo ngày",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "Hiển thị chuyển đổi trục X dựa trên thời gian trên biểu đồ",
+  "showGraphXAxisToggleDescription": "Thêm công tắc trên biểu đồ để giãn các điểm theo ngày",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "Trục X dựa trên thời gian mặc định",
+  "defaultTimeBasedXAxis": "Giãn các điểm theo ngày",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "Sử dụng trục X dựa trên thời gian theo mặc định trên biểu đồ",
+  "defaultTimeBasedXAxisDescription": "Biểu đồ bắt đầu với các điểm giãn theo ngày thay vì đều nhau",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },

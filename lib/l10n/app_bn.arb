@@ -760,7 +760,7 @@
   "@notesForExercise": {
     "description": "Hint for exercise notes."
   },
-  "useTimeBasedXAxis": "সময়ভিত্তিক X অক্ষ ব্যবহার করুন",
+  "useTimeBasedXAxis": "তারিখ অনুযায়ী বিন্দু সাজান",
   "@useTimeBasedXAxis": {
     "description": "Graph option that uses elapsed time on the horizontal axis."
   },
@@ -1185,7 +1185,7 @@
   "@cardioUnit": {
     "description": "Label for the default cardio measurement unit."
   },
-  "longDateFormat": "দীর্ঘ তারিখের ফরম্যাট ({format})",
+  "longDateFormat": "দীর্ঘ তারিখের ফরম্যাট",
   "@longDateFormat": {
     "description": "Label for the long date format preview.",
     "placeholders": {
@@ -1476,6 +1476,7 @@
     "description": "Description of timer settings."
   },
   "workoutsDescription": "ব্যায়াম ট্র্যাকিং ও ওয়ার্কআউট পছন্দ",
+  "graphsSettingsDescription": "চার্টের ধরন ও গ্রাফের ডিফল্ট",
   "@workoutsDescription": {
     "description": "Description of workout settings."
   },
@@ -1738,7 +1739,7 @@
   "@longDateFormatDescription": {
     "description": "Description of the long date-format setting."
   },
-  "shortDateFormat": "সংক্ষিপ্ত তারিখের ফরম্যাট ({example})",
+  "shortDateFormat": "সংক্ষিপ্ত তারিখের ফরম্যাট",
   "@shortDateFormat": {
     "description": "Label for short date formatting with an example.",
     "placeholders": {
@@ -1827,11 +1828,11 @@
   "@showUnitsDescription": {
     "description": "Description of displaying measurement units."
   },
-  "showBodyWeightDescription": "শরীরের ওজন ট্র্যাকিং চালু/বন্ধ করুন",
+  "showBodyWeightDescription": "ওয়ার্কআউটের সাথে আপনার শরীরের ওজন লিখে রাখুন",
   "@showBodyWeightDescription": {
     "description": "Description of bodyweight tracking."
   },
-  "showCategoriesDescription": "ওয়ার্কআউট বিভাগ চালু/বন্ধ করুন",
+  "showCategoriesDescription": "ব্যায়ামগুলোকে পা বা পুশের মতো বিভাগে সাজান",
   "@showCategoriesDescription": {
     "description": "Description of workout categories."
   },
@@ -1856,11 +1857,11 @@
   "@durationEstimationDescription": {
     "description": "Description of cardio duration estimation."
   },
-  "showGraphXAxisToggle": "গ্রাফের X অক্ষ টগল দেখান",
+  "showGraphXAxisToggle": "তারিখ অনুযায়ী ব্যবধানের সুইচ দেখান",
   "@showGraphXAxisToggle": {
     "description": "Setting for showing the graph X-axis mode toggle."
   },
-  "showGraphXAxisToggleDescription": "গ্রাফে সময়ভিত্তিক X অক্ষের টগল দেখান",
+  "showGraphXAxisToggleDescription": "গ্রাফে তারিখ অনুযায়ী বিন্দু সাজানোর একটি সুইচ যোগ করুন",
   "@showGraphXAxisToggleDescription": {
     "description": "Description of the graph X-axis toggle setting."
   },
@@ -1868,11 +1869,11 @@
   "@showGraphLimitDescription": {
     "description": "Description of the graph limit setting."
   },
-  "defaultTimeBasedXAxis": "ডিফল্ট সময়ভিত্তিক X অক্ষ",
+  "defaultTimeBasedXAxis": "তারিখ অনুযায়ী বিন্দু সাজান",
   "@defaultTimeBasedXAxis": {
     "description": "Setting for using time-based graph X axes by default."
   },
-  "defaultTimeBasedXAxisDescription": "গ্রাফে ডিফল্টভাবে সময়ভিত্তিক X অক্ষ ব্যবহার করুন",
+  "defaultTimeBasedXAxisDescription": "গ্রাফ সমান ব্যবধানের বদলে তারিখ অনুযায়ী বিন্দু দিয়ে শুরু হবে",
   "@defaultTimeBasedXAxisDescription": {
     "description": "Description of the default time-based X-axis setting."
   },
