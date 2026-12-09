@@ -49,11 +49,26 @@ Future<({int plans, int links})> replacePlansFromCsv(
     throw ImportValidationException(l10n.csvNeedsDataRow);
   }
 
+  final header = csvList.first.map((v) => v.toString().trim()).toList();
+  int column(String name, int fallback) {
+    final index = header.indexOf(name);
+    return index == -1 ? fallback : index;
+  }
+
+  final idColumn = column('id', 0);
+  final daysColumn = column('days', 1);
+  final titleColumn = column('title', 2);
+  final sequenceColumn = header.indexOf('sequence');
+  final exercisesColumn = column('exercises', 4);
+  final exerciseSeparator = sequenceColumn == -1 ? ',' : ';';
+  String cell(List<dynamic> row, int index) =>
+      index >= 0 && index < row.length ? row[index].toString().trim() : '';
+
   return database.transaction(() async {
     final plansToInsert = <PlansCompanion>[];
     final links = <PlanExercisesCompanion>[];
     for (final row in csvList.skip(1)) {
-      final idStr = row[0].toString().trim();
+      final idStr = cell(row, idColumn);
       final id = int.tryParse(idStr);
       if (id == null) {
         throw ImportValidationException(l10n.expectedIntegerPlanId(idStr));
@@ -61,13 +76,13 @@ Future<({int plans, int links})> replacePlansFromCsv(
       plansToInsert.add(
         PlansCompanion.insert(
           id: Value(id),
-          days: row[1].toString().trim(),
-          title: Value(row[2].toString().trim()),
-          sequence: Value(int.tryParse(row[3].toString().trim())),
+          days: cell(row, daysColumn),
+          title: Value(cell(row, titleColumn)),
+          sequence: Value(int.tryParse(cell(row, sequenceColumn))),
         ),
       );
 
-      final exerciseNames = row[4].toString().trim().split(';');
+      final exerciseNames = cell(row, exercisesColumn).split(exerciseSeparator);
       for (final rawExerciseName in exerciseNames) {
         final exerciseName = rawExerciseName.trim();
         if (exerciseName.isEmpty) continue;

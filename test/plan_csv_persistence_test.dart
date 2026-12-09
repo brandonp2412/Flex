@@ -78,4 +78,28 @@ void main() {
     expect(links, hasLength(2));
     expect(links.every((link) => link.planId == 42), isTrue);
   });
+
+  test('imports a Massive plans CSV with no sequence column', () async {
+    final database = testDb();
+    addTearDown(database.close);
+    await database.planExercises.deleteAll();
+    await database.plans.deleteAll();
+
+    final csv =
+        'id,days,exercises,title\n'
+        '7,"Monday,Friday","Massive squat,Massive bench",Push\n';
+
+    final imported = await replacePlansFromCsv(
+      database,
+      csv,
+      AppLocalizationsEn(),
+    );
+    expect(imported.plans, 1);
+    expect(imported.links, 2);
+    final plan = (await database.plans.select().get()).single;
+    expect(plan.id, 7);
+    expect(plan.days, 'Monday,Friday');
+    expect(plan.title, 'Push');
+    expect(plan.sequence, isNull);
+  });
 }
