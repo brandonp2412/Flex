@@ -1093,6 +1093,12 @@ class AppDatabase extends _$AppDatabase {
                 schema.settings.showChartGridlines,
               );
             },
+            from72To73: (Migrator m, Schema73 schema) async {
+              await m.addColumn(
+                schema.settings,
+                schema.settings.navigationAnimations,
+              );
+            },
           );
           await transaction(() async {
             await upgrade(m, from, to);
@@ -1114,5 +1120,5 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 72;
+  int get schemaVersion => 73;
 }

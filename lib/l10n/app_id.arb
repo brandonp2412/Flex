@@ -1663,6 +1663,14 @@
   "@showImagesDescription": {
     "description": "Description of the setting that shows workout images."
   },
+  "navigationAnimations": "Animasi navigasi",
+  "@navigationAnimations": {
+    "description": "Appearance setting that turns page push and pop animations on or off."
+  },
+  "navigationAnimationsDescription": "Animasikan halaman saat dibuka dan ditutup",
+  "@navigationAnimationsDescription": {
+    "description": "Description of the navigation animations setting."
+  },
   "showGlobalProgress": "Tampilkan kemajuan global",
   "@showGlobalProgress": {
     "description": "Setting that controls the global progress graph."

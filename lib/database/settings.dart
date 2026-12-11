@@ -66,6 +66,8 @@ class Settings extends Table {
       boolean().withDefault(const Constant(false))();
   BoolColumn get keepRinging => boolean().withDefault(const Constant(false))();
   BoolColumn get keepScreenOn => boolean().withDefault(const Constant(false))();
+  BoolColumn get navigationAnimations =>
+      boolean().withDefault(const Constant(true))();
   TextColumn get inputStyle =>
       text().withDefault(const Constant("underline"))();
 }

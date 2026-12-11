@@ -422,6 +422,8 @@
   "systemColorScheme": "Esquema de cores do sistema",
   "systemColorSchemeDescription": "Usar a cor principal do seu dispositivo no app",
   "showImagesDescription": "Escolher e exibir imagens na página de histórico",
+  "navigationAnimations": "Animações de navegação",
+  "navigationAnimationsDescription": "Animar as páginas ao abrir e fechar",
   "showGlobalProgress": "Mostrar progresso geral",
   "showGlobalProgressDescription": "Adicionar ao gráfico uma entrada que mostre seu progresso por categoria",
   "peekGraphDescription": "Mostrar o primeiro gráfico de linhas na página de gráficos",

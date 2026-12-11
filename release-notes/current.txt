@@ -1,1 +1,2 @@
 - Fixed importing plans from a Massive CSV export. Plans files without a sequence column no longer fail with an error.
+- Added a Navigation animations switch to Appearance settings. Turn it off to open and close pages instantly.
