@@ -153,6 +153,21 @@ void main() {
     expect(find.textContaining('vor 5 Minuten'), findsOneWidget);
   });
 
+  testWidgets('counts calendar days, not 24 hour blocks', (tester) async {
+    final now = DateTime.now();
+    // Two calendar days ago, but under 48 hours elapsed.
+    final twoDaysAgo = DateTime(now.year, now.month, now.day - 2, 23, 59);
+
+    await tester.pumpWidget(
+      formattingApp(
+        const Locale('en'),
+        (context) => formatRelativeTime(context, twoDaysAgo),
+      ),
+    );
+
+    expect(find.textContaining('2 days ago'), findsOneWidget);
+  });
+
   testWidgets('uses Brazilian Portuguese for the Portuguese fallback locale', (
     tester,
   ) async {

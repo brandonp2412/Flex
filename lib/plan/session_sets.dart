@@ -88,21 +88,30 @@ class _SessionSetsState extends State<SessionSets> {
 
     if (sets.isEmpty) {
       final previous = widget.previous;
-      if (previous == null || previous.isEmpty) {
-        return const SizedBox.shrink();
-      }
-      return _buildPreviousChips(previous);
+      final child = previous == null || previous.isEmpty
+          ? const SizedBox.shrink()
+          : _buildPreviousChips(previous);
+      return widget.compact ? _animated(child) : child;
     }
 
     if (!widget.compact) return _buildChips(sets);
 
-    return AnimatedSize(
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOut,
-      alignment: Alignment.topCenter,
-      child: _buildChips(sets),
-    );
+    return _animated(_buildChips(sets));
   }
+
+  /// Keeps one AnimatedSize alive across empty, previous and current states so
+  /// the first set grows in place instead of popping in.
+  Widget _animated(Widget child) => AnimatedSize(
+    duration: const Duration(milliseconds: 200),
+    curve: Curves.easeOut,
+    alignment: Alignment.topLeft,
+    child: child,
+  );
+
+  /// 0 with the keyboard closed, 1 once it is open. Continuous, so layout that
+  /// depends on it follows the keyboard animation instead of jumping.
+  double get _keyboard =>
+      (MediaQuery.viewInsetsOf(context).bottom / 16).clamp(0.0, 1.0);
 
   void _scrollWithMouseWheel(BuildContext context, PointerSignalEvent event) {
     if (event is! PointerScrollEvent ||
@@ -135,8 +144,7 @@ class _SessionSetsState extends State<SessionSets> {
     ScrollController? controller,
     EdgeInsetsGeometry? padding,
   }) {
-    final alignToSave =
-        widget.compact && MediaQuery.viewInsetsOf(context).bottom > 0;
+    final keyboard = widget.compact ? _keyboard : 0.0;
     return LayoutBuilder(
       builder: (context, viewport) => SingleChildScrollView(
         key: key,
@@ -149,15 +157,13 @@ class _SessionSetsState extends State<SessionSets> {
             onPointerSignal: (event) => _scrollWithMouseWheel(context, event),
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                minWidth: alignToSave && viewport.hasBoundedWidth
+                minWidth: keyboard > 0 && viewport.hasBoundedWidth
                     ? viewport.maxWidth
                     : 0,
               ),
-              child: Row(
-                mainAxisAlignment: alignToSave
-                    ? MainAxisAlignment.end
-                    : MainAxisAlignment.start,
-                children: children,
+              child: Align(
+                alignment: Alignment(-1 + 2 * keyboard, 0),
+                child: Row(mainAxisSize: MainAxisSize.min, children: children),
               ),
             ),
           ),
@@ -187,13 +193,13 @@ class _SessionSetsState extends State<SessionSets> {
     final focus = current.length >= previous.length
         ? current.length - 1
         : current.length;
-    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final keyboard = widget.compact ? _keyboard : 0.0;
     return [
       for (var i = 0; i < total; i++)
         Padding(
           key: current.isNotEmpty && i == focus ? _focusSetKey : null,
           padding: EdgeInsets.only(
-            right: widget.compact && keyboardOpen && i == total - 1 ? 4 : 8,
+            right: i == total - 1 ? 8 - 4 * keyboard : 8,
           ),
           child: SetChip(
             exerciseSet: i < current.length ? current[i] : previous[i],

@@ -49,7 +49,15 @@ class StartPlanCompactDock extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(width: MediaQuery.viewInsetsOf(context).bottom > 0 ? 0 : 8),
+        SizedBox(
+          width:
+              8 *
+              (1 -
+                  (MediaQuery.viewInsetsOf(context).bottom / 16).clamp(
+                    0.0,
+                    1.0,
+                  )),
+        ),
         AppFab(
           onPressed: onSave,
           label: Text(context.l10n.actionSave),

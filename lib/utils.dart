@@ -111,6 +111,21 @@ String formatRelativeTime(BuildContext context, DateTime value) {
     ('zh', 'TW') => 'zh_TW',
     _ => locale.languageCode,
   };
+  // timeago counts elapsed 24h blocks, so Wednesday evening seen on Friday
+  // morning reads "a day ago". Count calendar days instead.
+  final now = DateTime.now();
+  final calendarDays = DateTime.utc(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime.utc(value.year, value.month, value.day)).inDays;
+  if (calendarDays >= 2 && calendarDays < 30) {
+    return timeago.format(
+      value,
+      locale: localeName,
+      clock: value.add(Duration(days: calendarDays)),
+    );
+  }
   return timeago.format(value, locale: localeName);
 }
 

@@ -244,7 +244,7 @@ class _StartPlanPageState extends State<StartPlanPage>
           body: ResponsiveContent(
             maxWidth: wideMaxWidth,
             desktopPadding: const EdgeInsets.fromLTRB(32, 16, 32, 32),
-            mobilePadding: const EdgeInsets.all(8),
+            mobilePadding: const EdgeInsets.all(pagePadding),
             child: Form(
               key: _key,
               child: desktop
