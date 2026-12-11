@@ -97,20 +97,25 @@ List<SettingsSection> getAppearanceSettings(
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: SegmentedButton<String>(
+              style: const ButtonStyle(
+                padding: WidgetStatePropertyAll(
+                  EdgeInsets.symmetric(horizontal: 8),
+                ),
+              ),
               segments: [
                 ButtonSegment(
                   value: 'ThemeMode.system',
-                  label: Text(l10n.themeSystem),
+                  label: _singleLine(l10n.themeSystem),
                   icon: const Icon(Icons.brightness_auto),
                 ),
                 ButtonSegment(
                   value: 'ThemeMode.dark',
-                  label: Text(l10n.themeDark),
+                  label: _singleLine(l10n.themeDark),
                   icon: const Icon(Icons.dark_mode),
                 ),
                 ButtonSegment(
                   value: 'ThemeMode.light',
-                  label: Text(l10n.themeLight),
+                  label: _singleLine(l10n.themeLight),
                   icon: const Icon(Icons.light_mode),
                 ),
               ],
@@ -363,3 +368,8 @@ Widget _colorSwatch(
     ),
   );
 }
+
+Widget _singleLine(String text) => FittedBox(
+  fit: BoxFit.scaleDown,
+  child: Text(text, maxLines: 1, softWrap: false),
+);

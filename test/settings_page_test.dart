@@ -285,6 +285,25 @@ void main() {
     expect(find.text('Light'), findsOne);
   });
 
+  testWidgets('Theme mode labels stay on one line on a narrow phone', (
+    WidgetTester tester,
+  ) async {
+    await render(
+      tester,
+      surfaceSize: const Size(360, 800),
+      textScaler: const TextScaler.linear(1.3),
+    );
+
+    await tester.tap(find.text('Appearance'));
+    await tester.pumpAndSettle();
+
+    final lineHeight = tester.getSize(find.text('Dark')).height;
+    for (final label in ['System', 'Dark', 'Light']) {
+      expect(tester.getSize(find.text(label)).height, lineHeight);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Theme swatches and custom hex colour persist', (
     WidgetTester tester,
   ) async {
