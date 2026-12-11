@@ -19,7 +19,7 @@ import 'package:provider/provider.dart';
 
 String? _backupLocale;
 
-PageTransitionsTheme _pageTransitionsTheme() {
+PageTransitionsTheme _pageTransitionsTheme({required bool animations}) {
   final desktop =
       !kIsWeb &&
       {
@@ -27,7 +27,7 @@ PageTransitionsTheme _pageTransitionsTheme() {
         TargetPlatform.macOS,
         TargetPlatform.windows,
       }.contains(defaultTargetPlatform);
-  if (!desktop) return const PageTransitionsTheme();
+  if (animations && !desktop) return const PageTransitionsTheme();
 
   const noAnimation = NoAnimationPageTransitionsBuilder();
   return const PageTransitionsTheme(
@@ -125,6 +125,12 @@ class App extends StatelessWidget {
     final localeOverride = recovery == null
         ? context.select((Setting settings) => settings.localeOverride)
         : null;
+    final navigationAnimations = recovery == null
+        ? context.select((Setting settings) => settings.navigationAnimations)
+        : true;
+    final pageTransitions = _pageTransitionsTheme(
+      animations: navigationAnimations,
+    );
 
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
@@ -191,7 +197,7 @@ class App extends StatelessWidget {
             sliderTheme: _sliderTheme,
             inputDecorationTheme: _inputDecorationTheme(inputStyle),
             popupMenuTheme: _popupMenuTheme,
-            pageTransitionsTheme: _pageTransitionsTheme(),
+            pageTransitionsTheme: pageTransitions,
           ),
           darkTheme: ThemeData(
             colorScheme:
@@ -204,7 +210,7 @@ class App extends StatelessWidget {
             sliderTheme: _sliderTheme,
             inputDecorationTheme: _inputDecorationTheme(inputStyle),
             popupMenuTheme: _popupMenuTheme,
-            pageTransitionsTheme: _pageTransitionsTheme(),
+            pageTransitionsTheme: pageTransitions,
           ),
           themeMode: mode,
           home: recovery == null

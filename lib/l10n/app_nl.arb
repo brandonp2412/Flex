@@ -422,6 +422,8 @@
   "systemColorScheme": "Systeemkleurenschema",
   "systemColorSchemeDescription": "Gebruik de primaire kleur van je apparaat voor de app",
   "showImagesDescription": "Kies en toon afbeeldingen op de geschiedenispagina",
+  "navigationAnimations": "Navigatieanimaties",
+  "navigationAnimationsDescription": "Pagina's animeren bij openen en sluiten",
   "showGlobalProgress": "Algemene voortgang tonen",
   "showGlobalProgressDescription": "Voeg aan de grafiek een item toe dat je voortgang per categorie toont",
   "peekGraphDescription": "Toon de eerste lijngrafiek op de grafiekenpagina",
