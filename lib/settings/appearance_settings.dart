@@ -237,6 +237,16 @@ List<SettingsSection> getAppearanceSettings(
             outlinedIcon: Icons.image_outlined,
             update: (value) => SettingsCompanion(showImages: Value(value)),
           ),
+          SettingToggle(
+            key: const Key('navigation-animations-toggle'),
+            label: l10n.navigationAnimations,
+            description: l10n.navigationAnimationsDescription,
+            value: settings.navigationAnimations,
+            icon: Icons.animation,
+            outlinedIcon: Icons.animation_outlined,
+            update: (value) =>
+                SettingsCompanion(navigationAnimations: Value(value)),
+          ),
         ]),
       ],
     ),

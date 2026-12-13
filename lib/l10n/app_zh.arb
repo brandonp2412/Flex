@@ -422,6 +422,8 @@
   "systemColorScheme": "系统配色",
   "systemColorSchemeDescription": "使用设备的主色作为应用配色",
   "showImagesDescription": "在历史页面选择并显示图片",
+  "navigationAnimations": "导航动画",
+  "navigationAnimationsDescription": "打开和关闭页面时显示动画",
   "showGlobalProgress": "显示总体进度",
   "showGlobalProgressDescription": "在图表中添加按类别展示进度的条目",
   "peekGraphDescription": "在图表页面显示第一个折线图",

@@ -162,6 +162,7 @@ void main() {
           'seed_color': 0xFF673AB7,
           'fill_chart_area': 1,
           'show_chart_gridlines': 0,
+          'navigation_animations': 1,
         },
     ],
   };

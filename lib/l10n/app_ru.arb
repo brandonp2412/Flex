@@ -422,6 +422,8 @@
   "systemColorScheme": "Система цветовых схем",
   "systemColorSchemeDescription": "Используйте основной цвет вашего устройства для приложения",
   "showImagesDescription": "Выбирать и отображать изображения на странице истории",
+  "navigationAnimations": "Анимации навигации",
+  "navigationAnimationsDescription": "Анимировать страницы при открытии и закрытии",
   "showGlobalProgress": "Показать глобальный прогресс",
   "showGlobalProgressDescription": "Добавлять на график запись с прогрессом по категориям",
   "peekGraphDescription": "Показывать первую строку графика на странице графиков",

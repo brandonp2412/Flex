@@ -422,6 +422,8 @@
   "systemColorScheme": "システムのカラースキーム",
   "systemColorSchemeDescription": "端末のメインカラーをアプリで使用します",
   "showImagesDescription": "履歴ページで画像を選択・表示します",
+  "navigationAnimations": "ナビゲーションアニメーション",
+  "navigationAnimationsDescription": "ページを開閉するときにアニメーションを表示",
   "showGlobalProgress": "全体の進捗を表示",
   "showGlobalProgressDescription": "カテゴリーごとの進捗を示す項目をグラフに追加します",
   "peekGraphDescription": "グラフページに最初の折れ線グラフを表示します",

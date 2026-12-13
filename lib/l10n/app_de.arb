@@ -422,6 +422,8 @@
   "systemColorScheme": "Systemfarbschema",
   "systemColorSchemeDescription": "Die Primärfarbe deines Geräts für die App verwenden",
   "showImagesDescription": "Bilder auf der Verlaufsseite auswählen und anzeigen",
+  "navigationAnimations": "Navigationsanimationen",
+  "navigationAnimationsDescription": "Seiten beim Öffnen und Schließen animieren",
   "showGlobalProgress": "Gesamtfortschritt anzeigen",
   "showGlobalProgressDescription": "Ein Diagramm hinzufügen, das deinen Fortschritt nach Kategorie zeigt",
   "peekGraphDescription": "Das erste Liniendiagramm auf der Diagrammseite anzeigen",

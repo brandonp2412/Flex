@@ -422,6 +422,8 @@
   "systemColorScheme": "Sistem teması",
   "systemColorSchemeDescription": "Cihazının ana rengini kullan",
   "showImagesDescription": "Geçmiş sayfasında görselleri seç/görüntüle",
+  "navigationAnimations": "Gezinme animasyonları",
+  "navigationAnimationsDescription": "Sayfaları açılırken ve kapanırken canlandır",
   "showGlobalProgress": "Genel İlerlemeyi Göster",
   "showGlobalProgressDescription": "İlerlemeni kategoriye göre grafikleyen bir giriş ekle",
   "peekGraphDescription": "Grafikler sayfasında ilk çizgisel grafiği göster",

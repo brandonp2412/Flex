@@ -32,7 +32,10 @@ class ReleaseInvariantTests(unittest.TestCase):
             destination = self.root / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(SOURCE / name, destination)
-        for version in range(1, 73):
+        self.schema = invariants.schema_version(
+            (self.root / "lib/database/database.dart").read_text()
+        )
+        for version in range(1, self.schema + 1):
             if version == 9:
                 continue
             target = self.root / "drift_schemas/db" / f"drift_schema_v{version}.json"
@@ -131,7 +134,7 @@ class ReleaseInvariantTests(unittest.TestCase):
             self.check()
 
     def test_missing_current_migration_snapshot_is_rejected(self):
-        (self.root / "drift_schemas/db/drift_schema_v72.json").unlink()
+        (self.root / "drift_schemas/db" / f"drift_schema_v{self.schema}.json").unlink()
         with self.assertRaisesRegex(ValueError, "snapshots differ"):
             self.check()
 
@@ -141,7 +144,11 @@ class ReleaseInvariantTests(unittest.TestCase):
             self.check(history=True)
 
     def test_new_schema_requires_generated_history(self):
-        self.replace("lib/database/database.dart", "schemaVersion => 72", "schemaVersion => 73")
+        self.replace(
+            "lib/database/database.dart",
+            f"schemaVersion => {self.schema}",
+            f"schemaVersion => {self.schema + 1}",
+        )
         with self.assertRaisesRegex(ValueError, "snapshots differ"):
             self.check()
 

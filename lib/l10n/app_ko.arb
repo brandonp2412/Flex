@@ -422,6 +422,8 @@
   "systemColorScheme": "시스템 색상 구성",
   "systemColorSchemeDescription": "기기의 기본 색상을 앱에 사용합니다",
   "showImagesDescription": "기록 페이지에서 이미지를 선택하고 표시합니다",
+  "navigationAnimations": "탐색 애니메이션",
+  "navigationAnimationsDescription": "페이지를 열고 닫을 때 애니메이션 표시",
   "showGlobalProgress": "전체 진행 상황 표시",
   "showGlobalProgressDescription": "카테고리별 진행 상황을 나타내는 항목을 그래프에 추가합니다",
   "peekGraphDescription": "그래프 페이지에 첫 번째 선 그래프를 표시합니다",

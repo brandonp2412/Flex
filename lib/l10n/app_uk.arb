@@ -1672,6 +1672,14 @@
   "@showImagesDescription": {
     "description": "Description of the setting that shows workout images."
   },
+  "navigationAnimations": "Анімації навігації",
+  "@navigationAnimations": {
+    "description": "Appearance setting that turns page push and pop animations on or off."
+  },
+  "navigationAnimationsDescription": "Анімувати сторінки під час відкриття та закриття",
+  "@navigationAnimationsDescription": {
+    "description": "Description of the navigation animations setting."
+  },
   "showGlobalProgress": "Показувати загальний прогрес",
   "@showGlobalProgress": {
     "description": "Setting that controls the global progress graph."

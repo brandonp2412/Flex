@@ -3151,6 +3151,20 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _navigationAnimationsMeta =
+      const VerificationMeta('navigationAnimations');
+  @override
+  late final GeneratedColumn<bool> navigationAnimations = GeneratedColumn<bool>(
+    'navigation_animations',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("navigation_animations" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _inputStyleMeta = const VerificationMeta(
     'inputStyle',
   );
@@ -3212,6 +3226,7 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     defaultGraphTimeBasedXAxis,
     keepRinging,
     keepScreenOn,
+    navigationAnimations,
     inputStyle,
   ];
   @override
@@ -3630,6 +3645,15 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         ),
       );
     }
+    if (data.containsKey('navigation_animations')) {
+      context.handle(
+        _navigationAnimationsMeta,
+        navigationAnimations.isAcceptableOrUnknown(
+          data['navigation_animations']!,
+          _navigationAnimationsMeta,
+        ),
+      );
+    }
     if (data.containsKey('input_style')) {
       context.handle(
         _inputStyleMeta,
@@ -3833,6 +3857,10 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         DriftSqlType.bool,
         data['${effectivePrefix}keep_screen_on'],
       )!,
+      navigationAnimations: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}navigation_animations'],
+      )!,
       inputStyle: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}input_style'],
@@ -3894,6 +3922,7 @@ class Setting extends DataClass implements Insertable<Setting> {
   final bool defaultGraphTimeBasedXAxis;
   final bool keepRinging;
   final bool keepScreenOn;
+  final bool navigationAnimations;
   final String inputStyle;
   const Setting({
     required this.alarmSound,
@@ -3943,6 +3972,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     required this.defaultGraphTimeBasedXAxis,
     required this.keepRinging,
     required this.keepScreenOn,
+    required this.navigationAnimations,
     required this.inputStyle,
   });
   @override
@@ -4009,6 +4039,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     );
     map['keep_ringing'] = Variable<bool>(keepRinging);
     map['keep_screen_on'] = Variable<bool>(keepScreenOn);
+    map['navigation_animations'] = Variable<bool>(navigationAnimations);
     map['input_style'] = Variable<String>(inputStyle);
     return map;
   }
@@ -4072,6 +4103,7 @@ class Setting extends DataClass implements Insertable<Setting> {
       defaultGraphTimeBasedXAxis: Value(defaultGraphTimeBasedXAxis),
       keepRinging: Value(keepRinging),
       keepScreenOn: Value(keepScreenOn),
+      navigationAnimations: Value(navigationAnimations),
       inputStyle: Value(inputStyle),
     );
   }
@@ -4139,6 +4171,9 @@ class Setting extends DataClass implements Insertable<Setting> {
       ),
       keepRinging: serializer.fromJson<bool>(json['keepRinging']),
       keepScreenOn: serializer.fromJson<bool>(json['keepScreenOn']),
+      navigationAnimations: serializer.fromJson<bool>(
+        json['navigationAnimations'],
+      ),
       inputStyle: serializer.fromJson<String>(json['inputStyle']),
     );
   }
@@ -4197,6 +4232,7 @@ class Setting extends DataClass implements Insertable<Setting> {
       ),
       'keepRinging': serializer.toJson<bool>(keepRinging),
       'keepScreenOn': serializer.toJson<bool>(keepScreenOn),
+      'navigationAnimations': serializer.toJson<bool>(navigationAnimations),
       'inputStyle': serializer.toJson<String>(inputStyle),
     };
   }
@@ -4249,6 +4285,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     bool? defaultGraphTimeBasedXAxis,
     bool? keepRinging,
     bool? keepScreenOn,
+    bool? navigationAnimations,
     String? inputStyle,
   }) => Setting(
     alarmSound: alarmSound ?? this.alarmSound,
@@ -4304,6 +4341,7 @@ class Setting extends DataClass implements Insertable<Setting> {
         defaultGraphTimeBasedXAxis ?? this.defaultGraphTimeBasedXAxis,
     keepRinging: keepRinging ?? this.keepRinging,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+    navigationAnimations: navigationAnimations ?? this.navigationAnimations,
     inputStyle: inputStyle ?? this.inputStyle,
   );
   Setting copyWithCompanion(SettingsCompanion data) {
@@ -4432,6 +4470,9 @@ class Setting extends DataClass implements Insertable<Setting> {
       keepScreenOn: data.keepScreenOn.present
           ? data.keepScreenOn.value
           : this.keepScreenOn,
+      navigationAnimations: data.navigationAnimations.present
+          ? data.navigationAnimations.value
+          : this.navigationAnimations,
       inputStyle: data.inputStyle.present
           ? data.inputStyle.value
           : this.inputStyle,
@@ -4490,6 +4531,7 @@ class Setting extends DataClass implements Insertable<Setting> {
           ..write('defaultGraphTimeBasedXAxis: $defaultGraphTimeBasedXAxis, ')
           ..write('keepRinging: $keepRinging, ')
           ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('navigationAnimations: $navigationAnimations, ')
           ..write('inputStyle: $inputStyle')
           ..write(')'))
         .toString();
@@ -4544,6 +4586,7 @@ class Setting extends DataClass implements Insertable<Setting> {
     defaultGraphTimeBasedXAxis,
     keepRinging,
     keepScreenOn,
+    navigationAnimations,
     inputStyle,
   ]);
   @override
@@ -4598,6 +4641,7 @@ class Setting extends DataClass implements Insertable<Setting> {
           other.defaultGraphTimeBasedXAxis == this.defaultGraphTimeBasedXAxis &&
           other.keepRinging == this.keepRinging &&
           other.keepScreenOn == this.keepScreenOn &&
+          other.navigationAnimations == this.navigationAnimations &&
           other.inputStyle == this.inputStyle);
 }
 
@@ -4649,6 +4693,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   final Value<bool> defaultGraphTimeBasedXAxis;
   final Value<bool> keepRinging;
   final Value<bool> keepScreenOn;
+  final Value<bool> navigationAnimations;
   final Value<String> inputStyle;
   const SettingsCompanion({
     this.alarmSound = const Value.absent(),
@@ -4698,6 +4743,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.defaultGraphTimeBasedXAxis = const Value.absent(),
     this.keepRinging = const Value.absent(),
     this.keepScreenOn = const Value.absent(),
+    this.navigationAnimations = const Value.absent(),
     this.inputStyle = const Value.absent(),
   });
   SettingsCompanion.insert({
@@ -4748,6 +4794,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.defaultGraphTimeBasedXAxis = const Value.absent(),
     this.keepRinging = const Value.absent(),
     this.keepScreenOn = const Value.absent(),
+    this.navigationAnimations = const Value.absent(),
     this.inputStyle = const Value.absent(),
   }) : alarmSound = Value(alarmSound),
        cardioUnit = Value(cardioUnit),
@@ -4813,6 +4860,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Expression<bool>? defaultGraphTimeBasedXAxis,
     Expression<bool>? keepRinging,
     Expression<bool>? keepScreenOn,
+    Expression<bool>? navigationAnimations,
     Expression<String>? inputStyle,
   }) {
     return RawValuesInsertable({
@@ -4870,6 +4918,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
         'default_graph_time_based_x_axis': defaultGraphTimeBasedXAxis,
       if (keepRinging != null) 'keep_ringing': keepRinging,
       if (keepScreenOn != null) 'keep_screen_on': keepScreenOn,
+      if (navigationAnimations != null)
+        'navigation_animations': navigationAnimations,
       if (inputStyle != null) 'input_style': inputStyle,
     });
   }
@@ -4922,6 +4972,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Value<bool>? defaultGraphTimeBasedXAxis,
     Value<bool>? keepRinging,
     Value<bool>? keepScreenOn,
+    Value<bool>? navigationAnimations,
     Value<String>? inputStyle,
   }) {
     return SettingsCompanion(
@@ -4975,6 +5026,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
           defaultGraphTimeBasedXAxis ?? this.defaultGraphTimeBasedXAxis,
       keepRinging: keepRinging ?? this.keepRinging,
       keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+      navigationAnimations: navigationAnimations ?? this.navigationAnimations,
       inputStyle: inputStyle ?? this.inputStyle,
     );
   }
@@ -5127,6 +5179,9 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     if (keepScreenOn.present) {
       map['keep_screen_on'] = Variable<bool>(keepScreenOn.value);
     }
+    if (navigationAnimations.present) {
+      map['navigation_animations'] = Variable<bool>(navigationAnimations.value);
+    }
     if (inputStyle.present) {
       map['input_style'] = Variable<String>(inputStyle.value);
     }
@@ -5185,6 +5240,7 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
           ..write('defaultGraphTimeBasedXAxis: $defaultGraphTimeBasedXAxis, ')
           ..write('keepRinging: $keepRinging, ')
           ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('navigationAnimations: $navigationAnimations, ')
           ..write('inputStyle: $inputStyle')
           ..write(')'))
         .toString();
@@ -8198,6 +8254,7 @@ typedef $$SettingsTableCreateCompanionBuilder =
       Value<bool> defaultGraphTimeBasedXAxis,
       Value<bool> keepRinging,
       Value<bool> keepScreenOn,
+      Value<bool> navigationAnimations,
       Value<String> inputStyle,
     });
 typedef $$SettingsTableUpdateCompanionBuilder =
@@ -8249,6 +8306,7 @@ typedef $$SettingsTableUpdateCompanionBuilder =
       Value<bool> defaultGraphTimeBasedXAxis,
       Value<bool> keepRinging,
       Value<bool> keepScreenOn,
+      Value<bool> navigationAnimations,
       Value<String> inputStyle,
     });
 
@@ -8493,6 +8551,11 @@ class $$SettingsTableFilterComposer
 
   ColumnFilters<bool> get keepScreenOn => $composableBuilder(
     column: $table.keepScreenOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get navigationAnimations => $composableBuilder(
+    column: $table.navigationAnimations,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8747,6 +8810,11 @@ class $$SettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get navigationAnimations => $composableBuilder(
+    column: $table.navigationAnimations,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get inputStyle => $composableBuilder(
     column: $table.inputStyle,
     builder: (column) => ColumnOrderings(column),
@@ -8980,6 +9048,11 @@ class $$SettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get navigationAnimations => $composableBuilder(
+    column: $table.navigationAnimations,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get inputStyle => $composableBuilder(
     column: $table.inputStyle,
     builder: (column) => column,
@@ -9062,6 +9135,7 @@ class $$SettingsTableTableManager
                 Value<bool> defaultGraphTimeBasedXAxis = const Value.absent(),
                 Value<bool> keepRinging = const Value.absent(),
                 Value<bool> keepScreenOn = const Value.absent(),
+                Value<bool> navigationAnimations = const Value.absent(),
                 Value<String> inputStyle = const Value.absent(),
               }) => SettingsCompanion(
                 alarmSound: alarmSound,
@@ -9112,6 +9186,7 @@ class $$SettingsTableTableManager
                 defaultGraphTimeBasedXAxis: defaultGraphTimeBasedXAxis,
                 keepRinging: keepRinging,
                 keepScreenOn: keepScreenOn,
+                navigationAnimations: navigationAnimations,
                 inputStyle: inputStyle,
               ),
           createCompanionCallback:
@@ -9164,6 +9239,7 @@ class $$SettingsTableTableManager
                 Value<bool> defaultGraphTimeBasedXAxis = const Value.absent(),
                 Value<bool> keepRinging = const Value.absent(),
                 Value<bool> keepScreenOn = const Value.absent(),
+                Value<bool> navigationAnimations = const Value.absent(),
                 Value<String> inputStyle = const Value.absent(),
               }) => SettingsCompanion.insert(
                 alarmSound: alarmSound,
@@ -9214,6 +9290,7 @@ class $$SettingsTableTableManager
                 defaultGraphTimeBasedXAxis: defaultGraphTimeBasedXAxis,
                 keepRinging: keepRinging,
                 keepScreenOn: keepScreenOn,
+                navigationAnimations: navigationAnimations,
                 inputStyle: inputStyle,
               ),
           withReferenceMapper: (p0) => p0
