@@ -1,0 +1,1 @@
+A new toggle turns navigation animations off or on (#416); theme mode labels stay on one line, relative times follow the calendar day, start-plan margins align and the set preview animation smooths out.
