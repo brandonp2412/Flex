@@ -6,7 +6,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/main.dart';
 import 'package:flex/storage/app_storage.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class DeleteRecordsButton extends StatelessWidget {

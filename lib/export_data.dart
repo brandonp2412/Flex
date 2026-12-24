@@ -13,7 +13,7 @@ import 'package:flex/plan/workout_sessions.dart';
 import 'package:flex/settings/backup_archive.dart';
 import 'package:flex/utils.dart';
 import 'package:flex/storage/app_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 class ExportData extends StatefulWidget {

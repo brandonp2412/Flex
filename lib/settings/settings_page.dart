@@ -2,7 +2,7 @@ import 'package:flex/platform_page_route.dart';
 import 'package:flex/home_page.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/settings/settings_content.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});

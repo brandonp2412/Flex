@@ -7,7 +7,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/logging.dart';
 import 'package:flex/settings/app_appearance.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 

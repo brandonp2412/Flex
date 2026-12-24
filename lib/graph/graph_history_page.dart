@@ -10,7 +10,7 @@ import 'package:flex/main.dart';
 import 'package:flex/platform_page_route.dart';
 import 'package:flex/sets/edit_sets_page.dart';
 import 'package:flex/sets/history_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GraphHistoryPage extends StatefulWidget {
   final String name;

@@ -4,7 +4,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/error_state.dart';
 import 'package:flex/main.dart';
 import 'package:flex/settings/settings_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flex/duration_input.dart';
 

@@ -6,7 +6,7 @@ import 'package:flex/graph/exercise_editor_page.dart';
 import 'package:flex/image_field.dart';
 import 'package:flex/set_summary.dart';
 import 'package:flex/weight_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'mock_tests.dart';

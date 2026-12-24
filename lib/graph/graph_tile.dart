@@ -6,7 +6,7 @@ import 'package:flex/graph/exercise_graph_page.dart';
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/platform_page_route.dart';
 import 'package:flex/set_summary.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GraphTile extends StatelessWidget {
   final GraphExerciseSummary exerciseSet;

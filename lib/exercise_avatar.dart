@@ -1,6 +1,6 @@
 import 'package:flex/image_field.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExerciseAvatar extends StatelessWidget {
   const ExerciseAvatar({

@@ -24,7 +24,7 @@ import 'package:flex/sets/workout_unit_field.dart';
 import 'package:flex/timer/timer_state.dart';
 import 'package:flex/unsaved_changes.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 Iterable<String> filterExerciseNameOptions(

@@ -8,7 +8,7 @@ import 'package:flex/graph/flex_line_chart_renderer.dart';
 import 'package:flex/graph/flex_line_chart_series.dart';
 import 'package:flex/graph/line_chart_axis_label.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 export 'package:flex/graph/flex_line_chart_point.dart';

@@ -1,7 +1,7 @@
 import 'package:flex/tab_navigator.dart';
 import 'package:flex/timer/timer_page_widget.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class TimerPage extends StatefulWidget {

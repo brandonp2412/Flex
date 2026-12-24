@@ -8,7 +8,7 @@ import 'package:flex/database/exercise_catalog.dart';
 import 'package:flex/database/body_weight_repository.dart';
 import 'package:flex/graph/graph_tile.dart';
 import 'package:flex/graph/graphs_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/mock_tab_controller.dart';

@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flex/graph/exercise_editor_page.dart';
 import 'package:flex/plan/swap_workout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/test_app.dart';

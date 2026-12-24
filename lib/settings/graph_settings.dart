@@ -5,7 +5,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/settings/setting_choice.dart';
 import 'package:flex/settings/setting_toggle.dart';
 import 'package:flex/settings/settings_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<SettingsSection> getGraphSettings(
   BuildContext context,

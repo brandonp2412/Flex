@@ -30,7 +30,7 @@ import 'package:flex/plan/edit_plan_page.dart';
 import 'package:flex/plan/swap_workout.dart';
 import 'package:flex/settings/settings_page.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:provider/provider.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomSetIndicator extends StatelessWidget {
   const CustomSetIndicator({super.key, required this.count, required this.max});

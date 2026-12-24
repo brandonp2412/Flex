@@ -23,7 +23,7 @@ import 'package:flex/main.dart';
 import 'package:flex/platform_page_route.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/sets/edit_set_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ExerciseGraphPage extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:flex/graph/exercise_graph_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/graph_fixtures.dart';

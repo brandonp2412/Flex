@@ -5,7 +5,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/main.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/desktop_editor_save_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Review and name an irreversible, transactional merge of exercise graphs.
 class MergeGraphsPage extends StatefulWidget {

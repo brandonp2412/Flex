@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const settingsBlockPadding = EdgeInsets.fromLTRB(16, 12, 16, 16);
 

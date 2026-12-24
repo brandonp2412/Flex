@@ -12,7 +12,7 @@ import 'package:flex/plan/workout_sessions.dart';
 import 'package:flex/sets/edit_set_page.dart';
 import 'package:flex/sets/workout_number_field.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/fixtures.dart';

@@ -6,7 +6,7 @@ import 'package:flex/database/exercise_analytics.dart';
 import 'package:flex/database/exercise_set_repository.dart';
 import 'package:flex/sets/edit_set_page.dart';
 import 'package:flex/weight_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/fixtures.dart';

@@ -28,7 +28,7 @@ import 'package:flex/responsive.dart';
 import 'package:flex/timer/timer_state.dart';
 import 'package:flex/utils.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 Future<void> openStartPlan(

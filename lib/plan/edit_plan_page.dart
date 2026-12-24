@@ -16,7 +16,7 @@ import 'package:flex/plan/plan_queries.dart';
 import 'package:flex/platform_page_route.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/unsaved_changes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EditPlanPage extends StatefulWidget {
   final PlansCompanion plan;

@@ -1,6 +1,6 @@
 import 'package:flex/constants.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String planProgressLabel(
   BuildContext context,

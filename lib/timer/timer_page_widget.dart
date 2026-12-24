@@ -9,7 +9,7 @@ import 'package:flex/settings/settings_page.dart';
 import 'package:flex/timer/timer_progress_widgets.dart';
 import 'package:flex/timer/timer_state.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TimerPageWidget extends StatefulWidget {
   final TimerState timerState;

@@ -1,6 +1,6 @@
 import 'package:flex/l10n/generated/app_localizations.dart';
 import 'package:flex/update_notice_snackbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

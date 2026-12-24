@@ -1,6 +1,6 @@
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 FormFieldValidator<String> requiredNumberValidator(BuildContext context) =>
     (value) => switch (true) {

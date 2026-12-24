@@ -1,6 +1,6 @@
 import 'package:flex/database/database.dart';
 import 'package:flex/platform_page_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 Widget tabNavigator(

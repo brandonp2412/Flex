@@ -2,7 +2,7 @@ import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:flex/timer/timer_page.dart';
 import 'package:flex/timer/timer_state.dart';
 import 'package:flex/timer/timer_progress_widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/test_app.dart';

@@ -3,7 +3,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/platform_page_route.dart';
 import 'package:flex/set_summary.dart';
 import 'package:flex/sets/edit_set_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SetChip extends StatelessWidget {
   final ExerciseSetView exerciseSet;

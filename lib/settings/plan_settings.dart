@@ -7,7 +7,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/main.dart';
 import 'package:flex/settings/plan_trailing_preview.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<SettingsSection> getPlanSettings(
   BuildContext context,

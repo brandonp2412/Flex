@@ -1,5 +1,5 @@
 import 'package:flex/graph/flex_line_chart_point.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 @immutable
 class FlexLineChartSeries {

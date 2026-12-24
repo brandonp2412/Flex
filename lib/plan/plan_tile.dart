@@ -8,7 +8,7 @@ import 'package:flex/plan/start_plan_page.dart';
 import 'package:flex/plan/workout_sessions.dart';
 import 'package:flex/responsive.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class PlanTile extends StatefulWidget {

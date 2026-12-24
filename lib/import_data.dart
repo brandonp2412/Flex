@@ -22,7 +22,7 @@ import 'package:flex/settings/restore_web_backup_stub.dart'
     if (dart.library.js_interop) 'package:flex/settings/restore_web_backup.dart';
 import 'package:flex/storage/app_storage.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flex/app_confirmation.dart';
 import 'package:flex/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 mixin UnsavedChanges<T extends StatefulWidget> on State<T> {
   bool dirty = false;

@@ -1,5 +1,5 @@
 import 'package:flex/bottom_nav.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeCompactLayout extends StatelessWidget {
   const HomeCompactLayout({

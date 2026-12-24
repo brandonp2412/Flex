@@ -2,7 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:flex/database/database.dart';
 import 'package:flex/measurement_units.dart';
 import 'package:flex/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 /// Consistent padding for input fields (dropdowns, text fields) in settings screens.

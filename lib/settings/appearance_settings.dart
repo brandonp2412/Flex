@@ -6,7 +6,7 @@ import 'package:flex/l10n/locale_preferences.dart';
 import 'package:flex/main.dart';
 import 'package:flex/settings/settings_section.dart';
 import 'package:flex/settings/theme_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<SettingsSection> getAppearanceSettings(
   BuildContext context,

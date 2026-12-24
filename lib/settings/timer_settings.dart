@@ -11,7 +11,7 @@ import 'package:flex/logging.dart';
 import 'package:flex/main.dart';
 import 'package:flex/settings/progress_position_setting.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<SettingsSection> getTimerSettings(
   String term,

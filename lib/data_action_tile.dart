@@ -1,5 +1,5 @@
 import 'package:flex/responsive.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef DataAction = (IconData icon, String label, VoidCallback run);
 

@@ -1,5 +1,5 @@
 import 'package:flex/responsive.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Constrains page content on wide windows while leaving mobile unconstrained.
 class ResponsiveContent extends StatelessWidget {

@@ -3,7 +3,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/plan/plans_navigator_observer.dart';
 import 'package:flex/plan/plans_page_widget.dart';
 import 'package:flex/plan/start_plan_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 bool matchesPlanSearch(
   Plan plan,

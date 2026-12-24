@@ -3,7 +3,7 @@ import 'package:flex/support_email.dart';
 import 'package:flex/delete_records_button.dart';
 import 'package:flex/export_data.dart';
 import 'package:flex/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FailedMigrationsPage extends StatelessWidget {

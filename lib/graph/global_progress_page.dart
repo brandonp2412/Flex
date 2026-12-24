@@ -14,7 +14,7 @@ import 'package:flex/l10n/l10n.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/database/database.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class GlobalProgressPage extends StatefulWidget {

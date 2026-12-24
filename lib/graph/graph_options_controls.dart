@@ -2,7 +2,7 @@ import 'package:flex/graph/graph_curve_settings.dart';
 import 'package:flex/graph/graph_date_field.dart';
 import 'package:flex/graph/limit_control.dart';
 import 'package:flex/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:flex/graph/graph_options_button.dart';
 export 'package:flex/graph/graph_action_buttons.dart';

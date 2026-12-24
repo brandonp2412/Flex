@@ -1,5 +1,5 @@
 import 'package:flex/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void showAppMessage(String message, {SnackBarAction? action}) =>
     messengerKey.currentState!.showSnackBar(

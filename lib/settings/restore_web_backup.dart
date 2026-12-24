@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:file_picker_web/file_picker_web.dart';
 import 'package:flex/database/database.dart';
 import 'package:flex/database/database_connection_web.dart';
 import 'package:flex/import_validation_exception.dart';
@@ -15,9 +14,7 @@ import 'package:web/web.dart';
 
 import 'backup_archive.dart';
 
-Future<List<PlatformFile>> pickBackupFile() => FilePicker.pickFiles(
-  webOptions: const FilePickerWebOptions(cancelUploadOnWindowBlur: false),
-);
+Future<List<PlatformFile>> pickBackupFile() => FilePicker.pickFiles();
 
 Future<AppDatabase> restoreWebBackup(
   String filename,

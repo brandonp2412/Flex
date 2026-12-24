@@ -5,7 +5,7 @@ import 'package:flex/settings/category_management_page.dart';
 import 'package:flex/database/categories.dart';
 import 'package:flex/database/exercise_analytics.dart';
 import 'package:flex/graph/merge_graphs_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/test_app.dart';

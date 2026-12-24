@@ -1,7 +1,7 @@
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A tappable filled control that displays a labelled date, showing the
 /// formatted value or a placeholder hint. Mobile can long-press to clear;

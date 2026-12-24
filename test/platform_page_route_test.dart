@@ -1,6 +1,6 @@
 import 'package:flex/platform_page_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -43,7 +43,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final snapshot = tester.widget<SnapshotWidget>(find.byType(SnapshotWidget));
+    final snapshot = tester.widget<SnapshotWidget>(
+      find
+          .ancestor(
+            of: find.text('Start plan'),
+            matching: find.byType(SnapshotWidget),
+          )
+          .first,
+    );
     expect(snapshot.controller.allowSnapshotting, isFalse);
 
     navigatorKey.currentState!.pop();

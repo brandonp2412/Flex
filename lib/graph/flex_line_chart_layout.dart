@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:drafter/painting.dart';
 import 'package:flex/graph/flex_line_chart_point.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _edgePadFraction = 0.02;
 const flexChartLabelSize = 12.0;

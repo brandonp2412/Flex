@@ -3,7 +3,7 @@ import 'package:flex/exercise_avatar.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/selection_tile.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ExerciseSummaryTile extends StatelessWidget {

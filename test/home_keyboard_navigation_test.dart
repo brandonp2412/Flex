@@ -4,7 +4,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/home_page.dart';
 import 'package:flex/settings/settings_page.dart';
 import 'package:flex/timer/timer_progress_widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/test_app.dart';

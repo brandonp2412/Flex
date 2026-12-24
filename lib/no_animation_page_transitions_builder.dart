@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the next page immediately, with no push or pop animation.
 class NoAnimationPageTransitionsBuilder extends PageTransitionsBuilder {

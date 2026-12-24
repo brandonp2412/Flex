@@ -10,7 +10,7 @@ import 'package:flex/selection_tile.dart';
 import 'package:flex/set_summary.dart';
 import 'package:flex/sets/edit_set_page.dart';
 import 'package:flex/weight_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class HistoryListState<T extends StatefulWidget> extends State<T> {
   ScrollController get scroll;

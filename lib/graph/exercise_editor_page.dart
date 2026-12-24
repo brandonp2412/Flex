@@ -14,7 +14,7 @@ import 'package:flex/unsaved_changes.dart';
 import 'package:flex/sets/workout_editor_fields.dart';
 import 'package:flex/sets/workout_number_field.dart';
 import 'package:flex/logging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ExerciseEditorPage extends StatefulWidget {

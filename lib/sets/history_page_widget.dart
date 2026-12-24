@@ -21,7 +21,7 @@ import 'package:flex/sets/history_filters.dart';
 import 'package:flex/sets/history_list.dart';
 import 'package:flex/sets/history_page.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 

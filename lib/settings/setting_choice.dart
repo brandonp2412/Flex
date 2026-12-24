@@ -2,7 +2,7 @@ import 'package:flex/settings/setting_toggle.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flex/database/database.dart';
 import 'package:flex/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingChoice<T extends Object> extends StatelessWidget {
   const SettingChoice({

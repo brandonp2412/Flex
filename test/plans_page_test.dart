@@ -3,7 +3,7 @@ import 'package:flex/plan/workout_sessions.dart';
 import 'package:flex/bottom_nav.dart';
 import 'package:flex/plan/plans_page.dart';
 import 'package:flex/plan/plans_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/mock_tab_controller.dart';

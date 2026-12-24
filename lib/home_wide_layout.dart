@@ -1,6 +1,6 @@
 import 'package:flex/desktop_nav.dart';
 import 'package:flex/settings/settings_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeWideLayout extends StatelessWidget {
   const HomeWideLayout({

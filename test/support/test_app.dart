@@ -3,7 +3,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/l10n/generated/app_localizations.dart';
 import 'package:flex/main.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 

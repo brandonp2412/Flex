@@ -13,7 +13,7 @@ import 'package:flex/settings/settings_section.dart';
 import 'package:flex/audio/safe_audio_player.dart';
 import 'package:flex/settings/timer_settings.dart';
 import 'package:flex/settings/workout_settings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 export 'package:flex/settings/settings_category.dart';

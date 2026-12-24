@@ -1,6 +1,6 @@
 import 'package:flex/timer/timer_face.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TimerCircularProgressIndicatorTile extends StatelessWidget {
   final double value;

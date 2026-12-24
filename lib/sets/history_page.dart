@@ -5,7 +5,7 @@ import 'package:flex/database/database.dart';
 import 'package:flex/sets/history_day.dart';
 import 'package:flex/sets/history_day_group.dart';
 import 'package:flex/sets/history_page_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:flex/sets/history_day.dart';
 export 'package:flex/sets/history_day_group.dart';

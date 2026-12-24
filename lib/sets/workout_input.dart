@@ -4,7 +4,7 @@ import 'package:flex/database/exercise_set_view.dart';
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/sets/workout_number_field.dart';
 import 'package:flex/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum WorkoutMetric { reps, weight, distance, minutes, seconds, incline }
 

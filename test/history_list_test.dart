@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flex/bottom_nav.dart';
 import 'package:flex/sets/history_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/fixtures.dart';

@@ -7,7 +7,7 @@ import 'package:flex/graph/flex_line_chart.dart';
 import 'package:flex/graph/graph_curve_settings.dart';
 import 'package:flex/l10n/generated/app_localizations.dart';
 import 'package:flex/main.dart' as app;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';

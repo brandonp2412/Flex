@@ -2,7 +2,7 @@ import 'package:drafter/drafter.dart';
 import 'package:drafter/painting.dart';
 import 'package:flex/graph/flex_line_chart.dart';
 import 'package:flex/graph/flex_line_chart_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlexLineTooltipPainter extends CustomPainter {
   final ValueNotifier<int?> activeIndex;

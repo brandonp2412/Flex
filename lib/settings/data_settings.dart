@@ -15,7 +15,7 @@ import 'package:flex/main.dart';
 import 'package:flex/settings/backup_archive.dart';
 import 'package:flex/storage/app_storage.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';

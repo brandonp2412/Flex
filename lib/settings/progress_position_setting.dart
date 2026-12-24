@@ -7,7 +7,7 @@ import 'package:flex/main.dart';
 import 'package:flex/native_timer_wrapper.dart';
 import 'package:flex/settings/settings_section.dart';
 import 'package:flex/timer/timer_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// Displays the progress-bar-position picker and triggers the real

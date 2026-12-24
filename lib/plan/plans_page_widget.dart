@@ -11,7 +11,7 @@ import 'package:flex/plan/plan_queries.dart';
 import 'package:flex/plan/plans_list.dart';
 import 'package:flex/plan/workout_sessions.dart';
 import 'package:flex/platform_page_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 class PlansPageWidget extends StatefulWidget {

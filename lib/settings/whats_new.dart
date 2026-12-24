@@ -5,7 +5,7 @@ import 'package:flex/logging.dart';
 import 'package:flex/responsive.dart';
 import 'package:flex/settings/changelog.dart';
 import 'package:flex/update_notice.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher_string.dart';

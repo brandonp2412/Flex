@@ -13,7 +13,7 @@ import 'package:flex/no_animation_page_transitions_builder.dart';
 import 'package:flex/settings/app_appearance.dart';
 import 'package:flex/timer/timer_state.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 

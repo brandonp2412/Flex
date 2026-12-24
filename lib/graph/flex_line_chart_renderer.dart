@@ -7,7 +7,7 @@ import 'package:flex/graph/flex_line_chart.dart';
 import 'package:flex/graph/flex_line_chart_layout.dart';
 import 'package:flex/graph/flex_line_chart_scale.dart';
 import 'package:flex/graph/line_chart_axis_label.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlexLineChartRenderer extends ChartRenderer
     implements InteractiveRenderer {

@@ -3,7 +3,7 @@ import 'package:drafter/painting.dart';
 import 'package:flex/graph/flex_line_chart_renderer.dart';
 import 'package:flex/graph/flex_line_tooltip_painter.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlexLineChartInteraction extends StatefulWidget {
   final FlexLineChartRenderer renderer;

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flex/bottom_nav.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Keep Save and its previews above *both* the bottom dock and Android IME.
 /// Using a single location throughout the keyboard animation avoids the

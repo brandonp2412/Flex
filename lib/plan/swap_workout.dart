@@ -8,7 +8,7 @@ import 'package:flex/graph/exercise_editor_page.dart';
 import 'package:flex/l10n/l10n.dart';
 import 'package:flex/main.dart';
 import 'package:flex/platform_page_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SwapWorkout extends StatefulWidget {
   final int planExerciseId;
