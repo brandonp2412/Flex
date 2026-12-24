@@ -62,8 +62,8 @@ def check_repository(root: Path, base_ref: str | None = None) -> None:
         "actualCertificateSha256 != expectedReleaseCertificateSha256",
         "buildType.name == 'release' && isFdroidBuild",
         "F-Droid release must be unsigned",
-        "variant.versionCode * 100 + abiVersionCode",
-        "variant.versionCode * 100 + 3",
+        "flutterVersionCode.toInteger() * 100 + abiVersionCode",
+        "flutterVersionCode.toInteger() * 100 + 3",
     ):
         require(fragment in gradle, f"Android build invariant missing: {fragment}")
     require("System.getenv('fdroidserver')" in gradle and "System.getenv('home_vagrant')" in gradle,
