@@ -85,6 +85,8 @@ jobs:
       - name: Upload website to Pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
+          # A re-run keeps the old artifact, and two with one name fail the deploy.
+          name: github-pages-${{ github.run_attempt }}
           path: site
 
       - name: Wait for Pages artifact registration
@@ -92,10 +94,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          ARTIFACT: github-pages-${{ github.run_attempt }}
         run: |
           for attempt in {1..30}; do
-            if gh api "repos/$REPOSITORY/actions/runs/$RUN_ID/artifacts?name=github-pages" \
-                --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -qE '^[0-9]+$'; then
+            if gh api "repos/$REPOSITORY/actions/runs/$RUN_ID/artifacts?name=$ARTIFACT" \
+                --jq '.artifacts[] | select(.name == env.ARTIFACT and .expired == false) | .id' | grep -qE '^[0-9]+$'; then
               echo "Pages artifact is registered."
               exit 0
             fi
@@ -107,3 +110,5 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
