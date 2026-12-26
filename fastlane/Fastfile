@@ -1,16 +1,55 @@
+# The same file is used by every app. The package name is in Appfile and
+# lanes only one app needs are in Fastfile.app.
+skip_docs
 default_platform(:android)
 
+APP_ROOT = File.expand_path("..", __dir__)
+PLACEHOLDER_NOTES = ["bug fixes and improvements", "maintenance and internal changes", "release notes", "tbd", "todo"].freeze
+COMMIT_PREFIX = /^\s*(?:[-•]\s*)?(?:feat|fix|chore|ci|refactor|test|docs|build|perf|style)(?:\([^)]*\))?:/i
+
+def release_notes(version)
+  UI.user_error!("Pass version:<version>") if version.to_s.empty?
+  path = File.join(APP_ROOT, "release-notes", "#{version}.txt")
+  UI.user_error!("Write release-notes/#{version}.txt before releasing") unless File.file?(path)
+  notes = File.read(path, encoding: "UTF-8").strip
+  length = notes.encode("UTF-16LE").bytesize / 2
+  UI.user_error!("Release notes must be 1-500 characters, not #{length}") unless length.between?(1, 500)
+  UI.user_error!("Describe actual changes, not a placeholder") if PLACEHOLDER_NOTES.include?(notes.downcase.gsub(/\A[ •.\-]+|[ •.\-]+\z/, ""))
+  UI.user_error!("Rewrite commit subjects in plain English") if notes.match?(COMMIT_PREFIX)
+  "#{notes}\n"
+end
+
+def write_notes(notes, path)
+  target = File.expand_path(path, APP_ROOT)
+  FileUtils.mkdir_p(File.dirname(target))
+  File.write(target, notes)
+end
+
 platform :android do
-  desc "Upload the complete Google Play store listing without a binary release"
-  lane :metadata do |options|
+  desc "Check release-notes/<version>.txt and copy it to the comma-separated paths in to:"
+  lane :notes do |options|
+    notes = release_notes(options[:version])
+    options[:to].to_s.split(",").each { |path| write_notes(notes, path) }
+  end
+
+  desc "Publish an app bundle, its release notes and the store listing to Google Play production"
+  lane :release do |options|
+    notes = release_notes(options[:version])
+    aab = File.expand_path(options[:aab].to_s, APP_ROOT)
+    UI.user_error!("No app bundle at #{aab}") unless File.file?(aab)
+    metadata = ["play", "android"].map { |name| File.join(__dir__, "metadata", name) }.find { |path| File.directory?(path) }
+    write_notes(notes, File.join(metadata, "en-US", "changelogs", "default.txt"))
     upload_to_play_store(
-      track: options[:track] || "production",
-      skip_upload_apk: true,
-      skip_upload_aab: true,
-      skip_upload_changelogs: true,
-      skip_upload_metadata: false,
-      skip_upload_images: false,
-      skip_upload_screenshots: false
+      aab: aab,
+      metadata_path: metadata,
+      track: "production",
+      release_status: "completed",
+      sync_image_upload: true,
+      # Fail instead of leaving a release waiting for someone to send it for review.
+      changes_not_sent_for_review: false,
+      rescue_changes_not_sent_for_review: false
     )
   end
 end
+
+import("Fastfile.app") if File.file?(File.join(__dir__, "Fastfile.app"))

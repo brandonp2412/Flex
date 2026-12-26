@@ -66,3 +66,4 @@ coverage/
 
 # Browser performance tool dependencies
 /AGENTS.md
+fastlane/report.xml
