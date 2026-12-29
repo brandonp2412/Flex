@@ -70,31 +70,39 @@ class _AppFabState extends State<AppFab> {
       padding: EdgeInsets.only(
         bottom: widget.bottomPadding ?? appFabBottomPadding(context),
       ),
-      child: FloatingActionButton.extended(
-        heroTag: null,
-        onPressed: widget.onPressed,
-        extendedPadding: const EdgeInsets.symmetric(horizontal: 16),
-        label: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ?widget.icon,
-            ClipRect(
-              child: AnimatedAlign(
-                duration: _duration,
-                curve: Curves.easeInOut,
-                alignment: AlignmentDirectional.centerStart,
-                widthFactor: _extended ? 1 : 0,
-                child: AnimatedOpacity(
+      child: AnimatedContainer(
+        duration: _duration,
+        curve: Curves.easeInOut,
+        constraints: BoxConstraints(minWidth: _extended ? 100 : 56),
+        child: FloatingActionButton.extended(
+          heroTag: null,
+          onPressed: widget.onPressed,
+          extendedPadding: const EdgeInsets.symmetric(horizontal: 16),
+          label: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ?widget.icon,
+              ClipRect(
+                child: AnimatedAlign(
                   duration: _duration,
-                  opacity: _extended ? 1 : 0,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 8, end: 4),
-                    child: widget.label,
+                  curve: Curves.easeInOut,
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: _extended ? 1 : 0,
+                  child: AnimatedOpacity(
+                    duration: _duration,
+                    opacity: _extended ? 1 : 0,
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 8,
+                        end: 4,
+                      ),
+                      child: widget.label,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
