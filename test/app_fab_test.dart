@@ -1,4 +1,5 @@
 import 'package:flex/app_fab.dart';
+import 'package:flex/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -27,19 +28,9 @@ void main() {
       ),
     );
 
-    expect(
-      tester
-          .widget<FloatingActionButton>(find.byType(FloatingActionButton))
-          .isExtended,
-      isTrue,
-    );
     final fab = find.byType(FloatingActionButton);
-    final animatedContainer = find.descendant(
-      of: find.byType(AppFab),
-      matching: find.byType(AnimatedContainer),
-    );
-    final expandedWidth = tester.getSize(animatedContainer).width;
-    expect(expandedWidth, 100);
+    final expandedWidth = tester.getSize(fab).width;
+    expect(expandedWidth, greaterThan(56));
     expect(
       tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
       1,
@@ -48,20 +39,49 @@ void main() {
     scroll.jumpTo(300);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
-    final intermediateWidth = tester.getSize(animatedContainer).width;
+    final intermediateWidth = tester.getSize(fab).width;
     await tester.pumpAndSettle();
-    final collapsedWidth = tester.getSize(animatedContainer).width;
+    final collapsedWidth = tester.getSize(fab).width;
     expect(collapsedWidth, 56);
 
     expect(intermediateWidth, greaterThan(collapsedWidth));
     expect(intermediateWidth, lessThan(expandedWidth));
-    expect(tester.widget<FloatingActionButton>(fab).isExtended, isFalse);
 
     scroll.jumpTo(0);
     await tester.pumpAndSettle();
-    expect(tester.getSize(animatedContainer).width, expandedWidth);
-    expect(tester.widget<FloatingActionButton>(fab).isExtended, isTrue);
+    expect(tester.getSize(fab).width, expandedWidth);
   });
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('AppFab keeps its padding around $locale labels', (
+      tester,
+    ) async {
+      final l10n = lookupAppLocalizations(locale);
+      for (final label in [
+        l10n.actionSave,
+        l10n.actionAdd,
+        l10n.actionConfirm,
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              floatingActionButtonAnimator:
+                  FloatingActionButtonAnimator.noAnimation,
+              floatingActionButton: AppFab(
+                onPressed: () {},
+                label: Text(label),
+                icon: const Icon(Icons.save),
+              ),
+            ),
+          ),
+        );
+
+        final fab = tester.getRect(find.byType(FloatingActionButton));
+        expect(tester.getRect(find.byIcon(Icons.save)).left - fab.left, 16);
+        expect(fab.right - tester.getRect(find.text(label)).right, 20);
+      }
+    });
+  }
 
   testWidgets('FAB on a non-resizing page stays put when keyboard closes', (
     tester,
