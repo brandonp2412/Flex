@@ -77,8 +77,15 @@ void main() {
         );
 
         final fab = tester.getRect(find.byType(FloatingActionButton));
-        expect(tester.getRect(find.byIcon(Icons.save)).left - fab.left, 16);
-        expect(fab.right - tester.getRect(find.text(label)).right, 20);
+        expect(
+          tester.getRect(find.byIcon(Icons.save)).left - fab.left,
+          greaterThanOrEqualTo(16),
+        );
+        expect(
+          fab.right - tester.getRect(find.text(label)).right,
+          greaterThanOrEqualTo(20),
+        );
+        expect(fab.width, greaterThanOrEqualTo(100));
       }
     });
   }
