@@ -98,7 +98,7 @@ void main() {
             .controller
             .text =
         '30';
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsOneWidget);
     expect(find.text('New personal record'), findsOneWidget);
@@ -110,7 +110,7 @@ void main() {
     );
     tester.widget<EditableText>(textFieldWithLabel('Reps')).controller.text =
         '7';
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsNothing);
     expect(
@@ -171,7 +171,7 @@ void main() {
             .controller
             .text =
         '30';
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsOneWidget);
     expect(find.text('New personal record'), findsOneWidget);
@@ -187,7 +187,7 @@ void main() {
     );
     tester.widget<EditableText>(textFieldWithLabel('Reps')).controller.text =
         '7';
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsNothing);
     expect(
@@ -297,7 +297,7 @@ void main() {
       double.parse(tester.widget<EditableText>(weight).controller.text),
       closeTo(220.46, 0.01),
     );
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(
       double.parse(tester.widget<EditableText>(weight).controller.text),
@@ -757,7 +757,7 @@ void main() {
     final reps = textFieldWithLabel('Reps');
     await tester.enterText(reps, '5');
     await tester.enterText(textFieldWithLabel('Weight (kg)'), '50');
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
 
     await tester.enterText(reps, '37');
@@ -796,7 +796,7 @@ void main() {
       final seconds = editableWithSemanticsLabel('Seconds');
       await tester.enterText(minutes, '1');
       await tester.enterText(seconds, '20');
-      await tester.tap(find.text('Save'));
+      await tester.tap(find.byTooltip('Save'));
       await tester.pumpAndSettle();
 
       await tester.enterText(minutes, '99');
@@ -831,7 +831,7 @@ void main() {
     await harness.pump(tester, StartPlanPage(plan: plan));
     await tester.pumpAndSettle();
 
-    expect(find.text('Save'), findsNothing);
+    expect(find.byTooltip('Save'), findsNothing);
   });
 
   testWidgets('StartPlanPage renders', (WidgetTester tester) async {
@@ -1247,7 +1247,7 @@ void main() {
 
       await tester.enterText(textFieldWithLabel('Reps'), '10');
       await tester.enterText(textFieldWithLabel('Weight (kg)'), '100');
-      await tester.tap(find.text('Save'));
+      await tester.tap(find.byTooltip('Save'));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('previous-set-scroll')), findsNothing);
@@ -1271,7 +1271,7 @@ void main() {
         '6',
       );
       await tester.enterText(textFieldWithLabel('Reps'), '7');
-      await tester.tap(find.text('Save'));
+      await tester.tap(find.byTooltip('Save'));
       await tester.pumpAndSettle();
 
       expect(find.text('10 × 100 kg'), findsOneWidget);
@@ -1327,7 +1327,7 @@ void main() {
 
     await tester.enterText(textFieldWithLabel('Reps'), '8');
     await tester.enterText(textFieldWithLabel('Weight (kg)'), '100');
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('8 × 100 kg'));
     await tester.pumpAndSettle();
@@ -1339,7 +1339,7 @@ void main() {
       bottom: 300 * tester.view.devicePixelRatio,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save').last);
+    await tester.tap(find.text('Save'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(EditSetPage), findsOneWidget);
 
@@ -1390,7 +1390,7 @@ void main() {
         textFieldWithLabel(l10n.weightWithUnit('kg')),
         '50',
       );
-      await tester.tap(find.text(l10n.actionSave));
+      await tester.tap(find.byTooltip(l10n.actionSave));
       await tester.pumpAndSettle();
 
       final saved = await ExerciseSetQuery(
@@ -1431,8 +1431,8 @@ void main() {
     await tester.enterText(textFieldWithLabel(l10n.repsLabel), '5');
     await tester.enterText(textFieldWithLabel(l10n.weightWithUnit('kg')), '50');
 
-    await tester.tap(find.text(l10n.actionSave));
-    await tester.tap(find.text(l10n.actionSave));
+    await tester.tap(find.byTooltip(l10n.actionSave));
+    await tester.tap(find.byTooltip(l10n.actionSave));
     await tester.pumpAndSettle();
 
     final saved = await ExerciseSetQuery(
@@ -1518,7 +1518,7 @@ void main() {
       '50,5',
     );
     await tester.enterText(find.bySemanticsLabel(l10n.notesLabel), note);
-    await tester.tap(find.text(l10n.actionSave));
+    await tester.tap(find.byTooltip(l10n.actionSave));
     await tester.pumpAndSettle();
 
     final saved = await ExerciseSetQuery(
@@ -1561,7 +1561,7 @@ void main() {
       expect(find.textContaining(exercise), findsOneWidget);
       expect(textFieldWithLabel(l10n.repsLabel), findsOneWidget);
       expect(textFieldWithLabel(l10n.weightWithUnit('kg')), findsOneWidget);
-      expect(find.text(l10n.actionSave), findsOneWidget);
+      expect(find.byTooltip(l10n.actionSave), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -1859,7 +1859,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('50'), findsOne);
 
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
 
     final exerciseSetViews = await ExerciseSetQuery(
@@ -1916,7 +1916,7 @@ void main() {
 
       await tester.enterText(textFieldWithLabel('Reps'), '8');
       await tester.enterText(textFieldWithLabel('Weight (kg)'), '30');
-      await tester.tap(find.text('Save'));
+      await tester.tap(find.byTooltip('Save'));
       await tester.pumpAndSettle();
 
       expect(timerState.lastTitle, 'Dumbbell rows (1/${settings.maxSets})');
@@ -1957,7 +1957,7 @@ void main() {
     await tester.enterText(textFieldWithLabel('Reps'), '18');
     await tester.enterText(textFieldWithLabel('Weight (kg)'), '40');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('Set 1'), findsOne);
@@ -1965,7 +1965,7 @@ void main() {
 
     await tester.enterText(textFieldWithLabel('Reps'), '6');
     await tester.enterText(textFieldWithLabel('Weight (kg)'), '82.5');
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(find.text('Set 2'), findsOne);
     expect(find.text('6 × 82.5 kg'), findsOne);
@@ -2098,7 +2098,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(textFieldWithLabel('Reps'), '8');
     await tester.enterText(textFieldWithLabel('Weight (kg)'), '50');
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
 
     expect(timerState.lastTitle, contains('Bench press (1/'));
@@ -2167,7 +2167,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(textFieldWithLabel('Reps'), '8');
     await tester.enterText(textFieldWithLabel('Weight (kg)'), '50');
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.byTooltip('Save'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Done'), findsNothing);
     expect(find.byIcon(Icons.check_circle_outline), findsNothing);

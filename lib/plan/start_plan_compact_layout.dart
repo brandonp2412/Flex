@@ -1,4 +1,3 @@
-import 'package:flex/app_fab.dart';
 import 'package:flex/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,11 +57,11 @@ class StartPlanCompactDock extends StatelessWidget {
                     1.0,
                   )),
         ),
-        AppFab(
+        FloatingActionButton(
+          heroTag: null,
           onPressed: onSave,
-          label: Text(context.l10n.actionSave),
-          icon: const Icon(Icons.save),
-          bottomPadding: 0,
+          tooltip: context.l10n.actionSave,
+          child: const Icon(Icons.save),
         ),
       ],
     ),
