@@ -1,0 +1,1 @@
+You can now long press an exercise in Edit plan and drag it to change the order of a plan. Floating buttons now grow to fit longer translated labels, so Save no longer gets squeezed in German and other languages.

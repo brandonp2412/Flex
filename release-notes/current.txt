@@ -1,1 +1,1 @@
-A new toggle turns navigation animations off or on (#416); theme mode labels stay on one line, relative times follow the calendar day, start-plan margins align and the set preview animation smooths out.
+You can now long press an exercise in Edit plan and drag it to change the order of a plan. Floating buttons now grow to fit longer translated labels, so Save no longer gets squeezed in German and other languages.
