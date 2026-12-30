@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:flex/database/database.dart';
 import 'package:flex/plan/edit_plan_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../integration_test/support/fixtures.dart';
@@ -254,5 +255,61 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Open editor'), findsOneWidget);
+  });
+
+  testWidgets('EditPlanPage reorders exercises with a long press', (
+    WidgetTester tester,
+  ) async {
+    final harness = await FlexTestHarness.create();
+    final database = harness.database;
+    final plan = planFixture(
+      id: 1,
+      days: 'Thursday',
+      title: 'Order',
+      sequence: 1,
+    );
+
+    await database.planExercises.deleteAll();
+    await database.plans.deleteAll();
+    await database.plans.insertOne(plan);
+    for (final exercise in const [
+      'Arnold press',
+      'Back extension',
+      'Barbell bench press',
+    ]) {
+      await insertPlanExerciseFixture(database, planId: 1, exercise: exercise);
+    }
+
+    await harness.pump(tester, EditPlanPage(plan: plan));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.text('Barbell bench press'));
+
+    final start = tester.getCenter(find.text('Arnold press'));
+    final end = tester.getCenter(find.text('Barbell bench press'));
+    final gesture = await tester.startGesture(start);
+    await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
+    await gesture.moveBy(Offset(0, end.dy - start.dy + 10));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    final query =
+        database.select(database.planExercises).join([
+            innerJoin(
+              database.exercises,
+              database.exercises.id.equalsExp(
+                database.planExercises.exerciseId,
+              ),
+            ),
+          ])
+          ..where(database.planExercises.enabled.equals(true))
+          ..orderBy([OrderingTerm.asc(database.planExercises.sequence)]);
+    final names = (await query.get())
+        .map((row) => row.readTable(database.exercises).name)
+        .toList();
+    expect(names, ['Back extension', 'Barbell bench press', 'Arnold press']);
   });
 }

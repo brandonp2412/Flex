@@ -48,7 +48,11 @@ class _EditPlanPageState extends State<EditPlanPage>
     if (exercise == null || !mounted) return;
 
     setState(() {
-      _exercises.add(
+      final lastEnabled = _exercises.lastIndexWhere(
+        (draft) => draft.planExercise.enabled.value,
+      );
+      _exercises.insert(
+        lastEnabled + 1,
         PlanExerciseDraft(
           exerciseName: exercise.name,
           planExercise: PlanExercisesCompanion(
@@ -57,12 +61,6 @@ class _EditPlanPageState extends State<EditPlanPage>
           ),
         ),
       );
-      _exercises.sort((a, b) {
-        if (a.planExercise.enabled.value != b.planExercise.enabled.value) {
-          return b.planExercise.enabled.value ? 1 : -1;
-        }
-        return a.exerciseName.compareTo(b.exerciseName);
-      });
       _search = '';
       dirty = true;
     });
@@ -192,28 +190,53 @@ class _EditPlanPageState extends State<EditPlanPage>
                   onAction: addExercise,
                 ),
               )
+            else if (_search.isEmpty)
+              ReorderableListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                buildDefaultDragHandles: false,
+                itemCount: exercises.length,
+                onReorderItem: _reorder,
+                itemBuilder: (context, index) =>
+                    ReorderableDelayedDragStartListener(
+                      key: ValueKey(
+                        exercises[index].planExercise.exerciseId.value,
+                      ),
+                      index: index,
+                      child: _tile(exercises[index]),
+                    ),
+              )
             else
-              for (final pe in exercises)
-                ExerciseTile(
-                  planExercise: pe.planExercise,
-                  exerciseName: pe.exerciseName,
-                  onChange: (value) {
-                    final id = _exercises.indexWhere(
-                      (exercise) =>
-                          exercise.planExercise.exerciseId.value ==
-                          pe.planExercise.exerciseId.value,
-                    );
-                    if (id == -1) return;
-                    setState(() {
-                      _exercises[id] = pe.copyWithPlanExercise(value);
-                      dirty = true;
-                    });
-                  },
-                ),
+              for (final pe in exercises) _tile(pe),
           ],
         ),
       ),
     );
+  }
+
+  Widget _tile(PlanExerciseDraft pe) => ExerciseTile(
+    planExercise: pe.planExercise,
+    exerciseName: pe.exerciseName,
+    onChange: (value) {
+      final id = _exercises.indexWhere(
+        (exercise) =>
+            exercise.planExercise.exerciseId.value ==
+            pe.planExercise.exerciseId.value,
+      );
+      if (id == -1) return;
+      setState(() {
+        _exercises[id] = pe.copyWithPlanExercise(value);
+        dirty = true;
+      });
+    },
+  );
+
+  void _reorder(int oldIndex, int newIndex) {
+    setState(() {
+      final moved = _exercises.removeAt(oldIndex);
+      _exercises.insert(newIndex, moved);
+      dirty = true;
+    });
   }
 
   @override
