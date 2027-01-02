@@ -1,7 +1,6 @@
-import 'package:drafter/drafter.dart';
-import 'package:drafter/painting.dart';
 import 'package:flex/graph/flex_line_chart.dart';
 import 'package:flutter/gestures.dart';
+import 'package:line_chart/line_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,25 +8,23 @@ import 'support/test_app.dart';
 
 void main() {
   test('line graph snaps axes to readable tick boundaries', () {
-    final bounds = FlexLineChart.calculateYBounds(const [
-      FlexLineChartPoint(0, 10),
-      FlexLineChartPoint(1, 20),
-    ]);
+    final bounds = calculateLineChartYAxis(
+      points: const [LineChartPoint(0, 10), LineChartPoint(1, 20)],
+    );
 
     expect(bounds.$1, 7.5);
     expect(bounds.$2, 22.5);
 
-    final positive = FlexLineChart.calculateYBounds(const [
-      FlexLineChartPoint(0, 0.2),
-      FlexLineChartPoint(1, 40.8),
-    ]);
+    final positive = calculateLineChartYAxis(
+      points: const [LineChartPoint(0, 0.2), LineChartPoint(1, 40.8)],
+    );
     expect(positive.$1, 0);
     expect(positive.$2, 50);
   });
 
   test('x-axis labels preserve both edges while thinning the middle', () {
     expect(
-      FlexLineChart.selectXAxisLabelIndices(
+      selectXAxisLabelIndices(
         const [0, 50, 100, 150, 200, 250],
         const [40, 40, 40, 40, 40, 40],
         12,
@@ -38,7 +35,7 @@ void main() {
 
   test('x-axis interior labels are balanced across the available width', () {
     expect(
-      FlexLineChart.selectXAxisLabelIndices(
+      selectXAxisLabelIndices(
         const [0, 50, 100, 150, 200, 250, 300, 350, 400, 450],
         const [40, 40, 40, 40, 40, 40, 40, 40, 40, 40],
         12,
@@ -49,7 +46,7 @@ void main() {
 
   test('x-axis label count expands when more labels fit', () {
     expect(
-      FlexLineChart.selectXAxisLabelIndices(
+      selectXAxisLabelIndices(
         const [0, 70, 140, 210, 280],
         const [30, 30, 30, 30, 30],
         12,
@@ -60,13 +57,21 @@ void main() {
 
   test('x-axis labels support unordered centers', () {
     expect(
-      FlexLineChart.selectXAxisLabelIndices(
-        const [200, 0, 100],
-        const [20, 20, 20],
-        5,
-      ),
+      selectXAxisLabelIndices(const [200, 0, 100], const [20, 20, 20], 5),
       [0, 1, 2],
     );
+  });
+
+  test('trend line fits least squares through the points', () {
+    final trend = linearTrendLine(const [
+      LineChartPoint(0, 0),
+      LineChartPoint(1, 2),
+      LineChartPoint(2, 4),
+    ]);
+
+    expect(trend.length, 2);
+    expect(trend.first.y, closeTo(0, 1e-9));
+    expect(trend.last.y, closeTo(4, 1e-9));
   });
 
   for (final brightness in Brightness.values) {
@@ -81,10 +86,7 @@ void main() {
               width: 300,
               height: 200,
               child: FlexLineChart(
-                points: const [
-                  FlexLineChartPoint(0, 10),
-                  FlexLineChartPoint(1, 20),
-                ],
+                points: const [LineChartPoint(0, 10), LineChartPoint(1, 20)],
                 tooltipText: (index) => 'Point $index',
               ),
             ),
@@ -110,8 +112,8 @@ void main() {
   }
 
   test('tooltip floats above the selected dot', () {
-    expect(FlexLineChart.tooltipTopForMarks(const [100], rowCount: 1), 60);
-    expect(FlexLineChart.tooltipTopForMarks(const [140, 90], rowCount: 2), 34);
+    expect(tooltipTopForMarks(const [100], rowCount: 1), 56);
+    expect(tooltipTopForMarks(const [140, 90], rowCount: 2), 30);
   });
 
   testWidgets('dark Material theme supplies dark Drafter colors to the chart', (
@@ -128,10 +130,7 @@ void main() {
             width: 300,
             height: 200,
             child: FlexLineChart(
-              points: const [
-                FlexLineChartPoint(0, 10),
-                FlexLineChartPoint(1, 20),
-              ],
+              points: const [LineChartPoint(0, 10), LineChartPoint(1, 20)],
               showTrendLine: false,
               tooltipText: (_) => '',
             ),
@@ -159,6 +158,43 @@ void main() {
     expect(renderer.axisLabelColor, ThemeData.dark().colorScheme.onSurface);
   });
 
+  testWidgets('trend line is drawn as a dashed secondary series', (
+    WidgetTester tester,
+  ) async {
+    final harness = await FlexTestHarness.create();
+    await harness.pump(
+      tester,
+      Scaffold(
+        body: SizedBox(
+          width: 300,
+          height: 200,
+          child: FlexLineChart(
+            points: const [
+              LineChartPoint(0, 10),
+              LineChartPoint(1, 20),
+              LineChartPoint(2, 30),
+            ],
+            hideBottom: true,
+            hideLeft: true,
+            tooltipText: (_) => '',
+          ),
+        ),
+      ),
+    );
+
+    final chartCanvas = tester.widget<ChartCanvas>(
+      find.descendant(
+        of: find.byType(FlexLineChart),
+        matching: find.byType(ChartCanvas),
+      ),
+    );
+    final renderer = chartCanvas.renderer as LineChartRenderer;
+    expect(renderer.series.length, 2);
+    expect(renderer.series.first.dashed, isFalse);
+    expect(renderer.series.last.dashed, isTrue);
+    expect(renderer.series.last.strokeWidth, 2);
+  });
+
   testWidgets('touch anywhere vertically activates nearest time-based point', (
     WidgetTester tester,
   ) async {
@@ -174,9 +210,9 @@ void main() {
           height: 200,
           child: FlexLineChart(
             points: const [
-              FlexLineChartPoint(1000, 10, column: 0),
-              FlexLineChartPoint(4000, 20, column: 1),
-              FlexLineChartPoint(10000, 15, column: 2),
+              LineChartPoint(1000, 10, column: 0),
+              LineChartPoint(4000, 20, column: 1),
+              LineChartPoint(10000, 15, column: 2),
             ],
             showTrendLine: false,
             hideBottom: true,
@@ -220,9 +256,9 @@ void main() {
             height: 200,
             child: FlexLineChart(
               points: const [
-                FlexLineChartPoint(0, 10, column: 0),
-                FlexLineChartPoint(1, 20, column: 1),
-                FlexLineChartPoint(2, 15, column: 2),
+                LineChartPoint(0, 10, column: 0),
+                LineChartPoint(1, 20, column: 1),
+                LineChartPoint(2, 15, column: 2),
               ],
               showTrendLine: false,
               hideBottom: true,
@@ -251,7 +287,7 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('drag does not scrub until the long press activates', (
+  testWidgets('horizontal drag scrubs the tooltip across columns', (
     WidgetTester tester,
   ) async {
     final harness = await FlexTestHarness.create();
@@ -265,10 +301,10 @@ void main() {
           height: 200,
           child: FlexLineChart(
             points: const [
-              FlexLineChartPoint(0, 10, column: 0),
-              FlexLineChartPoint(1, 20, column: 1),
-              FlexLineChartPoint(2, 15, column: 2),
-              FlexLineChartPoint(3, 25, column: 3),
+              LineChartPoint(0, 10, column: 0),
+              LineChartPoint(1, 20, column: 1),
+              LineChartPoint(2, 15, column: 2),
+              LineChartPoint(3, 25, column: 3),
             ],
             showTrendLine: false,
             hideBottom: true,
@@ -291,7 +327,7 @@ void main() {
     await gesture.moveTo(topLeft + const Offset(105, 180));
     await tester.pump();
 
-    expect(tooltipIndexes, isNot(contains(1)));
+    expect(tooltipIndexes, contains(1));
 
     await gesture.up();
     await tester.pump();
@@ -318,9 +354,9 @@ void main() {
                 height: 200,
                 child: FlexLineChart(
                   points: const [
-                    FlexLineChartPoint(0, 10, column: 0),
-                    FlexLineChartPoint(1, 20, column: 1),
-                    FlexLineChartPoint(2, 15, column: 2),
+                    LineChartPoint(0, 10, column: 0),
+                    LineChartPoint(1, 20, column: 1),
+                    LineChartPoint(2, 15, column: 2),
                   ],
                   showTrendLine: false,
                   hideBottom: true,
@@ -370,9 +406,9 @@ void main() {
           height: 200,
           child: FlexLineChart(
             points: const [
-              FlexLineChartPoint(0, 10, column: 0),
-              FlexLineChartPoint(1, 20, column: 1),
-              FlexLineChartPoint(2, 15, column: 2),
+              LineChartPoint(0, 10, column: 0),
+              LineChartPoint(1, 20, column: 1),
+              LineChartPoint(2, 15, column: 2),
             ],
             showTrendLine: false,
             hideBottom: true,
@@ -415,18 +451,18 @@ void main() {
           height: 200,
           child: FlexGroupedLineChart(
             series: const [
-              FlexLineChartSeries(
+              LineChartSeries(
                 points: [
-                  FlexLineChartPoint(0, 10, column: 0),
-                  FlexLineChartPoint(1, 20, column: 1),
+                  LineChartPoint(0, 10, column: 0),
+                  LineChartPoint(1, 20, column: 1),
                 ],
                 color: Colors.blue,
                 name: 'A',
               ),
-              FlexLineChartSeries(
+              LineChartSeries(
                 points: [
-                  FlexLineChartPoint(0, 15, column: 0),
-                  FlexLineChartPoint(1, 25, column: 1),
+                  LineChartPoint(0, 15, column: 0),
+                  LineChartPoint(1, 25, column: 1),
                 ],
                 color: Colors.green,
                 name: 'B',

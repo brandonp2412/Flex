@@ -1,14 +1,13 @@
+import 'package:drafter/painting.dart' show ChartFormatting;
 import 'package:flex/database/database.dart';
-import 'package:flex/graph/flex_line_chart.dart';
-import 'package:flex/graph/flex_line_chart_interaction.dart';
-import 'package:flex/graph/flex_line_chart_renderer.dart';
-import 'package:flex/graph/flex_line_chart_series.dart';
-import 'package:flex/graph/line_chart_axis_label.dart';
+import 'package:line_chart/line_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+/// Multiple series over shared categorical x labels, as used by the global
+/// progress graph. Every series fills its area like the single-series chart.
 class FlexGroupedLineChart extends StatelessWidget {
-  final List<FlexLineChartSeries> series;
+  final List<LineChartSeries> series;
   final List<String> xLabels;
   final String Function(int seriesIndex, int xIndex) tooltipText;
   final bool showLeftLabels;
@@ -26,22 +25,30 @@ class FlexGroupedLineChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<Setting>();
-    final axisLabelColor = Theme.of(context).colorScheme.onSurface;
 
-    return FlexLineChartInteraction(
-      renderer: FlexLineChartRenderer.fromSettings(
-        settings: settings,
-        series: series,
-        showLeftLabels: showLeftLabels,
-        bottomLabels: bottomLabels,
-        xLabels: [
-          for (var i = 0; i < xLabels.length; i++)
-            LineChartAxisLabel(i.toDouble(), xLabels[i], column: i),
-        ],
-        uniformXCount: xLabels.length,
-        axisLabelColor: axisLabelColor,
-      ),
-      rowLabel: (mark) => tooltipText(mark.seriesIndex, mark.index),
+    return LineChart(
+      series: [
+        for (final line in series)
+          LineChartSeries(
+            points: line.points,
+            color: line.color,
+            name: line.name,
+            curved: line.curved,
+            fill: true,
+            dashed: line.dashed,
+            strokeWidth: line.strokeWidth,
+          ),
+      ],
+      xLabels: xLabels,
+      pointCount: xLabels.length,
+      yLabelFormatter: ChartFormatting.format,
+      tooltipRowLabel: (mark) => tooltipText(mark.seriesIndex, mark.index),
+      curveLines: settings.curveLines,
+      curveSmoothness: settings.curveSmoothness ?? 0.35,
+      showGridlines: settings.showChartGridlines,
+      fillChartArea: settings.fillChartArea,
+      showLeftLabels: showLeftLabels,
+      showBottomLabels: bottomLabels,
     );
   }
 }

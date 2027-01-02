@@ -48,11 +48,11 @@ void main() {
                     height: 240,
                     child: FlexLineChart(
                       points: const [
-                        FlexLineChartPoint(0, 3),
-                        FlexLineChartPoint(1, 9),
-                        FlexLineChartPoint(2, 5),
-                        FlexLineChartPoint(3, 10),
-                        FlexLineChartPoint(4, 6),
+                        LineChartPoint(0, 3),
+                        LineChartPoint(1, 9),
+                        LineChartPoint(2, 5),
+                        LineChartPoint(3, 10),
+                        LineChartPoint(4, 6),
                       ],
                       dates: [
                         for (var day = 1; day <= 5; day++)
@@ -69,24 +69,24 @@ void main() {
                     height: 240,
                     child: FlexGroupedLineChart(
                       series: const [
-                        FlexLineChartSeries(
+                        LineChartSeries(
                           name: 'Push',
                           color: Colors.deepPurple,
                           points: [
-                            FlexLineChartPoint(0, 5),
-                            FlexLineChartPoint(1, 8),
-                            FlexLineChartPoint(2, 6),
-                            FlexLineChartPoint(3, 10),
+                            LineChartPoint(0, 5),
+                            LineChartPoint(1, 8),
+                            LineChartPoint(2, 6),
+                            LineChartPoint(3, 10),
                           ],
                         ),
-                        FlexLineChartSeries(
+                        LineChartSeries(
                           name: 'Pull',
                           color: Colors.teal,
                           points: [
-                            FlexLineChartPoint(0, 8),
-                            FlexLineChartPoint(1, 5),
-                            FlexLineChartPoint(2, 9),
-                            FlexLineChartPoint(3, 7),
+                            LineChartPoint(0, 8),
+                            LineChartPoint(1, 5),
+                            LineChartPoint(2, 9),
+                            LineChartPoint(3, 7),
                           ],
                         ),
                       ],

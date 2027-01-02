@@ -93,12 +93,12 @@ class GraphCurveSettings extends StatelessWidget {
                 height: 172,
                 child: FlexLineChart(
                   points: const [
-                    FlexLineChartPoint(0, 3),
-                    FlexLineChartPoint(1, 6),
-                    FlexLineChartPoint(2, 4),
-                    FlexLineChartPoint(3, 9),
-                    FlexLineChartPoint(4, 5),
-                    FlexLineChartPoint(5, 8),
+                    LineChartPoint(0, 3),
+                    LineChartPoint(1, 6),
+                    LineChartPoint(2, 4),
+                    LineChartPoint(3, 9),
+                    LineChartPoint(4, 5),
+                    LineChartPoint(5, 8),
                   ],
                   hideBottom: true,
                   showTrendLine: false,

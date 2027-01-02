@@ -377,7 +377,7 @@ class _ExerciseGraphContentState
                           dates: rows.map((row) => row.created).toList(),
                           points: [
                             for (var i = 0; i < rows.length; i++)
-                              FlexLineChartPoint(
+                              LineChartPoint(
                                 timeAxis
                                     ? rows[i].created.millisecondsSinceEpoch
                                           .toDouble()

@@ -216,7 +216,7 @@ class GraphsPageState extends State<GraphsPage>
   ) {
     final points = [
       for (var index = 0; index < data.length; index++)
-        FlexLineChartPoint(index.toDouble(), data[index].value),
+        LineChartPoint(index.toDouble(), data[index].value),
     ];
 
     return Padding(

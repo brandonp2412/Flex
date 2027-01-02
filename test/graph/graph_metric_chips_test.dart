@@ -1,5 +1,5 @@
-import 'package:flex/graph/flex_line_chart.dart';
 import 'package:flex/graph/graph_metric_chips.dart';
+import 'package:line_chart/line_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -97,11 +97,10 @@ void main() {
   });
 
   test('single metric uses rounded Y-axis values instead of percentages', () {
-    final bounds = FlexLineChart.calculateYBounds([
-      const FlexLineChartPoint(0, 40),
-      const FlexLineChartPoint(1, 60),
-    ]);
-    expect(bounds.$1, 35);
-    expect(bounds.$2, 65);
+    final axis = calculateLineChartYAxis(
+      points: const [LineChartPoint(0, 40), LineChartPoint(1, 60)],
+    );
+    expect(axis.$1, 35);
+    expect(axis.$2, 65);
   });
 }

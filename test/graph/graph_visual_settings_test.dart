@@ -13,11 +13,11 @@ import '../mock_tests.dart';
 import '../support/test_app.dart';
 
 const _points = [
-  FlexLineChartPoint(0, 3),
-  FlexLineChartPoint(1, 8),
-  FlexLineChartPoint(2, 4),
-  FlexLineChartPoint(3, 10),
-  FlexLineChartPoint(4, 6),
+  LineChartPoint(0, 3),
+  LineChartPoint(1, 8),
+  LineChartPoint(2, 4),
+  LineChartPoint(3, 10),
+  LineChartPoint(4, 6),
 ];
 
 void main() {
@@ -137,20 +137,20 @@ void main() {
         final chart = grouped
             ? FlexGroupedLineChart(
                 series: const [
-                  FlexLineChartSeries(
+                  LineChartSeries(
                     name: 'Strength',
                     color: Colors.deepPurple,
                     points: _points,
                   ),
-                  FlexLineChartSeries(
+                  LineChartSeries(
                     name: 'Cardio',
                     color: Colors.teal,
                     points: [
-                      FlexLineChartPoint(0, 6),
-                      FlexLineChartPoint(1, 4),
-                      FlexLineChartPoint(2, 7),
-                      FlexLineChartPoint(3, 5),
-                      FlexLineChartPoint(4, 9),
+                      LineChartPoint(0, 6),
+                      LineChartPoint(1, 4),
+                      LineChartPoint(2, 7),
+                      LineChartPoint(3, 5),
+                      LineChartPoint(4, 9),
                     ],
                   ),
                 ],

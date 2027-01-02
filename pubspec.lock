@@ -653,6 +653,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.2"
+  line_chart:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: HEAD
+      resolved-ref: "6e9ec87d52d28e7d2c1de1d69e62306482fd73b3"
+      url: "https://github.com/brandonp2412/line-chart.git"
+    source: git
+    version: "0.1.0"
   lints:
     dependency: transitive
     description:

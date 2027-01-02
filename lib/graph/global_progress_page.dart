@@ -95,17 +95,17 @@ class _GlobalProgressPageState extends GraphFilterState<GlobalProgressPage> {
     }
 
     final dataByCategory = groupStrengthDataByCategory(data);
-    final chartSeries = <FlexLineChartSeries>[];
+    final chartSeries = <LineChartSeries>[];
     for (var index = 0; index < categories.length; index++) {
       final category = categories[index];
       final categoryData = dataByCategory[category] ?? const <StrengthData>[];
       chartSeries.add(
-        FlexLineChartSeries(
+        LineChartSeries(
           name: category,
           color: chartColors[index],
           points: [
             for (final row in categoryData)
-              FlexLineChartPoint(
+              LineChartPoint(
                 dateToXMap[row.created]!.toDouble(),
                 row.value,
                 column: dateToXMap[row.created],

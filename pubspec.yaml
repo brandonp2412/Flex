@@ -38,6 +38,9 @@ dependencies:
   sqlite3_web: ^0.9.7
   drift_dev: ^2.35.3
   drafter: ^0.3.0
+  line_chart:
+    git:
+      url: https://github.com/brandonp2412/line-chart.git
   material_ui: any
 dev_dependencies:
   dart_code_linter: 4.4.5
