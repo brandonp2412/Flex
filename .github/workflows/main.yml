@@ -674,7 +674,7 @@ jobs:
         run: bundle exec fastlane release aab:android-builds/bundle/release/app-release.aab version:"$VERSION"
 
   deploy-windows-store:
-    needs: [version-bump, build-windows]
+    needs: [version-bump, build-windows, create-github-release]
     uses: ./.github/workflows/deploy-windows-store.yml
     with:
       ref: ${{ needs.version-bump.outputs.commit_sha }}

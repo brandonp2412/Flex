@@ -64,6 +64,7 @@ jobs:
         run: msstore reconfigure --tenantId $env:MSSTORE_TENANT_ID --clientId $env:MSSTORE_CLIENT_ID --clientSecret $env:MSSTORE_CLIENT_SECRET --sellerId $env:MSSTORE_SELLER_ID
 
       - name: Prepare Microsoft Store for submission
+        id: prepare_store
         timeout-minutes: 45
         shell: pwsh
         env:
@@ -71,6 +72,7 @@ jobs:
         run: ./scripts/finalize-msstore-rollout.ps1 -ProductId $env:PRODUCT_ID
 
       - name: Publish to Microsoft Store
+        if: steps.prepare_store.outputs.ready == 'true'
         shell: pwsh
         env:
           PRODUCT_ID: ${{ secrets.PRODUCT_ID }}
@@ -95,3 +97,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw "Microsoft Store submission status verification failed with exit code $LASTEXITCODE."
           }
+
+      - name: Skip Microsoft Store publish while the previous submission is processing
+        if: steps.prepare_store.outputs.ready != 'true'
+        shell: pwsh
+        run: Write-Host "::notice::Microsoft Store publishing skipped because the previous submission is still being processed."
+
