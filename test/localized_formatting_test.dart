@@ -167,48 +167,28 @@ void main() {
     expect(find.textContaining('2 days ago'), findsOneWidget);
   });
 
-  testWidgets('uses Brazilian Portuguese for the Portuguese fallback locale', (
+  testWidgets('relative time falls back to the right regional catalog', (
     tester,
   ) async {
-    final fiveMinutesAgo = DateTime.now().subtract(const Duration(minutes: 5));
+    // Portuguese falls back to Brazilian Portuguese, unsupported Chinese
+    // regions to Simplified Chinese, and Taiwan keeps Traditional Chinese.
+    for (final (locale, minutesAgo, expected) in const [
+      (Locale('pt', 'PT'), 5, 'há 5 minutos'),
+      (Locale('zh', 'HK'), 1, '约1分钟 前'),
+      (Locale('zh', 'TW'), 1, '約1分鐘 前'),
+    ]) {
+      final time = DateTime.now().subtract(Duration(minutes: minutesAgo));
 
-    await tester.pumpWidget(
-      formattingApp(
-        const Locale('pt', 'PT'),
-        (context) => formatRelativeTime(context, fiveMinutesAgo),
-      ),
-    );
+      await tester.pumpWidget(
+        formattingApp(locale, (context) => formatRelativeTime(context, time)),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.textContaining('há 5 minutos'), findsOneWidget);
-  });
-
-  testWidgets('uses Simplified Chinese for an unsupported Chinese region', (
-    tester,
-  ) async {
-    final oneMinuteAgo = DateTime.now().subtract(const Duration(minutes: 1));
-
-    await tester.pumpWidget(
-      formattingApp(
-        const Locale('zh', 'HK'),
-        (context) => formatRelativeTime(context, oneMinuteAgo),
-      ),
-    );
-
-    expect(find.textContaining('约1分钟 前'), findsOneWidget);
-  });
-
-  testWidgets('uses Traditional Chinese relative time for Taiwan', (
-    tester,
-  ) async {
-    final oneMinuteAgo = DateTime.now().subtract(const Duration(minutes: 1));
-
-    await tester.pumpWidget(
-      formattingApp(
-        const Locale('zh', 'TW'),
-        (context) => formatRelativeTime(context, oneMinuteAgo),
-      ),
-    );
-
-    expect(find.textContaining('約1分鐘 前'), findsOneWidget);
+      expect(
+        find.textContaining(expected),
+        findsOneWidget,
+        reason: locale.toString(),
+      );
+    }
   });
 }

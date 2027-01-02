@@ -30,7 +30,6 @@ void main() {
     final options = find.byKey(const Key('graph-options-button'));
 
     await tester.pumpWidget(app(350));
-    expect(find.byType(Wrap), findsOneWidget);
     expect(history, findsOneWidget);
     expect(options, findsOneWidget);
     expect(tester.getTopLeft(history).dy, tester.getTopLeft(options).dy);

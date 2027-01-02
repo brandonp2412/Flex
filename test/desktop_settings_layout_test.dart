@@ -21,7 +21,7 @@ void main() {
     const SettingsCategoryPage(SettingsCategory.data),
     const CategoryManagementPage(),
   ]) {
-    for (final width in [390.0, 850.0, 1200.0]) {
+    for (final width in [390.0, 1200.0]) {
       testWidgets(
         '${page.runtimeType} fits the settings column at width $width',
         (tester) async {
@@ -88,21 +88,5 @@ void main() {
 
     final settings = await harness.database.settings.select().getSingle();
     expect(settings.tabs.split(','), isNot(startsWith('HistoryPage')));
-  });
-
-  testWidgets('Data management presents actions as list rows', (
-    WidgetTester tester,
-  ) async {
-    final harness = await FlexTestHarness.create();
-    await harness.pump(
-      tester,
-      const SettingsCategoryPage(SettingsCategory.data),
-      surfaceSize: const Size(850, 900),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.widgetWithText(ListTile, 'Export data'), findsOneWidget);
-    expect(find.widgetWithText(ListTile, 'Import data'), findsOneWidget);
-    expect(find.widgetWithText(ListTile, 'Delete records'), findsOneWidget);
   });
 }

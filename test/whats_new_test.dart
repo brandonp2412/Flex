@@ -60,61 +60,26 @@ void main() {
   test(
     'localized changelog loader selects the active language catalog',
     () async {
-      const path = 'assets/changelogs/l10n/de.json';
-      const translated = 'Lokalisierter Eintrag';
-      final bundle = _MemoryAssetBundle({path: '{"123": "$translated"}'});
-      final localized = await loadLocalizedChangelogCatalog(bundle, const {
-        path,
-      }, const Locale('de'));
-
-      expect(localized, {'123': translated});
-
+      const cases = {
+        'de': 'Lokalisierter Eintrag',
+        'bn': 'স্থানীয়কৃত এন্ট্রি',
+        'ur': 'مقامی ترجمہ شدہ اندراج',
+        'ms': 'Entri setempat',
+      };
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-      expect(manifest.listAssets(), contains(path));
+
+      for (final MapEntry(key: language, value: translated) in cases.entries) {
+        final path = 'assets/changelogs/l10n/$language.json';
+        final bundle = _MemoryAssetBundle({path: '{"123": "$translated"}'});
+        final localized = await loadLocalizedChangelogCatalog(bundle, {
+          path,
+        }, Locale(language));
+
+        expect(localized, {'123': translated}, reason: language);
+        expect(manifest.listAssets(), contains(path), reason: language);
+      }
     },
   );
-
-  test('localized changelog loader selects the Bengali catalog', () async {
-    const path = 'assets/changelogs/l10n/bn.json';
-    const translated = 'স্থানীয়কৃত এন্ট্রি';
-    final bundle = _MemoryAssetBundle({path: '{"123": "$translated"}'});
-    final localized = await loadLocalizedChangelogCatalog(bundle, const {
-      path,
-    }, const Locale('bn'));
-
-    expect(localized, {'123': translated});
-
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    expect(manifest.listAssets(), contains(path));
-  });
-
-  test('localized changelog loader selects the Urdu catalog', () async {
-    const path = 'assets/changelogs/l10n/ur.json';
-    const translated = 'مقامی ترجمہ شدہ اندراج';
-    final bundle = _MemoryAssetBundle({path: '{"123": "$translated"}'});
-    final localized = await loadLocalizedChangelogCatalog(bundle, const {
-      path,
-    }, const Locale('ur'));
-
-    expect(localized, {'123': translated});
-
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    expect(manifest.listAssets(), contains(path));
-  });
-
-  test('localized changelog loader selects the Malay catalog', () async {
-    const path = 'assets/changelogs/l10n/ms.json';
-    const translated = 'Entri setempat';
-    final bundle = _MemoryAssetBundle({path: '{"123": "$translated"}'});
-    final localized = await loadLocalizedChangelogCatalog(bundle, const {
-      path,
-    }, const Locale('ms'));
-
-    expect(localized, {'123': translated});
-
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    expect(manifest.listAssets(), contains(path));
-  });
 
   test('localized changelog loader distinguishes Chinese regions', () async {
     const simplifiedPath = 'assets/changelogs/l10n/zh_CN.json';

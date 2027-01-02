@@ -395,110 +395,35 @@ void main() {
     expect(settings.localeOverride, isNull);
   });
 
-  testWidgets('SettingsPage renders German at narrow scaled layout', (
-    WidgetTester tester,
-  ) async {
-    await render(
-      tester,
-      locale: const Locale('de'),
-      surfaceSize: const Size(320, 640),
-      textScaler: const TextScaler.linear(1.5),
-    );
+  for (final (locale, title, searchHint, languageQuery) in const [
+    (Locale('de'), 'Einstellungen', 'Suchen...', 'Sprache'),
+    (Locale('pl'), 'Ustawienia', 'Szukaj...', 'Język'),
+    (Locale('ja'), '設定', '検索...', '言語'),
+  ]) {
+    testWidgets('SettingsPage renders $locale at narrow scaled layout', (
+      WidgetTester tester,
+    ) async {
+      await render(
+        tester,
+        locale: locale,
+        surfaceSize: const Size(320, 640),
+        textScaler: const TextScaler.linear(1.5),
+      );
 
-    expect(find.text('Einstellungen'), findsOneWidget);
-    expect(find.text('Suchen...'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+      expect(find.text(title), findsOneWidget);
+      expect(find.text(searchHint), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
-    await tester.enterText(find.bySemanticsLabel('Suchen...'), 'Sprache');
-    await tester.pumpAndSettle();
+      await tester.enterText(find.bySemanticsLabel(searchHint), languageQuery);
+      await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('language-setting-dropdown')), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('SettingsPage renders German at desktop width', (
-    WidgetTester tester,
-  ) async {
-    await render(
-      tester,
-      locale: const Locale('de'),
-      surfaceSize: const Size(1200, 800),
-    );
-
-    expect(find.text('Einstellungen'), findsOneWidget);
-    expect(find.text('Suchen...'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('SettingsPage renders Polish at narrow scaled layout', (
-    WidgetTester tester,
-  ) async {
-    await render(
-      tester,
-      locale: const Locale('pl'),
-      surfaceSize: const Size(320, 640),
-      textScaler: const TextScaler.linear(1.5),
-    );
-
-    expect(find.text('Ustawienia'), findsOneWidget);
-    expect(find.text('Szukaj...'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.enterText(find.bySemanticsLabel('Szukaj...'), 'Język');
-    await tester.pumpAndSettle();
-
-    expect(find.byKey(const Key('language-setting-dropdown')), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('SettingsPage renders Polish at desktop width', (
-    WidgetTester tester,
-  ) async {
-    await render(
-      tester,
-      locale: const Locale('pl'),
-      surfaceSize: const Size(1200, 800),
-    );
-
-    expect(find.text('Ustawienia'), findsOneWidget);
-    expect(find.text('Szukaj...'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('SettingsPage renders Japanese at narrow scaled layout', (
-    WidgetTester tester,
-  ) async {
-    await render(
-      tester,
-      locale: const Locale('ja'),
-      surfaceSize: const Size(320, 640),
-      textScaler: const TextScaler.linear(1.5),
-    );
-
-    expect(find.text('設定'), findsOneWidget);
-    expect(find.text('検索...'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.enterText(find.bySemanticsLabel('検索...'), '言語');
-    await tester.pumpAndSettle();
-
-    expect(find.byKey(const Key('language-setting-dropdown')), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('SettingsPage renders Japanese at desktop width', (
-    WidgetTester tester,
-  ) async {
-    await render(
-      tester,
-      locale: const Locale('ja'),
-      surfaceSize: const Size(1200, 800),
-    );
-
-    expect(find.text('設定'), findsOneWidget);
-    expect(find.text('検索...'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      expect(
+        find.byKey(const Key('language-setting-dropdown')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('SettingsPage shows images', (WidgetTester tester) async {
     final harness = await FlexTestHarness.create();

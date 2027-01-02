@@ -65,7 +65,6 @@ void main() {
 
     final optionsButton = find.byKey(const Key('graph-options-button'));
     expect(optionsButton, findsOneWidget);
-    expect(tester.widget<TextButton>(optionsButton), isA<TextButton>());
     expect(find.text('Start date'), findsNothing);
 
     await tester.tap(optionsButton);

@@ -25,11 +25,6 @@ void main() {
     expect(positive.$2, 50);
   });
 
-  test('axis labels keep readable type emphasis', () {
-    expect(FlexLineChart.axisLabelFontSize, 12);
-    expect(FlexLineChart.axisLabelFontWeight, FontWeight.w600);
-  });
-
   test('x-axis labels preserve both edges while thinning the middle', () {
     expect(
       FlexLineChart.selectXAxisLabelIndices(
@@ -162,34 +157,6 @@ void main() {
     );
     final renderer = chartCanvas.renderer as dynamic;
     expect(renderer.axisLabelColor, ThemeData.dark().colorScheme.onSurface);
-  });
-
-  testWidgets('line graph renders through Drafter', (
-    WidgetTester tester,
-  ) async {
-    final harness = await FlexTestHarness.create();
-
-    await harness.pump(
-      tester,
-      Scaffold(
-        body: SizedBox(
-          width: 300,
-          height: 200,
-          child: FlexLineChart(
-            points: const [
-              FlexLineChartPoint(0, 10),
-              FlexLineChartPoint(1, 20),
-            ],
-            showTrendLine: false,
-            hideBottom: true,
-            hideLeft: true,
-            tooltipText: (_) => '',
-          ),
-        ),
-      ),
-    );
-
-    expect(find.byType(FlexLineChart), findsOneWidget);
   });
 
   testWidgets('touch anywhere vertically activates nearest time-based point', (

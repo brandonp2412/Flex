@@ -33,27 +33,29 @@ Future<void> _pumpNavigation(WidgetTester tester, Locale locale) async {
 }
 
 void main() {
-  testWidgets('core navigation renders German labels at narrow text scale', (
-    tester,
-  ) async {
-    const locale = Locale('de');
-    final l10n = lookupAppLocalizations(locale);
+  for (final locale in const [Locale('de'), Locale('ja')]) {
+    testWidgets('core navigation renders $locale labels at narrow text scale', (
+      tester,
+    ) async {
+      final l10n = lookupAppLocalizations(locale);
 
-    await _pumpNavigation(tester, locale);
+      await _pumpNavigation(tester, locale);
 
-    expect(find.text(l10n.navSettings), findsOneWidget);
-    expect(find.byTooltip(l10n.navHistory), findsOneWidget);
-    expect(find.byTooltip(l10n.navPlans), findsOneWidget);
-    expect(find.byTooltip(l10n.navGraphs), findsOneWidget);
-    expect(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is Semantics && widget.properties.label == l10n.navSettings,
-      ),
-      findsWidgets,
-    );
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.text(l10n.navSettings), findsOneWidget);
+      expect(find.byTooltip(l10n.navHistory), findsOneWidget);
+      expect(find.byTooltip(l10n.navPlans), findsOneWidget);
+      expect(find.byTooltip(l10n.navGraphs), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label == l10n.navSettings,
+        ),
+        findsWidgets,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('localized save FAB fits narrow scaled workout layout', (
     tester,
@@ -113,28 +115,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('core navigation renders Japanese labels at narrow text scale', (
-    tester,
-  ) async {
-    const locale = Locale('ja');
-    final l10n = lookupAppLocalizations(locale);
-
-    await _pumpNavigation(tester, locale);
-
-    expect(find.text(l10n.navSettings), findsOneWidget);
-    expect(find.byTooltip(l10n.navHistory), findsOneWidget);
-    expect(find.byTooltip(l10n.navPlans), findsOneWidget);
-    expect(find.byTooltip(l10n.navGraphs), findsOneWidget);
-    expect(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is Semantics && widget.properties.label == l10n.navSettings,
-      ),
-      findsWidgets,
-    );
     expect(tester.takeException(), isNull);
   });
 }

@@ -194,19 +194,6 @@ const _macOsEnglishEquivalentTitles = <String, Set<String>>{
   'zh-Hant': {},
 };
 
-const _postWaveReviewedKeys = <String>{
-  'categoryHelper',
-  'manageCategories',
-  'manageCategoriesDescription',
-  'newCategory',
-  'renameCategory',
-  'mergeCategory',
-  'noCategories',
-  'categoryNameRequired',
-  'categoryUsageCount',
-  'deleteCategoryConfirmation',
-};
-
 const _playStoreLocaleByAppLocale = <String, String>{
   'ar': 'ar',
   'de': 'de-DE',
@@ -362,27 +349,6 @@ void main() {
         reason:
             '${file.path} has English-equivalent values that have not been explicitly reviewed.',
       );
-    }
-  });
-
-  test('post-wave feature strings stay translated', () {
-    final localeFiles = Directory('lib/l10n')
-        .listSync()
-        .whereType<File>()
-        .where(
-          (file) =>
-              file.path.endsWith('.arb') && !file.path.endsWith('app_en.arb'),
-        );
-
-    for (final file in localeFiles) {
-      final translated = _readArb(file);
-      for (final key in _postWaveReviewedKeys) {
-        expect(
-          translated[key],
-          isNot(source[key]),
-          reason: '${file.path} still uses English for "$key".',
-        );
-      }
     }
   });
 

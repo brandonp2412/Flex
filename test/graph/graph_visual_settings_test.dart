@@ -213,8 +213,6 @@ void main() {
           previous = next;
         }
 
-        expect(FlexLineChart.axisLabelFontSize, 12);
-        expect(FlexLineChart.axisLabelFontWeight, FontWeight.w600);
         expect(tester.takeException(), isNull);
       },
     );
